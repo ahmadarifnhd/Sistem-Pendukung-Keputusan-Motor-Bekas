@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class MobilUpdateRequest extends FormRequest
 {
@@ -23,10 +24,12 @@ class MobilUpdateRequest extends FormRequest
      */
     public function rules()
     {
+        $mobilId = $this->route('mobil')->id;
+
         return [
-            'nopol' => 'required',
-            'nama' => 'required',
-            'slug' => 'nullable',
+            'nopol' => ['required', Rule::unique('mobils', 'nopol')->ignore($mobilId)],
+            'nama' => ['required', Rule::unique('mobils', 'nama')->ignore($mobilId)],
+            'slug' => ['nullable', Rule::unique('mobils', 'slug')->ignore($mobilId)],
             'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
             'harga' => 'required|numeric',
             'tahun' => 'required|numeric',

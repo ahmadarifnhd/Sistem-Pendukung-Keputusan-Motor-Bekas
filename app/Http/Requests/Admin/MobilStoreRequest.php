@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class MobilStoreRequest extends FormRequest
 {
@@ -24,9 +25,9 @@ class MobilStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'nopol' => 'required',
-            'nama' => 'required',
-            'slug' => 'nullable',
+            'nopol' => ['required', Rule::unique('mobils', 'nopol')],
+            'nama' => ['required', Rule::unique('mobils', 'nama')],
+            'slug' => ['nullable', Rule::unique('mobils', 'slug')],
             'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
             'harga' => 'required|numeric',
             'tahun' => 'required|numeric',
