@@ -17,7 +17,7 @@
             <div class="form-group">
                 <label for="nama">Nama</label>
                 <input type="text" name="nama" class="form-control" placeholder="Masukan Mobil "
-                    value="{{ old('nama', $mobil ->nama) }}" wire:model="nama" wire:keyup="generateSlug" />
+                    value="{{ old('nama', $mobil->nama) }}" />
             </div>
             <div class="form-group">
                 <label for="slug">Slug</label>
@@ -71,6 +71,7 @@
                     <option {{$mobil->kapasitas_mesin == '1200' ? 'selected' : null}} value="1200">1200</option>
                     <option {{$mobil->kapasitas_mesin == '1500' ? 'selected' : null}} value="1500">1500</option>
                     <option {{$mobil->kapasitas_mesin == '2000' ? 'selected' : null}} value="2000">2000</option>
+                    <option {{$mobil->kapasitas_mesin == '2500' ? 'selected' : null}} value="2500">2500</option>
                 </select>
             </div>
             <div class="form-group">
@@ -131,4 +132,19 @@
         </form>
     </div>
 </div>
+
+<script>
+    // Preview gambar sebelum upload
+    document.querySelector('input[name="gambar"]').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const preview = document.querySelector('img[alt="{{ $mobil->nama }}"]');
+                preview.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
 @endsection

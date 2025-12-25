@@ -16,7 +16,7 @@
                 <div class="form-group">
                     <label for="nama">Nama</label>
                     <input type="text" name="nama" class="form-control" placeholder="Masukan Mobil "
-                        value="{{ old('nama') }}" wire:model="nama" wire:keyup="generateSlug" />
+                        value="{{ old('nama') }}" />
                 </div>
                 <div class="form-group">
                     <label for="slug">Nama Slug (URL) </label>
@@ -25,8 +25,7 @@
                 </div>
                 <div class="form-group">
                     <label for="gambar">Gambar</label>
-                    <input type="file" name="gambar" class="form-control" wire:model="gambar" />
-                    {{-- <img src="{{ Storage::url($mobil->gambar) }}" width="100" alt="" /> --}}
+                    <input type="file" name="gambar" class="form-control" />
                 </div>
                 <div class="form-group">
                     <label for="harga">Harga</label>
@@ -62,6 +61,7 @@
                         <option value="1200">1200</option>
                         <option value="1500">1500</option>
                         <option value="2000">2000</option>
+                        <option value="2500">2500</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -127,4 +127,37 @@
             </form>
         </div>
     </div>
+
+    <script>
+        // Auto-generate slug from nama
+        document.querySelector('input[name="nama"]').addEventListener('keyup', function() {
+            const nama = this.value;
+            const slug = nama.toLowerCase()
+                .replace(/\s+/g, '-')
+                .replace(/[^\w-]/g, '')
+                .replace(/-+/g, '-')
+                .trim('-');
+            document.querySelector('input[name="slug"]').value = slug;
+        });
+
+        // Preview gambar sebelum upload
+        document.querySelector('input[name="gambar"]').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    let preview = document.querySelector('#gambar-preview');
+                    if (!preview) {
+                        preview = document.createElement('img');
+                        preview.id = 'gambar-preview';
+                        preview.style.maxWidth = '200px';
+                        preview.style.marginTop = '10px';
+                        e.target.parentElement.appendChild(preview);
+                    }
+                    preview.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
 @endsection

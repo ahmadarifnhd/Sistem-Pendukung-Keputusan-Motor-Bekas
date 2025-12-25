@@ -58,23 +58,11 @@ class MobilController extends Controller
             return redirect()->back()->withInput()->withErrors(['slug' => 'Nama slug "' . $slug . '" sudah digunakan. Silakan gunakan nama lain.']);
         }
 
+        // Handle file upload
         if ($request->hasFile('gambar')) {
             $gambar = $request->file('gambar')->store('assets/mobil', 'public');
         } else {
             $gambar = null;
-        }
-
-        try {
-            if ($gambar) {
-                $source = storage_path('app/public/' . $gambar);
-                $targetDir = public_path('storage/' . dirname($gambar));
-                if (! File::exists($targetDir)) {
-                    File::makeDirectory($targetDir, 0755, true);
-                }
-                File::copy($source, public_path('storage/' . $gambar));
-            }
-        } catch (\Exception $e) {
-            // ignore copy errors
         }
 
         // gabungkan data dan simpan
@@ -129,25 +117,13 @@ class MobilController extends Controller
 
             // jika ada file gambar baru, hapus file lama dan simpan file baru
             if ($request->hasFile('gambar')) {
+                // Hapus file gambar lama dari storage
                 if ($mobil->gambar && Storage::disk('public')->exists($mobil->gambar)) {
                     Storage::disk('public')->delete($mobil->gambar);
-                    // delete also copy in public/storage if exists
-                    if (File::exists(public_path('storage/' . $mobil->gambar))) {
-                        File::delete(public_path('storage/' . $mobil->gambar));
-                    }
                 }
+                // Simpan file gambar baru
                 $mobilGambar = $request->file('gambar')->store('assets/mobil', 'public');
                 $data['gambar'] = $mobilGambar;
-                try {
-                    $source = storage_path('app/public/' . $mobilGambar);
-                    $targetDir = public_path('storage/' . dirname($mobilGambar));
-                    if (! File::exists($targetDir)) {
-                        File::makeDirectory($targetDir, 0755, true);
-                    }
-                    File::copy($source, public_path('storage/' . $mobilGambar));
-                } catch (\Exception $e) {
-                    // ignore copy errors
-                }
             }
 
             $data['slug'] = $slug;
