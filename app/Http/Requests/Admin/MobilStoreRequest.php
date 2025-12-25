@@ -26,8 +26,8 @@ class MobilStoreRequest extends FormRequest
     {
         return [
             'nopol' => ['required', Rule::unique('mobils', 'nopol')],
-            'nama' => ['required', Rule::unique('mobils', 'nama')],
-            'slug' => ['nullable', Rule::unique('mobils', 'slug')],
+            'nama' => 'required',  // Tidak perlu unique - bisa duplikat
+            'slug' => 'nullable',  // Tidak perlu unique - bisa duplikat
             'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
             'harga' => 'required|numeric',
             'tahun' => 'required|numeric',
@@ -53,25 +53,12 @@ class MobilStoreRequest extends FormRequest
      */
     public function messages()
     {
-        $nama = $this->input('nama');
         $nopol = $this->input('nopol');
-        $slug = $this->input('slug');
-
         $messages = [];
 
-        // Check if nama already exists and get the duplicate mobil name
-        if ($nama && \App\Models\Mobil::where('nama', $nama)->exists()) {
-            $messages['nama.unique'] = "Nama '{$nama}' sudah digunakan oleh mobil lain. Silakan gunakan nama lain.";
-        }
-
-        // Check if nopol already exists and get the duplicate mobil nopol
+        // Check if nopol already exists
         if ($nopol && \App\Models\Mobil::where('nopol', $nopol)->exists()) {
             $messages['nopol.unique'] = "Nopol '{$nopol}' sudah digunakan oleh mobil lain. Silakan gunakan nopol lain.";
-        }
-
-        // Check if slug already exists
-        if ($slug && \App\Models\Mobil::where('slug', $slug)->exists()) {
-            $messages['slug.unique'] = "Slug '{$slug}' sudah digunakan oleh mobil lain. Silakan gunakan slug lain.";
         }
 
         return $messages;
