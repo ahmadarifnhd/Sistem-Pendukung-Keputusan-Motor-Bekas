@@ -45,4 +45,34 @@ class MobilStoreRequest extends FormRequest
             'ketersediaan' => 'required',
         ];
     }
-}
+
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array
+     */
+    public function messages()
+    {
+        $nama = $this->input('nama');
+        $nopol = $this->input('nopol');
+        $slug = $this->input('slug');
+
+        $messages = [];
+
+        // Check if nama already exists and get the duplicate mobil name
+        if ($nama && \App\Models\Mobil::where('nama', $nama)->exists()) {
+            $messages['nama.unique'] = "Nama '{$nama}' sudah digunakan oleh mobil lain. Silakan gunakan nama lain.";
+        }
+
+        // Check if nopol already exists and get the duplicate mobil nopol
+        if ($nopol && \App\Models\Mobil::where('nopol', $nopol)->exists()) {
+            $messages['nopol.unique'] = "Nopol '{$nopol}' sudah digunakan oleh mobil lain. Silakan gunakan nopol lain.";
+        }
+
+        // Check if slug already exists
+        if ($slug && \App\Models\Mobil::where('slug', $slug)->exists()) {
+            $messages['slug.unique'] = "Slug '{$slug}' sudah digunakan oleh mobil lain. Silakan gunakan slug lain.";
+        }
+
+        return $messages;
+    }

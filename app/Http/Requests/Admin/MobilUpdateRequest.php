@@ -47,4 +47,35 @@ class MobilUpdateRequest extends FormRequest
             'ketersediaan' => 'required',
         ];
     }
-}
+
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array
+     */
+    public function messages()
+    {
+        $mobilId = $this->route('mobil')->id;
+        $nama = $this->input('nama');
+        $nopol = $this->input('nopol');
+        $slug = $this->input('slug');
+
+        $messages = [];
+
+        // Check if nama already exists on other mobil and get the duplicate mobil name
+        if ($nama && \App\Models\Mobil::where('nama', $nama)->where('id', '!=', $mobilId)->exists()) {
+            $messages['nama.unique'] = "Nama '{$nama}' sudah digunakan oleh mobil lain. Silakan gunakan nama lain.";
+        }
+
+        // Check if nopol already exists on other mobil
+        if ($nopol && \App\Models\Mobil::where('nopol', $nopol)->where('id', '!=', $mobilId)->exists()) {
+            $messages['nopol.unique'] = "Nopol '{$nopol}' sudah digunakan oleh mobil lain. Silakan gunakan nopol lain.";
+        }
+
+        // Check if slug already exists on other mobil
+        if ($slug && \App\Models\Mobil::where('slug', $slug)->where('id', '!=', $mobilId)->exists()) {
+            $messages['slug.unique'] = "Slug '{$slug}' sudah digunakan oleh mobil lain. Silakan gunakan slug lain.";
+        }
+
+        return $messages;
+    }
