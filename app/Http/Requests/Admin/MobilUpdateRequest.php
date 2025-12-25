@@ -67,3 +67,4 @@ class MobilUpdateRequest extends FormRequest
 
         return $messages;
     }
+}

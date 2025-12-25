@@ -63,3 +63,4 @@ class MobilStoreRequest extends FormRequest
 
         return $messages;
     }
+}
