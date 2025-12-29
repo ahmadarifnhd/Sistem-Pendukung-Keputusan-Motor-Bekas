@@ -25,7 +25,11 @@
             </div>
             <div class="form-group">
                 <label for="gambar">Gambar</label>
-                <input type="file" name="gambar" class="form-control" />
+                <div id="gambar-preview-container" style="margin-bottom: 10px;">
+                    <img id="gambar-preview" src="" style="max-width: 200px; display: none; border: 2px solid #ccc; padding: 5px; border-radius: 4px;" />
+                </div>
+                <input type="file" name="gambar" class="form-control" accept="image/*" />
+                <small class="text-muted">Format: JPG, PNG. Ukuran max: 5MB</small>
             </div>
             <div class="form-group">
                 <label for="harga">Harga</label>
@@ -143,20 +147,33 @@
     // Preview gambar sebelum upload
     document.querySelector('input[name="gambar"]').addEventListener('change', function(e) {
         const file = e.target.files[0];
+        const preview = document.querySelector('#gambar-preview');
+        
         if (file) {
+            // Validasi ukuran file (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran file terlalu besar. Maksimal 5MB');
+                this.value = '';
+                preview.style.display = 'none';
+                return;
+            }
+            
+            // Validasi tipe file
+            if (!file.type.startsWith('image/')) {
+                alert('File harus berupa gambar (JPG, PNG, dll)');
+                this.value = '';
+                preview.style.display = 'none';
+                return;
+            }
+            
             const reader = new FileReader();
             reader.onload = function(event) {
-                let preview = document.querySelector('#gambar-preview');
-                if (!preview) {
-                    preview = document.createElement('img');
-                    preview.id = 'gambar-preview';
-                    preview.style.maxWidth = '200px';
-                    preview.style.marginTop = '10px';
-                    e.target.parentElement.appendChild(preview);
-                }
                 preview.src = event.target.result;
+                preview.style.display = 'block';
             };
             reader.readAsDataURL(file);
+        } else {
+            preview.style.display = 'none';
         }
     });
 </script>

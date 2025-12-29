@@ -27,15 +27,18 @@
             <div class="form-group">
                 <label for="gambar">Gambar</label>
                 @php
-                $placeholder = asset('backend/img/undraw_profile.svg');
-                $currentImg = $mobil->gambar && file_exists(public_path('storage/'.$mobil->gambar))
-                ? url('/storage/'.$mobil->gambar)
-                : (file_exists(public_path('frontend/imgs/mobils/mobil-'.trim($mobil->nopol).'.png'))
-                ? asset('frontend/imgs/mobils/mobil-'.trim($mobil->nopol).'.png')
-                : $placeholder);
+                $placeholder = asset('backend/img/mobil-placeholder.svg');
+                // Gunakan path public/uploads langsung
+                $currentImg = $mobil->gambar ? asset($mobil->gambar) : $placeholder;
                 @endphp
-                <img src="{{ $currentImg }}" width="100" alt="{{ $mobil->nama }}">
-                <input type="file" name="gambar" class="form-control" />
+                <div style="margin-bottom: 10px;">
+                    <img id="gambar-current" src="{{ $currentImg }}" width="150" style="border: 2px solid #ccc; padding: 5px; border-radius: 4px;" alt="{{ $mobil->nama }}">
+                </div>
+                <input type="file" name="gambar" id="gambar-input" class="form-control" accept="image/*" />
+                <small class="text-muted d-block mt-2">Format: JPG, PNG. Ukuran max: 5MB
+                    <!-- @if($mobil->gambar)
+                    <small class="text-info d-block mt-1">📁 File: <code>{{ $mobil->gambar }}</code></small>
+                @endif -->
             </div>
             <div class="form-group">
                 <label for="harga">Harga</label>
@@ -137,11 +140,27 @@
     // Preview gambar sebelum upload
     document.querySelector('input[name="gambar"]').addEventListener('change', function(e) {
         const file = e.target.files[0];
+        const preview = document.querySelector('#gambar-current');
+
         if (file) {
+            // Validasi ukuran file (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran file terlalu besar. Maksimal 5MB');
+                this.value = '';
+                return;
+            }
+
+            // Validasi tipe file
+            if (!file.type.startsWith('image/')) {
+                alert('File harus berupa gambar (JPG, PNG, dll)');
+                this.value = '';
+                return;
+            }
+
             const reader = new FileReader();
             reader.onload = function(event) {
-                const preview = document.querySelector('img[alt="{{ $mobil->nama }}"]');
                 preview.src = event.target.result;
+                preview.style.border = '2px solid #4CAF50';
             };
             reader.readAsDataURL(file);
         }

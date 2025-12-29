@@ -53,26 +53,34 @@ class MobilController extends Controller
         // set slug dari input atau dari nama
         $slug = isset($data['slug']) && $data['slug'] ? Str::slug($data['slug'], '-') : Str::slug($data['nama'] ?? '', '-');
 
-        // double-check uniqueness (defensive). If validation already failed, this won't be reached.
+        // Cek uniqueness slug - jika ada duplikasi, berikan warning ke admin
         if (Mobil::where('slug', $slug)->exists()) {
-            return redirect()->back()->withInput()->withErrors(['slug' => 'Nama slug "' . $slug . '" sudah digunakan. Silakan gunakan nama lain.']);
+            return redirect()->back()->withInput()->withErrors([
+                'slug' => '⚠️ PERINGATAN: Slug "' . $slug . '" sudah digunakan. Setiap mobil harus memiliki slug yang unik! Silakan ubah nama atau tambahkan angka/karakter untuk membedakan (contoh: honda-mobilio-2, honda-mobilio-3, dll).'
+            ]);
         }
 
         // Handle file upload
-        if ($request->hasFile('gambar')) {
-            $gambar = $request->file('gambar')->store('assets/mobil', 'public');
-        } else {
-            $gambar = null;
+        $gambarPath = null;
+        if ($request->hasFile('gambar') && $request->file('gambar')->isValid()) {
+            try {
+                $file = $request->file('gambar');
+                $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                $file->move(public_path('uploads/mobils'), $filename);
+                $gambarPath = 'uploads/mobils/' . $filename;
+                $data['gambar'] = $gambarPath;
+            } catch (\Exception $e) {
+                return redirect()->back()->withInput()->withErrors([
+                    'gambar' => 'Gagal menyimpan file gambar: ' . $e->getMessage()
+                ]);
+            }
         }
 
-        // gabungkan data dan simpan
-        $createData = $data;
-        if ($gambar) {
-            $createData['gambar'] = $gambar;
-        }
-        $createData['slug'] = $slug;
+        // Set slug
+        $data['slug'] = $slug;
 
-        Mobil::create($createData);
+        // Create record
+        Mobil::create($data);
 
         return redirect()->route('mobils.index')->with([
             'message' => 'Data Berhasil Ditambahkan',
@@ -113,26 +121,51 @@ class MobilController extends Controller
     {
         if ($request->validated()) {
             $data = $request->validated();
-            $slug = Str::slug($request->nama, '-');
+            // Gunakan slug dari form input, bukan dari nama
+            $slug = isset($data['slug']) && $data['slug'] ? Str::slug($data['slug'], '-') : Str::slug($data['nama'] ?? '', '-');
 
-            // jika ada file gambar baru, hapus file lama dan simpan file baru
-            if ($request->hasFile('gambar')) {
-                // Hapus file gambar lama dari storage
-                if ($mobil->gambar && Storage::disk('public')->exists($mobil->gambar)) {
-                    Storage::disk('public')->delete($mobil->gambar);
+            // Cek apakah slug sudah digunakan oleh mobil lain (exclude mobil yang sedang diedit)
+            $existingSlug = Mobil::where('slug', $slug)
+                ->where('id', '!=', $mobil->id)
+                ->first();
+
+            if ($existingSlug) {
+                return redirect()->back()->withInput()->withErrors([
+                    'slug' => '⚠️ PERINGATAN: Slug "' . $slug . '" sudah digunakan oleh mobil lain. Setiap mobil harus memiliki slug yang unik. Silakan ubah nama atau tambahkan angka/karakter untuk membedakan (contoh: nama-mobil-2, nama-mobil-3, dll).'
+                ]);
+            }
+
+            // Handle file upload - PENTING: gunakan $request->file() bukan $data['gambar']
+            if ($request->hasFile('gambar') && $request->file('gambar')->isValid()) {
+                try {
+                    // Hapus file gambar lama
+                    if ($mobil->gambar && file_exists(public_path($mobil->gambar))) {
+                        unlink(public_path($mobil->gambar));
+                    }
+
+                    // Simpan file gambar baru
+                    $file = $request->file('gambar');
+                    $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                    $file->move(public_path('uploads/mobils'), $filename);
+                    $gambarPath = 'uploads/mobils/' . $filename;
+                    $data['gambar'] = $gambarPath;
+                } catch (\Exception $e) {
+                    return redirect()->back()->withInput()->withErrors([
+                        'gambar' => 'Gagal menyimpan file gambar: ' . $e->getMessage()
+                    ]);
                 }
-                // Simpan file gambar baru
-                $mobilGambar = $request->file('gambar')->store('assets/mobil', 'public');
-                $data['gambar'] = $mobilGambar;
             }
 
             $data['slug'] = $slug;
             $mobil->update($data);
+
+            return redirect()->route('mobils.index')->with([
+                'message' => 'Data Berhasil DiUpdate',
+                'alert-type' => 'success'
+            ]);
         }
-        return redirect()->route('mobils.index')->with([
-            'message' => 'Data Berhasil DiEdit',
-            'alert-type' => 'info'
-        ]);
+
+        return redirect()->back();
     }
 
     /**

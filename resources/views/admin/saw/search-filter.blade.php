@@ -11,7 +11,7 @@
                 <div class="col-md-4 mb-3 mb-md-0">
                     <div class="input-group">
                         <div class="input-group-prepend">
-                            <select class="form-control criteria-select" id="criteria1" data-column="1" style="border-radius: 0.25rem 0 0 0.25rem; max-width: 180px;">
+                            <select class="form-control criteria-select" id="criteria1" data-column="1" style="border-radius: 0.25rem 0 0 0.25rem; min-width: 180px;">
                                 <option value="">Pilih Kriteria</option>
                                 <option value="harga">Harga</option>
                                 <option value="kilometer">Kilometer (KM)</option>
@@ -29,7 +29,7 @@
                 <div class="col-md-4 mb-3 mb-md-0">
                     <div class="input-group">
                         <div class="input-group-prepend">
-                            <select class="form-control criteria-select" id="criteria2" data-column="2" style="border-radius: 0.25rem 0 0 0.25rem; max-width: 180px;">
+                            <select class="form-control criteria-select" id="criteria2" data-column="2" style="border-radius: 0.25rem 0 0 0.25rem; min-width: 180px;">
                                 <option value="">Pilih Kriteria</option>
                                 <option value="harga">Harga</option>
                                 <option value="kilometer">Kilometer (KM)</option>
@@ -47,7 +47,7 @@
                 <div class="col-md-4 mb-3 mb-md-0">
                     <div class="input-group">
                         <div class="input-group-prepend">
-                            <select class="form-control criteria-select" id="criteria3" data-column="3" style="border-radius: 0.25rem 0 0 0.25rem; max-width: 180px;">
+                            <select class="form-control criteria-select" id="criteria3" data-column="3" style="border-radius: 0.25rem 0 0 0.25rem; min-width: 180px;">
                                 <option value="">Pilih Kriteria</option>
                                 <option value="harga">Harga</option>
                                 <option value="kilometer">Kilometer (KM)</option>
@@ -68,7 +68,7 @@
                 <div class="col-md-4 mb-3 mb-md-0">
                     <div class="input-group">
                         <div class="input-group-prepend">
-                            <select class="form-control criteria-select" id="criteria4" data-column="4" style="border-radius: 0.25rem 0 0 0.25rem; max-width: 180px;">
+                            <select class="form-control criteria-select" id="criteria4" data-column="4" style="border-radius: 0.25rem 0 0 0.25rem; min-width: 180px;">
                                 <option value="">Pilih Kriteria</option>
                                 <option value="harga">Harga</option>
                                 <option value="kilometer">Kilometer (KM)</option>
@@ -86,7 +86,7 @@
                 <div class="col-md-4 mb-3 mb-md-0">
                     <div class="input-group">
                         <div class="input-group-prepend">
-                            <select class="form-control criteria-select" id="criteria5" data-column="5" style="border-radius: 0.25rem 0 0 0.25rem; max-width: 180px;">
+                            <select class="form-control criteria-select" id="criteria5" data-column="5" style="border-radius: 0.25rem 0 0 0.25rem; min-width: 180px;">
                                 <option value="">Pilih Kriteria</option>
                                 <option value="harga">Harga</option>
                                 <option value="kilometer">Kilometer (KM)</option>
@@ -104,7 +104,7 @@
                 <div class="col-md-4 mb-3 mb-md-0">
                     <div class="input-group">
                         <div class="input-group-prepend">
-                            <select class="form-control criteria-select" id="criteria6" data-column="6" style="border-radius: 0.25rem 0 0 0.25rem; max-width: 180px;">
+                            <select class="form-control criteria-select" id="criteria6" data-column="6" style="border-radius: 0.25rem 0 0 0.25rem; min-width: 180px;">
                                 <option value="">Pilih Kriteria</option>
                                 <option value="harga">Harga</option>
                                 <option value="kilometer">Kilometer (KM)</option>
@@ -279,7 +279,7 @@
             console.log('Filter yang diterapkan:', filters);
 
             // Nanti akan ditambah logic untuk filter table
-            alert('Filter akan diterapkan (logic untuk filter akan ditambahkan kemudian)'); // alert('Filter akan diterapkan (logic untuk filter akan ditambahkan kemudian)');
+            alert('Filter akan diterapkan dan ditambahkan kemudian (flow untuk cost & benefit masih rancu)'); // alert('Filter akan diterapkan (logic untuk filter akan ditambahkan kemudian)');
         });
 
         // Event listener untuk tombol Reset

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#f5f5f5"/>
+  
+  <!-- Car body -->
+  <ellipse cx="200" cy="180" rx="120" ry="50" fill="#b0b8c1"/>
+  
+  <!-- Car roof/cabin -->
+  <path d="M 140 140 L 160 80 L 240 80 L 260 140" fill="#a0a8b1" stroke="#333" stroke-width="2"/>
+  
+  <!-- Windows -->
+  <rect x="165" y="90" width="35" height="30" fill="#4a90e2" opacity="0.6" rx="3"/>
+  <rect x="210" y="90" width="35" height="30" fill="#4a90e2" opacity="0.6" rx="3"/>
+  
+  <!-- Wheels -->
+  <circle cx="140" cy="210" r="25" fill="#333"/>
+  <circle cx="140" cy="210" r="20" fill="#666"/>
+  <circle cx="140" cy="210" r="15" fill="#999"/>
+  
+  <circle cx="260" cy="210" r="25" fill="#333"/>
+  <circle cx="260" cy="210" r="20" fill="#666"/>
+  <circle cx="260" cy="210" r="15" fill="#999"/>
+  
+  <!-- Bumper front -->
+  <rect x="100" y="170" width="200" height="15" fill="#555" rx="2"/>
+  
+  <!-- Door line -->
+  <line x1="200" y1="140" x2="200" y2="180" stroke="#333" stroke-width="1"/>
+  
+  <!-- Headlight -->
+  <circle cx="110" cy="165" r="8" fill="#ffed4e"/>
+  <circle cx="290" cy="165" r="8" fill="#ffed4e"/>
+  
+  <!-- Text -->
+  <text x="200" y="260" font-family="Arial" font-size="20" fill="#666" text-anchor="middle">Gambar Mobil</text>
+</svg>
