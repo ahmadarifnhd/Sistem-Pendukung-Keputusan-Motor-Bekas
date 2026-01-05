@@ -29,7 +29,7 @@
                     <img id="gambar-preview" src="" style="max-width: 200px; display: none; border: 2px solid #ccc; padding: 5px; border-radius: 4px;" />
                 </div>
                 <input type="file" name="gambar" class="form-control" accept="image/*" />
-                <small class="text-muted">Format: JPG, PNG. Ukuran max: 5MB</small>
+                <small class="text-muted">Format: PNG atau JPG. Ukuran max: 1 MB</small>
             </div>
             <div class="form-group">
                 <label for="harga">Harga</label>
@@ -148,7 +148,7 @@
     document.querySelector('input[name="gambar"]').addEventListener('change', function(e) {
         const file = e.target.files[0];
         const preview = document.querySelector('#gambar-preview');
-        
+
         if (file) {
             // Validasi ukuran file (max 5MB)
             if (file.size > 5 * 1024 * 1024) {
@@ -157,7 +157,7 @@
                 preview.style.display = 'none';
                 return;
             }
-            
+
             // Validasi tipe file
             if (!file.type.startsWith('image/')) {
                 alert('File harus berupa gambar (JPG, PNG, dll)');
@@ -165,7 +165,7 @@
                 preview.style.display = 'none';
                 return;
             }
-            
+
             const reader = new FileReader();
             reader.onload = function(event) {
                 preview.src = event.target.result;

@@ -126,7 +126,7 @@ return [
     'string' => ':attribute harus berupa teks.',
     'timezone' => ':attribute harus berupa zona waktu yang valid.',
     'unique' => 'Nama :attribute sudah digunakan. Silakan gunakan nama lain.',
-    'uploaded' => 'Gagal mengunggah :attribute.',
+    'uploaded' => 'Gagal mengunggah :attribute. Maksimal 1 MB dan gunakan format PNG/JPG.',
     'url' => ':attribute harus berupa URL yang valid.',
     'uuid' => ':attribute harus berupa UUID yang valid.',
 
