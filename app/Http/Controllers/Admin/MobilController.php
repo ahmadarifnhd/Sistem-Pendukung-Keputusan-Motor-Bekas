@@ -83,7 +83,7 @@ class MobilController extends Controller
         Mobil::create($data);
 
         return redirect()->route('mobils.index')->with([
-            'message' => 'Data Berhasil Ditambahkan',
+            'message' => 'Data Berhasil di tambahkan',
             'alert-type' => 'success'
         ]);
     }
@@ -160,7 +160,7 @@ class MobilController extends Controller
             $mobil->update($data);
 
             return redirect()->route('mobils.index')->with([
-                'message' => 'Data Berhasil DiUpdate',
+                'message' => 'Data Berhasil di Update',
                 'alert-type' => 'success'
             ]);
         }
@@ -185,7 +185,7 @@ class MobilController extends Controller
         }
         $mobil->delete();
         return redirect()->back()->with([
-            'message' => 'Data Berhasil DiHapus',
+            'message' => 'Data Berhasil di Hapus',
             'alert-type' => 'danger'
         ]);
     }
