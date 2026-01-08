@@ -35,10 +35,7 @@
                     <img id="gambar-current" src="{{ $currentImg }}" width="150" style="border: 2px solid #ccc; padding: 5px; border-radius: 4px;" alt="{{ $mobil->nama }}">
                 </div>
                 <input type="file" name="gambar" id="gambar-input" class="form-control" accept="image/*" />
-                <small class="text-muted d-block mt-2">Format: PNG atau JPG. Ukuran max: 1 MB
-                    <!-- @if($mobil->gambar)
-                    <small class="text-info d-block mt-1">📁 File: <code>{{ $mobil->gambar }}</code></small>
-                @endif -->
+                <small class="text-muted d-block mt-2">Format: PNG atau JPG. Ukuran max: 5 MB</small>
             </div>
             <div class="form-group">
                 <label for="harga">Harga</label>
