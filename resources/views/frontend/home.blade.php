@@ -139,7 +139,7 @@
                                     <div class="product-img product-img-zoom">
                                         <a href="{{route('detail', $mobil->slug)}}">
                                             @php
-                                            $placeholder = asset('backend/img/undraw_profile.svg');
+                                            $placeholder = asset('backend/img/mobil-placeholder.svg');
                                             // Prioritas gambar:
                                             // 1) Jika ada file di storage (uploaded) -> gunakan /storage/...
                                             // 2) Jika tidak ada, coba gunakan gambar statis di public/frontend/imgs/mobils berdasarkan nopol

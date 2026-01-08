@@ -196,7 +196,7 @@
                             // 1) Jika ada file di storage (uploaded) -> gunakan /storage/...
                             // 2) Jika tidak ada, coba gunakan gambar statis di public/frontend/imgs/mobils berdasarkan nopol
                             // 3) Jika tidak ada juga, gunakan placeholder default
-                            $placeholder = asset('backend/img/undraw_profile.svg');
+                            $placeholder = asset('backend/img/mobil-placeholder.svg');
                             if ($mobil->gambar && file_exists(public_path('storage/' . $mobil->gambar))) {
                             $img = url('/storage/' . $mobil->gambar);
                             } elseif ($mobil->gambar && file_exists(public_path($mobil->gambar))) {
