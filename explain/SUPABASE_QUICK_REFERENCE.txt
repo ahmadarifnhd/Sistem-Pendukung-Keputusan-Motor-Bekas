@@ -1,0 +1,74 @@
+🔗 QUICK LINKS & CREDENTIALS
+═══════════════════════════════════════════════════════════════════
+
+📊 SUPABASE DASHBOARD
+Project ID: nmjloelvqyigmmifdlkc
+URL: https://app.supabase.com/project/nmjloelvqyigmmifdlkc
+
+Langsung ke Storage: 
+https://app.supabase.com/project/nmjloelvqyigmmifdlkc/storage/buckets
+
+Langsung ke API Settings:
+https://app.supabase.com/project/nmjloelvqyigmmifdlkc/settings/api
+
+
+═══════════════════════════════════════════════════════════════════
+
+🔐 CREDENTIALS ANDA (dari .env)
+──────────────────────────────
+
+Supabase URL:
+https://nmjloelvqyigmmifdlkc.supabase.co
+
+Anon Key:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tamxvZWx2cXlpZ21taWZkbGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg0OTUwOTksImV4cCI6MjA4NDA3MTA5OX0.aA2otKD8K4JvmRRTcgZNQk5TE8W63NRYqPIFyuWIMQ0
+
+Bucket Name:
+mobil-images
+
+Max File Size:
+5242880 bytes (5 MB)
+
+
+═══════════════════════════════════════════════════════════════════
+
+🧪 TESTING
+───────────
+
+Local:
+http://localhost:8000/admin/test-supabase
+
+Production:
+https://spk-tukumobil.vercel.app/admin/test-supabase
+
+
+═══════════════════════════════════════════════════════════════════
+
+📋 CHECKLIST SEBELUM TEST
+─────────────────────────
+
+□ Bucket "mobil-images" sudah dibuat
+□ Bucket diset sebagai PUBLIC
+□ Storage Policies sudah dikonfigurasi:
+  □ Allow public read (SELECT)
+  □ Allow authenticated upload (INSERT)
+□ CORS sudah dikonfigurasi dengan domain Anda
+□ File .env sudah diupdate dengan Supabase credentials
+□ Command php artisan config:clear sudah dijalankan
+
+
+═══════════════════════════════════════════════════════════════════
+
+📞 TROUBLESHOOTING
+──────────────────
+
+Jika ada error saat upload:
+1. Cek halaman testing: /admin/test-supabase
+2. Lihat error message yang detail
+3. Verifikasi konfigurasi Supabase
+4. Cek log: storage/logs/laravel.log
+5. Jalankan: php artisan config:clear
+6. Try again
+
+
+═══════════════════════════════════════════════════════════════════

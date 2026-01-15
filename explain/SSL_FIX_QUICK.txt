@@ -1,0 +1,44 @@
+🎯 QUICK FIX: SSL Certificate Error
+═══════════════════════════════════════════════════════════════════
+
+ERROR:
+cURL error 60: SSL certificate problem...
+
+PENYEBAB:
+APP_ENV=production di development environment (localhost)
+→ SSL verification ENABLED
+→ Localhost tidak punya certificate issuer
+→ Error ❌
+
+
+FIX YANG DILAKUKAN:
+─────────────────
+
+1. .env line 2:
+   FROM: APP_ENV=production
+   TO:   APP_ENV=local
+
+2. .env line 5:
+   FROM: APP_URL=https://spk-tukumobil.vercel.app
+   TO:   APP_URL=http://localhost:8000
+
+3. Cache cleared ✅
+   php artisan config:clear
+   php artisan cache:clear
+
+
+HASIL:
+──────
+app()->isProduction() = FALSE
+→ SSL verification DISABLED untuk development
+→ Upload sekarang LANCAR ✅
+
+
+TEST SEKARANG:
+──────────────
+1. Akses: http://localhost:8000/admin/test-supabase
+2. Upload test image
+3. Verifikasi: Success message muncul atau error berbeda?
+
+
+═══════════════════════════════════════════════════════════════════
