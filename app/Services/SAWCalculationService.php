@@ -23,7 +23,7 @@ class SAWCalculationService
     public function calculateSAW()
     {
         $mobils = Mobil::all();
-        
+
         if ($mobils->isEmpty()) {
             return [];
         }
@@ -50,7 +50,7 @@ class SAWCalculationService
         $kriteria = Kriteria::all();
         $bobots = [];
         $totalBobot = 0;
-        
+
         foreach ($kriteria as $k) {
             $bobots[$k->id] = (float) $k->bobot;
             $totalBobot += $bobots[$k->id];
@@ -67,26 +67,37 @@ class SAWCalculationService
         // Untuk normalisasi SAW yang proper
         $minScores = [];
         $maxScores = [];
-        
+
+        $i = 1;
         foreach ($kriteria as $k) {
             $idx = $k->id;
-            $scoreKey = 'C' . (array_search($idx, $kriteria->pluck('id')->toArray()) + 1);
-            
+            $scoreKey = 'C' . $i;
+
             // Min dan max dari scores
-            $minScores[$idx] = min(array_column(array_column($allScores, 'scores'), $scoreKey));
-            $maxScores[$idx] = max(array_column(array_column($allScores, 'scores'), $scoreKey));
+            $scores = array_column($allScores, 'scores');
+            $scoreValues = array_column($scores, $scoreKey);
+
+            if (!empty($scoreValues)) {
+                $minScores[$idx] = min($scoreValues);
+                $maxScores[$idx] = max($scoreValues);
+            } else {
+                $minScores[$idx] = 0;
+                $maxScores[$idx] = 0;
+            }
+
+            $i++;
         }
 
         // Step 4: Normalisasi scores berdasarkan atribut kriteria (benefit/cost)
         $normalized = [];
         foreach ($allScores as $mobilId => $data) {
             $normalized[$mobilId] = [];
-            
+
             $i = 1;
             foreach ($kriteria as $k) {
                 $scoreKey = 'C' . $i;
-                $score = $data['scores'][$scoreKey];
-                
+                $score = $data['scores'][$scoreKey] ?? 0;
+
                 if ($k->atribut === 'Cost') {
                     // Cost: min/score (semakin kecil semakin baik)
                     if ($score > 0) {
@@ -102,21 +113,24 @@ class SAWCalculationService
                         $normalized[$mobilId][$scoreKey] = 0;
                     }
                 }
-                
+
                 $i++;
             }
         }
 
         // Step 5: Hitung skor akhir dengan agregasi terbobot
         $finalScores = [];
+        foreach ($allScores as $mobilId => $data) {
+            $finalScores[$mobilId] = 0;
+        }
+
         $i = 1;
         foreach ($kriteria as $k) {
             $scoreKey = 'C' . $i;
-            foreach ($normalized as $mobilId => &$normData) {
-                if (!isset($finalScores[$mobilId])) {
-                    $finalScores[$mobilId] = 0;
+            foreach ($normalized as $mobilId => $normData) {
+                if (isset($normData[$scoreKey])) {
+                    $finalScores[$mobilId] += $normData[$scoreKey] * $bobots[$k->id];
                 }
-                $finalScores[$mobilId] += $normData[$scoreKey] * $bobots[$k->id];
             }
             $i++;
         }
@@ -133,6 +147,7 @@ class SAWCalculationService
         $result = [];
         foreach ($allScores as $mobilId => $data) {
             $result[$mobilId] = [
+                'id' => $mobilId,
                 'nama' => $data['nama'],
                 'raw_values' => $data['raw'],
                 'scores' => $data['scores'],

@@ -193,21 +193,39 @@
                         <td>
                             @php
                             // Prioritas gambar:
-                            // 1) Jika ada file di storage (uploaded) -> gunakan /storage/...
-                            // 2) Jika tidak ada, coba gunakan gambar statis di public/frontend/imgs/mobils berdasarkan nopol
-                            // 3) Jika tidak ada juga, gunakan placeholder default
+                            // 1) Jika gambar adalah URL absolut (dari Supabase) -> gunakan langsung
+                            // 2) Jika ada file di storage lokal -> gunakan /storage/...
+                            // 3) Jika ada gambar statis di public/frontend/imgs/mobils berdasarkan nopol
+                            // 4) Jika tidak ada, gunakan placeholder default
                             $placeholder = asset('backend/img/mobil-placeholder.svg');
-                            if ($mobil->gambar && file_exists(public_path('storage/' . $mobil->gambar))) {
-                            $img = url('/storage/' . $mobil->gambar);
-                            } elseif ($mobil->gambar && file_exists(public_path($mobil->gambar))) {
-                            $img = asset($mobil->gambar);
+                            
+                            if ($mobil->gambar) {
+                                // Cek apakah gambar adalah URL absolut (dari Supabase atau sumber lain)
+                                if (filter_var($mobil->gambar, FILTER_VALIDATE_URL)) {
+                                    $img = $mobil->gambar;
+                                } elseif (file_exists(public_path('storage/' . $mobil->gambar))) {
+                                    // Path lokal di storage
+                                    $img = url('/storage/' . $mobil->gambar);
+                                } elseif (file_exists(public_path($mobil->gambar))) {
+                                    // Path relatif dari public
+                                    $img = asset($mobil->gambar);
+                                } else {
+                                    // Cek gambar statis
+                                    $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
+                                    if (file_exists(public_path($staticPath))) {
+                                        $img = asset($staticPath);
+                                    } else {
+                                        $img = $placeholder;
+                                    }
+                                }
                             } else {
-                            $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
-                            if (file_exists(public_path($staticPath))) {
-                            $img = asset($staticPath);
-                            } else {
-                            $img = $placeholder;
-                            }
+                                // Jika tidak ada gambar, cek static path dulu
+                                $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
+                                if (file_exists(public_path($staticPath))) {
+                                    $img = asset($staticPath);
+                                } else {
+                                    $img = $placeholder;
+                                }
                             }
                             @endphp
                             <img src="{{ $img }}"
