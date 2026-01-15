@@ -71,13 +71,15 @@ class HitungController extends Controller
         $widget5 = ['kriterias' => $bobots['C5'] ?? 0.1];
         $widget6 = ['kriterias' => $bobots['C6'] ?? 0.05];
 
-        // Ambil mobil berdasarkan urutan ranking dari sawResult
+        // Ambil mobil berdasarkan ID dari sawResult
         $rankedMobils = [];
         if (!empty($sawResult) && is_array($sawResult)) {
             foreach ($sawResult as $result) {
-                $mobil = \App\Models\Mobil::where('nama', $result['nama'])->first();
-                if ($mobil) {
-                    $rankedMobils[] = $mobil;
+                if (isset($result['id'])) {
+                    $mobil = \App\Models\Mobil::find($result['id']);
+                    if ($mobil) {
+                        $rankedMobils[] = $mobil;
+                    }
                 }
             }
         }
