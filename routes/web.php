@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\HitungController;
 use \App\Http\Controllers\Admin\KriteriaController;
 use \App\Http\Controllers\Admin\AlternatifController;
 use \App\Http\Controllers\Admin\MobilController;
+use \App\Http\Controllers\Admin\TestSupabaseController;
 use \App\Http\Controllers\HomeController;
 use \App\Http\Controllers\Admin\DashboardController;
 use \App\Http\Controllers\Admin\MessageController;
@@ -33,6 +34,11 @@ Route::get('admin/dashboard', [\App\Http\Controllers\Admin\DashboardController::
     ->middleware('is_admin');
 
 Route::get('admin/messages', [\App\Http\Controllers\Admin\MessageController::class, 'index'])->name('admin.messages.index');
+
+// Supabase Testing Route
+Route::get('admin/test-supabase', [TestSupabaseController::class, 'index'])->name('admin.test-supabase.index');
+Route::post('admin/test-supabase/upload', [TestSupabaseController::class, 'testUpload'])->name('admin.test-supabase.upload');
+Route::get('admin/test-supabase/logs', [TestSupabaseController::class, 'logs'])->name('admin.test-supabase.logs');
 
 Route::resource('admin/mobils', \App\Http\Controllers\Admin\MobilController::class);
 Route::get('admin/mobils/check-slug', [\App\Http\Controllers\Admin\MobilController::class, 'checkSlug'])->name('admin.mobils.checkSlug');

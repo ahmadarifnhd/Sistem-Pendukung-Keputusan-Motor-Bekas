@@ -26,10 +26,10 @@
             <div class="form-group">
                 <label for="gambar">Gambar</label>
                 <div id="gambar-preview-container" style="margin-bottom: 10px;">
-                    <img id="gambar-preview" src="" style="max-width: 200px; display: none; border: 2px solid #ccc; padding: 5px; border-radius: 4px;" />
+                    <img id="gambar-preview" src="" style="max-width: 200px; display: none; border: 2px solid #ccc; padding: 5px; border-radius: 4px;" alt="Preview" />
                 </div>
                 <input type="file" name="gambar" class="form-control" accept="image/*" />
-                <small class="text-muted">Format: PNG atau JPG. Ukuran max: 1 MB</small>
+                <small class="text-muted">Format: PNG atau JPG. Ukuran max: 5 MB</small>
             </div>
             <div class="form-group">
                 <label for="harga">Harga</label>

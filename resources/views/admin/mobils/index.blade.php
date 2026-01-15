@@ -53,13 +53,9 @@
                         <tr>
                             <td>
                                 @php
-                                // Gunakan gambar dari public/uploads folder
                                 $placeholder = asset('backend/img/mobil-placeholder.svg');
-                                if (!empty($mobil->gambar)) {
-                                $img = asset($mobil->gambar);
-                                } else {
-                                $img = $placeholder;
-                                }
+                                // Gambar berupa URL dari Supabase atau placeholder
+                                $img = !empty($mobil->gambar) ? $mobil->gambar : $placeholder;
                                 @endphp
                                 <img src="{{ $img }}" width="60" alt="{{ $mobil->nama }}"
                                     style="object-fit: cover; height: 60px; width: auto; border-radius: 4px;"

@@ -27,9 +27,9 @@
             <div class="form-group">
                 <label for="gambar">Gambar</label>
                 @php
+                // Gunakan placeholder jika tidak ada gambar
                 $placeholder = asset('backend/img/mobil-placeholder.svg');
-                // Gunakan path public/uploads langsung
-                $currentImg = $mobil->gambar ? asset($mobil->gambar) : $placeholder;
+                $currentImg = !empty($mobil->gambar) ? $mobil->gambar : $placeholder;
                 @endphp
                 <div style="margin-bottom: 10px;">
                     <img id="gambar-current" src="{{ $currentImg }}" width="150" style="border: 2px solid #ccc; padding: 5px; border-radius: 4px;" alt="{{ $mobil->nama }}">

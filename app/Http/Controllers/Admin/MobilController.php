@@ -12,12 +12,18 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\Admin\MobilStoreRequest;
 use App\Http\Requests\Admin\MobilUpdateRequest;
-// use Illuminate\Support\Facades\Storage;
-// use Illuminate\Support\Carbon;
+use App\Services\SupabaseService;
 
 
 class MobilController extends Controller
 {
+    protected $supabaseService;
+
+    public function __construct(SupabaseService $supabaseService)
+    {
+        $this->supabaseService = $supabaseService;
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -60,20 +66,19 @@ class MobilController extends Controller
             ]);
         }
 
-        // Handle file upload
-        $gambarPath = null;
+        // Handle file upload ke Supabase
+        $gambarUrl = null;
         if ($request->hasFile('gambar') && $request->file('gambar')->isValid()) {
-            try {
-                $file = $request->file('gambar');
-                $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('uploads/mobils'), $filename);
-                $gambarPath = 'uploads/mobils/' . $filename;
-                $data['gambar'] = $gambarPath;
-            } catch (\Exception $e) {
+            $uploadResult = $this->supabaseService->uploadFile($request->file('gambar'), 'mobils');
+            
+            if (!$uploadResult['success']) {
                 return redirect()->back()->withInput()->withErrors([
-                    'gambar' => 'Gagal menyimpan file gambar: ' . $e->getMessage()
+                    'gambar' => 'Gagal menyimpan gambar: ' . $uploadResult['error']
                 ]);
             }
+            
+            $gambarUrl = $uploadResult['url'];
+            $data['gambar'] = $gambarUrl;
         }
 
         // Set slug
@@ -135,25 +140,21 @@ class MobilController extends Controller
                 ]);
             }
 
-            // Handle file upload - PENTING: gunakan $request->file() bukan $data['gambar']
+            // Handle file upload - update gambar jika ada file baru
             if ($request->hasFile('gambar') && $request->file('gambar')->isValid()) {
-                try {
-                    // Hapus file gambar lama
-                    if ($mobil->gambar && file_exists(public_path($mobil->gambar))) {
-                        unlink(public_path($mobil->gambar));
-                    }
-
-                    // Simpan file gambar baru
-                    $file = $request->file('gambar');
-                    $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-                    $file->move(public_path('uploads/mobils'), $filename);
-                    $gambarPath = 'uploads/mobils/' . $filename;
-                    $data['gambar'] = $gambarPath;
-                } catch (\Exception $e) {
+                $uploadResult = $this->supabaseService->replaceFile(
+                    $request->file('gambar'),
+                    $mobil->gambar, // Old file URL
+                    'mobils'
+                );
+                
+                if (!$uploadResult['success']) {
                     return redirect()->back()->withInput()->withErrors([
-                        'gambar' => 'Gagal menyimpan file gambar: ' . $e->getMessage()
+                        'gambar' => 'Gagal menyimpan gambar: ' . $uploadResult['error']
                     ]);
                 }
+                
+                $data['gambar'] = $uploadResult['url'];
             }
 
             $data['slug'] = $slug;
@@ -176,14 +177,13 @@ class MobilController extends Controller
      */
     public function destroy(Mobil $mobil)
     {
-        // delete gambar dari disk public jika ada
-        if ($mobil->gambar && Storage::disk('public')->exists($mobil->gambar)) {
-            Storage::disk('public')->delete($mobil->gambar);
-            if (File::exists(public_path('storage/' . $mobil->gambar))) {
-                File::delete(public_path('storage/' . $mobil->gambar));
-            }
+        // Hapus gambar dari Supabase jika ada
+        if ($mobil->gambar) {
+            $this->supabaseService->deleteFile($mobil->gambar);
         }
+        
         $mobil->delete();
+        
         return redirect()->back()->with([
             'message' => 'Data Berhasil di Hapus',
             'alert-type' => 'danger'
