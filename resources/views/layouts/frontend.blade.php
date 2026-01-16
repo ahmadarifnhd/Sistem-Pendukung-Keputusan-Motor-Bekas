@@ -15,6 +15,9 @@
     <link rel="stylesheet" href="{{ asset('frontend') }}/css/main.css">
     <link rel="stylesheet" href="{{ asset('frontend') }}/css/custom.css">
 
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <!-- Batas garis tampilan Mobile -->
     <style>
         @media (max-width: 768px) {
