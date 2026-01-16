@@ -23,7 +23,26 @@ class HomeController extends Controller
     }
     public function spk()
     {
-        return view('frontend.spk');
+        // Ambil service SAW calculation
+        $sawService = app('App\Services\SAWCalculationService');
+
+        // Hitung SAW
+        $sawResult = $sawService->calculateSAW();
+
+        // Ambil mobil berdasarkan ID dari sawResult
+        $rankedMobils = [];
+        if (!empty($sawResult) && is_array($sawResult)) {
+            foreach ($sawResult as $result) {
+                if (isset($result['id'])) {
+                    $mobil = Mobil::find($result['id']);
+                    if ($mobil) {
+                        $rankedMobils[] = $mobil;
+                    }
+                }
+            }
+        }
+
+        return view('frontend.spk', compact('rankedMobils', 'sawResult'));
     }
     public function about()
     {

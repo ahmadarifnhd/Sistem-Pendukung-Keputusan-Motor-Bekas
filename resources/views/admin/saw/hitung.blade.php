@@ -149,13 +149,57 @@
 <!-- Hasil Pemilihan Mobil Terbaik -->
 @if(!empty($rankedMobils) && count($rankedMobils) > 0)
 
-<!-- Filter Pencarian Mobil -->
-@include('admin.saw.search-filter')
-
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         <h5 class="m-0 font-weight-bold text-primary">Hasil Pemilihan Mobil Terbaik</h5>
     </div>
+
+    <!-- Kolom Filter (Cost dan Benefit) -->
+    <div class="card-body border-bottom">
+        <h6 class="mb-4 text-dark">
+            Filter Pencarian Mobil Berdasarkan Kriteria
+        </h6>
+
+        <!-- Input Area -->
+        <div class="row g-4">
+            <div class="col-md-6">
+                <!-- <label class="form-label text-muted">Kriteria</label> -->
+                <select class="form-control criteria-select"
+                    id="criteria1"
+                    data-column="1"
+                    data-criteria="">
+                    <option value="">Pilih Kriteria</option>
+                    <option value="harga" data-criteria="cost">Harga</option>
+                    <option value="kilometer" data-criteria="cost">Kilometer (KM)</option>
+                    <option value="tahun" data-criteria="benefit">Tahun</option>
+                    <option value="mesin" data-criteria="benefit">Kapasitas Mesin (CC)</option>
+                    <option value="penumpang" data-criteria="benefit">Kapasitas Penumpang</option>
+                    <option value="bahan_bakar" data-criteria="benefit">Bahan Bakar</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <!-- <label class="form-label text-muted">Nilai</label> -->
+                <input type="text"
+                    id="input1"
+                    class="form-control criteria-input"
+                    placeholder="Masukkan nilai"
+                    disabled>
+            </div>
+        </div>
+
+        <!-- Button Area -->
+        <div class="mt-4">
+            <button type="button" class="btn btn-dark px-5" id="searchBtn" style="margin-right: 15px;">
+                <i class="fas fa-search me-3"></i> Cari
+            </button>
+            <button type="reset" class="btn btn-outline-secondary px-5" id="resetBtn">
+                <i class="fas fa-redo me-3"></i> Reset
+            </button>
+        </div>
+    </div>
+
+
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-bordered table-hover" width="100%" cellspacing="0">
@@ -182,9 +226,10 @@
                     $badgeClass = ($index + 1) == 1 ? 'badge-success' :
                     (($index + 1) == 2 ? 'badge-info' :
                     (($index + 1) == 3 ? 'badge-warning' : 'badge-secondary'));
-                    $bgClass = ($index + 1) == 1 ? 'bg-light-success' :
-                    (($index + 1) == 2 ? 'bg-light-info' :
-                    (($index + 1) == 3 ? 'bg-light-warning' : ''));
+                    // $bgClass = ($index + 1) == 1 ? 'bg-light-success' :
+                    // (($index + 1) == 2 ? 'bg-light-info' :
+                    // (($index + 1) == 3 ? 'bg-light-warning' : ''));
+                    $bgClass = '';
                     @endphp
                     <tr class="{{ $bgClass }}">
                         <td>
@@ -198,34 +243,34 @@
                             // 3) Jika ada gambar statis di public/frontend/imgs/mobils berdasarkan nopol
                             // 4) Jika tidak ada, gunakan placeholder default
                             $placeholder = asset('backend/img/mobil-placeholder.svg');
-                            
+
                             if ($mobil->gambar) {
-                                // Cek apakah gambar adalah URL absolut (dari Supabase atau sumber lain)
-                                if (filter_var($mobil->gambar, FILTER_VALIDATE_URL)) {
-                                    $img = $mobil->gambar;
-                                } elseif (file_exists(public_path('storage/' . $mobil->gambar))) {
-                                    // Path lokal di storage
-                                    $img = url('/storage/' . $mobil->gambar);
-                                } elseif (file_exists(public_path($mobil->gambar))) {
-                                    // Path relatif dari public
-                                    $img = asset($mobil->gambar);
-                                } else {
-                                    // Cek gambar statis
-                                    $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
-                                    if (file_exists(public_path($staticPath))) {
-                                        $img = asset($staticPath);
-                                    } else {
-                                        $img = $placeholder;
-                                    }
-                                }
+                            // Cek apakah gambar adalah URL absolut (dari Supabase atau sumber lain)
+                            if (filter_var($mobil->gambar, FILTER_VALIDATE_URL)) {
+                            $img = $mobil->gambar;
+                            } elseif (file_exists(public_path('storage/' . $mobil->gambar))) {
+                            // Path lokal di storage
+                            $img = url('/storage/' . $mobil->gambar);
+                            } elseif (file_exists(public_path($mobil->gambar))) {
+                            // Path relatif dari public
+                            $img = asset($mobil->gambar);
                             } else {
-                                // Jika tidak ada gambar, cek static path dulu
-                                $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
-                                if (file_exists(public_path($staticPath))) {
-                                    $img = asset($staticPath);
-                                } else {
-                                    $img = $placeholder;
-                                }
+                            // Cek gambar statis
+                            $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
+                            if (file_exists(public_path($staticPath))) {
+                            $img = asset($staticPath);
+                            } else {
+                            $img = $placeholder;
+                            }
+                            }
+                            } else {
+                            // Jika tidak ada gambar, cek static path dulu
+                            $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
+                            if (file_exists(public_path($staticPath))) {
+                            $img = asset($staticPath);
+                            } else {
+                            $img = $placeholder;
+                            }
                             }
                             @endphp
                             <img src="{{ $img }}"
@@ -268,3 +313,221 @@
 @endif
 
 @endsection
+
+<!-- Function Filtering and Searching -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const criteriaSelect = document.getElementById('criteria1');
+        const valueInput = document.getElementById('input1');
+        const searchBtn = document.getElementById('searchBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        // Cari table terakhir di halaman (tabel data mobil)
+        const tables = document.querySelectorAll('table');
+        const tableBody = tables[tables.length - 1]?.querySelector('tbody');
+
+        if (!tableBody) {
+            console.error('Table tidak ditemukan');
+            return;
+        }
+
+        let mobilsData = [];
+        let originalMobilsData = []; // Simpan data asli untuk reset
+
+        // Kumpulkan data mobil dari tabel
+        function collectMobilsData() {
+            const rows = tableBody.querySelectorAll('tr');
+            mobilsData = [];
+
+            rows.forEach((row, index) => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length > 0) {
+                    const nopol = cells[2]?.textContent.trim() || '';
+                    const nama = cells[3]?.textContent.trim() || '';
+                    const harga = parseInt(cells[4]?.textContent.trim()) || 0;
+                    const tahun = parseInt(cells[5]?.textContent.trim()) || 0;
+                    const kilometer = parseInt(cells[6]?.textContent.trim().replace(' KM', '')) || 0;
+                    const mesin = parseInt(cells[8]?.textContent.trim()) || 0;
+                    const seater = parseInt(cells[9]?.textContent.trim()) || 0;
+                    const bahanBakar = cells[7]?.textContent.trim() || '';
+
+                    mobilsData.push({
+                        index: index,
+                        element: row.cloneNode(true),
+                        nopol: nopol,
+                        nama: nama,
+                        harga: harga,
+                        tahun: tahun,
+                        kilometer: kilometer,
+                        mesin: mesin,
+                        seater: seater,
+                        bahanBakar: bahanBakar
+                    });
+                }
+            });
+            console.log('Data mobil:', mobilsData);
+        }
+
+        // Enable/disable input berdasarkan kriteria
+        criteriaSelect.addEventListener('change', function() {
+            if (this.value) {
+                valueInput.disabled = false;
+                valueInput.focus();
+            } else {
+                valueInput.disabled = true;
+                valueInput.value = '';
+            }
+        });
+
+        // Fungsi pencarian
+        searchBtn.addEventListener('click', function() {
+            const selectedCriteria = criteriaSelect.value;
+            const inputValue = valueInput.value;
+
+            console.log('Search clicked - Kriteria:', selectedCriteria, 'Nilai:', inputValue);
+
+            if (!selectedCriteria) {
+                alert('Pilih kriteria terlebih dahulu!');
+                return;
+            }
+
+            if (!inputValue) {
+                alert('Masukkan nilai pencarian!');
+                return;
+            }
+
+            collectMobilsData();
+            const searchValue = parseFloat(inputValue);
+
+            console.log('Search value:', searchValue);
+
+            // Sort berdasarkan tipe kriteria
+            let sortedData = [...mobilsData];
+
+            if (selectedCriteria === 'harga') {
+                // Cost: ascending (terendah ke tertinggi)
+                sortedData.sort((a, b) => a.harga - b.harga);
+            } else if (selectedCriteria === 'kilometer') {
+                // Cost: ascending
+                sortedData.sort((a, b) => a.kilometer - b.kilometer);
+            } else if (selectedCriteria === 'tahun') {
+                // Benefit: descending (tertinggi ke terendah)
+                sortedData.sort((a, b) => b.tahun - a.tahun);
+            } else if (selectedCriteria === 'mesin') {
+                // Benefit: descending
+                sortedData.sort((a, b) => b.mesin - a.mesin);
+            } else if (selectedCriteria === 'penumpang') {
+                // Benefit: descending
+                sortedData.sort((a, b) => b.seater - a.seater);
+            } else if (selectedCriteria === 'bahan_bakar') {
+                // Tidak perlu sort khusus untuk bahan bakar
+            }
+
+            // Cari nilai terdekat atau sama dengan input
+            let matchedMobils = [];
+            let closestMobil = null;
+            let minDifference = Infinity;
+
+            sortedData.forEach(mobil => {
+                let actualValue = 0;
+                let isExactMatch = false;
+
+                if (selectedCriteria === 'harga') {
+                    actualValue = mobil.harga;
+                    const difference = Math.abs(actualValue - searchValue);
+                    if (difference < minDifference) {
+                        minDifference = difference;
+                        closestMobil = mobil;
+                    }
+                } else if (selectedCriteria === 'kilometer') {
+                    actualValue = mobil.kilometer;
+                    const difference = Math.abs(actualValue - searchValue);
+                    if (difference < minDifference) {
+                        minDifference = difference;
+                        closestMobil = mobil;
+                    }
+                } else if (selectedCriteria === 'tahun') {
+                    actualValue = mobil.tahun;
+                    const difference = Math.abs(actualValue - searchValue);
+                    if (difference < minDifference) {
+                        minDifference = difference;
+                        closestMobil = mobil;
+                    }
+                } else if (selectedCriteria === 'mesin') {
+                    actualValue = mobil.mesin;
+                    const difference = Math.abs(actualValue - searchValue);
+                    if (difference < minDifference) {
+                        minDifference = difference;
+                        closestMobil = mobil;
+                    }
+                } else if (selectedCriteria === 'penumpang') {
+                    // Untuk penumpang, cari yang sama persis
+                    if (mobil.seater === searchValue) {
+                        matchedMobils.push(mobil);
+                        isExactMatch = true;
+                    }
+                } else if (selectedCriteria === 'bahan_bakar') {
+                    // Untuk bahan bakar, cari yang sama persis (case-insensitive)
+                    if (mobil.bahanBakar.toLowerCase() === inputValue.toLowerCase()) {
+                        matchedMobils.push(mobil);
+                        isExactMatch = true;
+                    }
+                }
+            });
+
+            // Tampilkan hasil di tabel
+            tableBody.innerHTML = '';
+            sortedData.forEach((mobil) => {
+                const newRow = mobil.element.cloneNode(true);
+
+                // Highlight baris yang cocok
+                if (selectedCriteria === 'bahan_bakar' || selectedCriteria === 'penumpang') {
+                    // Untuk kriteria exact match
+                    if (matchedMobils.some(m => m.nopol === mobil.nopol)) {
+                        newRow.classList.remove('bg-light-info', 'bg-light-warning');
+                        newRow.classList.add('bg-light-success');
+                    } else {
+                        newRow.classList.remove('bg-light-success', 'bg-light-info', 'bg-light-warning');
+                    }
+                } else {
+                    // Untuk kriteria nilai terdekat
+                    if (closestMobil && mobil.nopol === closestMobil.nopol) {
+                        newRow.classList.remove('bg-light-info', 'bg-light-warning');
+                        newRow.classList.add('bg-light-success');
+                    } else {
+                        newRow.classList.remove('bg-light-success', 'bg-light-info', 'bg-light-warning');
+                    }
+                }
+
+                tableBody.appendChild(newRow);
+            });
+
+            console.log('Baris yang cocok:', selectedCriteria === 'bahan_bakar' || selectedCriteria === 'penumpang' ? matchedMobils : closestMobil);
+        });
+
+        // Reset fungsi - kembalikan ke kondisi awal
+        resetBtn.addEventListener('click', function() {
+            console.log('Reset clicked');
+
+            // Reset form
+            criteriaSelect.value = '';
+            valueInput.value = '';
+            valueInput.disabled = true;
+
+            // Restore tabel ke data asli tanpa filter/sort
+            tableBody.innerHTML = '';
+            originalMobilsData.forEach(mobil => {
+                const newRow = mobil.element.cloneNode(true);
+                newRow.classList.remove('bg-light-success', 'bg-light-info', 'bg-light-warning');
+                tableBody.appendChild(newRow);
+            });
+
+            console.log('Tabel berhasil di-reset ke kondisi awal');
+        });
+
+        // Load data awal dan simpan sebagai original data
+        collectMobilsData();
+        originalMobilsData = [...mobilsData]; // Simpan data asli untuk reset
+        console.log('Data asli disimpan:', originalMobilsData);
+    });
+</script>
