@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Kriteria;
+use App\Models\SubKriteria;
 
 class KriteriaController extends Controller
 {
@@ -15,7 +16,7 @@ class KriteriaController extends Controller
      */
     public function index()
     {
-        $kriteria = Kriteria::orderby('kode', 'asc')->get();
+        $kriteria = Kriteria::with('subKriterias')->orderby('kode', 'asc')->get();
         return view('admin.kriteria.index', compact('kriteria'));
     }
 
@@ -27,22 +28,29 @@ class KriteriaController extends Controller
     public function create()
     {
         return view('admin.kriteria.create');
-
     }
 
     /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-    * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
      */
     public function store(Request $request)
     {
+        // Check if max 20 kriteria already exist
+        $totalKriteria = Kriteria::count();
+        if ($totalKriteria >= 20) {
+            return redirect()->back()->with('error', 'Maksimal 20 kriteria sudah tercapai. Tidak bisa menambah kriteria lagi.');
+        }
+
         $this->validate($request, [
             'kode' => 'required',
             'nama' => 'required',
             'bobot' => 'required',
-            'atribut' => 'required'
+            'atribut' => 'required',
+            'sub_kriteria.*' => 'nullable|string',
+            'skor_sub_kriteria.*' => 'nullable|string',
         ]);
 
         $kriteria = Kriteria::create([
@@ -52,7 +60,21 @@ class KriteriaController extends Controller
             'atribut' => $request->atribut,
         ]);
 
-        return redirect()->route('kriteria.index')->with('success','Data berhasil disimpan');
+        // Store sub kriterias if provided
+        if ($request->has('sub_kriteria') && is_array($request->sub_kriteria)) {
+            foreach ($request->sub_kriteria as $index => $sub_kriteria) {
+                if (!empty($sub_kriteria) && isset($request->skor_sub_kriteria[$index]) && !empty($request->skor_sub_kriteria[$index])) {
+                    SubKriteria::create([
+                        'sub_kriteria' => $sub_kriteria,
+                        'skor_sub_kriteria' => $request->skor_sub_kriteria[$index],
+                        'by_kriteria' => $request->nama,
+                        'atribut' => $request->atribut,
+                    ]);
+                }
+            }
+        }
+
+        return redirect()->route('kriteria.index')->with('success', 'Data berhasil disimpan');
     }
 
     /**
@@ -74,7 +96,7 @@ class KriteriaController extends Controller
      */
     public function edit($id)
     {
-        $kriteria = Kriteria::findorfail($id);
+        $kriteria = Kriteria::with('subKriterias')->findorfail($id);
         return view('admin.kriteria.edit', compact('kriteria'));
     }
 
@@ -91,23 +113,45 @@ class KriteriaController extends Controller
             'kode' => 'required',
             'nama' => 'required',
             'bobot' => 'required',
-            'atribut' => 'required'
+            'atribut' => 'required',
+            'sub_kriteria.*' => 'nullable|string',
+            'skor_sub_kriteria.*' => 'nullable|string',
         ]);
 
-        $kriteria = [
+        $kriteria = Kriteria::findorfail($id);
+        $oldNama = $kriteria->nama;
+
+        $kriteria->update([
             'kode' => $request->kode,
             'nama' => $request->nama,
             'bobot' => $request->bobot,
             'atribut' => $request->atribut,
-        ];
+        ]);
 
-        Kriteria::whereId($id)->update($kriteria);
+        // Update sub kriterias - delete old ones and create new ones
+        SubKriteria::where('by_kriteria', $oldNama)->delete();
 
-        return redirect()->route('kriteria.index')->with('success','Data Berhasil di Update');
+        // Store new sub kriterias if provided
+        if ($request->has('sub_kriteria') && is_array($request->sub_kriteria)) {
+            foreach ($request->sub_kriteria as $index => $sub_kriteria) {
+                if (!empty($sub_kriteria) && isset($request->skor_sub_kriteria[$index]) && !empty($request->skor_sub_kriteria[$index])) {
+                    SubKriteria::create([
+                        'sub_kriteria' => $sub_kriteria,
+                        'skor_sub_kriteria' => $request->skor_sub_kriteria[$index],
+                        'by_kriteria' => $request->nama,
+                        'atribut' => $request->atribut,
+                    ]);
+                }
+            }
+        }
+
+        return redirect()->route('kriteria.index')->with('success', 'Data Berhasil di Update');
     }
 
     /**
      * Remove the specified resource from storage.
+     * When a kriteria is deleted, renumber the remaining kriteria (kode)
+     * AND clear the corresponding column data from all mobils
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
@@ -115,8 +159,42 @@ class KriteriaController extends Controller
     public function destroy($id)
     {
         $kriteria = Kriteria::findorfail($id);
+        
+        // Get the deleted kriteria's kode (C1, C2, C3, etc)
+        $deletedKode = $kriteria->kode;
+        $fieldName = strtolower($deletedKode); // C7 -> c7
+
+        // Delete related sub kriterias
+        SubKriteria::where('by_kriteria', $kriteria->nama)->delete();
+
+        // Clear the column data from all mobils
+        // Example: if deleting C7, set c7 = NULL for all mobils
+        \DB::table('mobils')->update([$fieldName => null]);
+
+        // Delete the kriteria itself
         $kriteria->delete();
 
-        return redirect()->back()->with('success','Data Berhasil Dihapus');
+        // Renumber remaining kriteria
+        // If user deleted C7, then C8, C9, etc become C7, C8, etc
+        $allKriteria = Kriteria::orderBy('id', 'asc')->get();
+        foreach ($allKriteria as $index => $k) {
+            $newKode = 'C' . ($index + 1);
+            $oldFieldName = strtolower($k->kode);
+            $newFieldName = strtolower($newKode);
+            
+            // Update kriteria kode
+            if ($k->kode !== $newKode) {
+                $k->update(['kode' => $newKode]);
+                
+                // If field name changed, rename column data
+                if ($oldFieldName !== $newFieldName) {
+                    // Rename column: oldFieldName -> newFieldName
+                    // Since we're renumbering, we need to shift data
+                    \DB::statement("ALTER TABLE mobils CHANGE COLUMN $oldFieldName $newFieldName JSON NULL");
+                }
+            }
+        }
+
+        return redirect()->back()->with('success', 'Data Berhasil Dihapus dan Kolom Data juga Dihapus');
     }
 }

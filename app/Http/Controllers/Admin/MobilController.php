@@ -32,7 +32,9 @@ class MobilController extends Controller
     public function index()
     {
         $mobils = Mobil::latest()->get();
-        return response()->view('admin.mobils.index', compact('mobils'));
+        // Load kriteria dari database untuk table header dinamis
+        $kriteria = \App\Models\Kriteria::orderBy('kode', 'asc')->get();
+        return response()->view('admin.mobils.index', compact('mobils', 'kriteria'));
     }
 
     /**
@@ -42,7 +44,9 @@ class MobilController extends Controller
      */
     public function create()
     {
-        return view('admin.mobils.create');
+        // Load kriteria dari database untuk form dinamis
+        $kriteria = \App\Models\Kriteria::with('subKriterias')->orderBy('kode', 'asc')->get();
+        return view('admin.mobils.create', compact('kriteria'));
     }
 
     /**
@@ -112,7 +116,9 @@ class MobilController extends Controller
      */
     public function edit(Mobil $mobil)
     {
-        return view('admin.mobils.edit', compact('mobil'));
+        // Load kriteria dari database untuk form dinamis
+        $kriteria = \App\Models\Kriteria::with('subKriterias')->orderBy('kode', 'asc')->get();
+        return view('admin.mobils.edit', compact('mobil', 'kriteria'));
     }
 
     /**

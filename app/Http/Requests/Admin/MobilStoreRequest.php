@@ -24,26 +24,27 @@ class MobilStoreRequest extends FormRequest
      */
     public function rules()
     {
-        return [
+        // Get all kriteria to dynamically add validation rules for C1-C20
+        $kriteria = \App\Models\Kriteria::all();
+        
+        $rules = [
             'nopol' => ['required', Rule::unique('mobils', 'nopol')],
             'nama' => 'required',  // Tidak perlu unique - bisa duplikat
             'slug' => 'nullable',  // Tidak perlu unique - bisa duplikat
             'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
-            'harga' => 'required|numeric',
-            'tahun' => 'required|numeric',
-            'merek' => 'required',
-            'kilometer' => 'required',
-            'bahan_bakar' => 'required',
-            'kapasitas_mesin' => 'required',
-            'tipe_mobil' => 'required',
-            'jml_kursi' => 'required',
-            'transmisi' => 'required',
-            'warna' => 'required',
             'pemilik' => 'required',
             'alamat_pemilik' => 'required',
             'deskripsi' => 'required',
             'ketersediaan' => 'required',
         ];
+        
+        // Add dynamic rules for C1-C20 kriteria
+        foreach ($kriteria as $k) {
+            $fieldName = strtolower($k->kode);
+            $rules[$fieldName] = 'required';
+        }
+        
+        return $rules;
     }
 
     /**
@@ -62,5 +63,24 @@ class MobilStoreRequest extends FormRequest
         }
 
         return $messages;
+    }
+
+    /**
+     * Get custom attribute names for validator errors.
+     *
+     * @return array
+     */
+    public function attributes()
+    {
+        $kriteria = \App\Models\Kriteria::all();
+        $attributes = [];
+        
+        // Map kriteria code (c1, c2, ..., c20) ke nama kriteria
+        foreach ($kriteria as $k) {
+            $fieldName = strtolower($k->kode);
+            $attributes[$fieldName] = $k->nama;  // c7 => "Harga", c8 => "Kondisi Mesin", etc
+        }
+        
+        return $attributes;
     }
 }

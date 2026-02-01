@@ -37,13 +37,10 @@
                             <th>Gambar</th>
                             <th>Nopol</th>
                             <th>Nama</th>
-                            <th>Harga</th>
-                            <th>Tahun</th>
-                            <th>Kilometer</th>
-                            <th>BahanBakar</th>
-                            <th>Mesin</th>
-                            <th>Seater</th>
-                            <th>Transmisi</th>
+                            <!-- Kriteria Header - Dinamis dari Database C1-C20 -->
+                            @foreach($kriteria as $k)
+                                <th>{{ $k->nama }} ({{ $k->kode }})</th>
+                            @endforeach
                             <th>Ketersediaan</th>
                             <th>Action</th>
                         </tr>
@@ -63,13 +60,21 @@
                             </td>
                             <td>{{ $mobil->nopol }}</td>
                             <td>{{ $mobil->nama }}</td>
-                            <td>{{ $mobil->harga }} Juta</td>
-                            <td>{{ $mobil->tahun }}</td>
-                            <td>{{ $mobil->kilometer }} KM</td>
-                            <td>{{ $mobil->bahan_bakar }}</td>
-                            <td>{{ $mobil->kapasitas_mesin }} cc</td>
-                            <td>{{ $mobil->jml_kursi }}</td>
-                            <td>{{ $mobil->transmisi }}</td>
+                            <!-- Kriteria Data - Dinamis dari Database C1-C20 -->
+                            @foreach($kriteria as $k)
+                                @php
+                                    // Field name dari kode: C1 → c1, C2 → c2, dst
+                                    $fieldName = strtolower($k->kode);
+                                    
+                                    // Get value dari Mobil, handle JSON
+                                    $value = $mobil->$fieldName ?? '-';
+                                    if (is_array($value) || is_object($value)) {
+                                        $value = is_object($value) ? (array)$value : $value;
+                                        $value = reset($value) ?: $value;
+                                    }
+                                @endphp
+                                <td>{{ $value }}</td>
+                            @endforeach
                             <td>{{ $mobil->ketersediaan }}</td>
                             <td class="text-nowrap">
                                 <a href="{{route('mobils.edit', $mobil->id)}}"
