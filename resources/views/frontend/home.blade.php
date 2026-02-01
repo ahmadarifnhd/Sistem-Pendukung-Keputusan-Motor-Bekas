@@ -197,7 +197,7 @@
                                     </div>
                                     <h2><a href="{{route('detail', $mobil->slug)}}">{{ $mobil->nama }}</a></h2>
                                     <div class="product-price">
-                                        <span>Rp.{{ $mobil->harga }} juta </span>
+                                        <span>Rp.{{ $mobil->c1 }} Juta </span>
                                     </div>
                                     <div class="product-action-1 show">
                                         <a aria-label="Detail" class="action-btn hover-up"

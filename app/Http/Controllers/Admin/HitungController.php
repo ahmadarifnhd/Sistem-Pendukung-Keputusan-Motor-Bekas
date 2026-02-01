@@ -112,7 +112,8 @@ class HitungController extends Controller
             'C4max',
             'C5min',
             'C5max',
-            'rankedMobils'
+            'rankedMobils',
+            'kriteria'
         ));
     }
 }

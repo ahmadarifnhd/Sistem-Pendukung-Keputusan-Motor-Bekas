@@ -20,151 +20,144 @@ class Alternatif extends Model
     }
 
     /**
-     * Hitung skor C1 (Harga) - Cost
-     * < 120 Juta = 5
-     * 120-160 Juta = 4
-     * 160-220 Juta = 3
-     * 220-310 Juta = 2
-     * > 310 Juta = 1
+     * Get score for criteria based on sub_kriteria from database
+     * This is the ONLY method needed - completely database-driven
+     * 
+     * @param string $criteriaName The criteria name from database (e.g., 'Harga', 'Kilometer')
+     * @param mixed $value The value to score
+     * @return int The score from sub_kriterias table
      */
-    public function scoreC1()
+    public function getScoreByCriteria($criteriaName, $value)
     {
-        $harga = (float) $this->C1;
+        // Get all sub kriterias for this criteria from database
+        $subKriterias = SubKriteria::where('by_kriteria', $criteriaName)->get();
 
-        if ($harga < 120000000) {
-            return 5;
-        } elseif ($harga < 160000000) {
-            return 4;
-        } elseif ($harga < 220000000) {
-            return 3;
-        } elseif ($harga < 310000000) {
-            return 2;
-        } else {
-            return 1;
+        if ($subKriterias->isEmpty()) {
+            // If no sub kriteria found, return 0 (not configured yet)
+            return 0;
         }
+
+        // Determine if this is a text attribute (Bahan Bakar) or numeric
+        $firstSubKriteria = $subKriterias->first();
+        $isTextAttribute = ($firstSubKriteria->atribut === 'Text' || strtolower($criteriaName) === 'bahan bakar');
+
+        // Find matching sub kriteria and return its score
+        foreach ($subKriterias as $subKriteria) {
+            if ($isTextAttribute) {
+                // Text comparison (case-insensitive)
+                if (strtolower($value) === strtolower($subKriteria->sub_kriteria)) {
+                    return (int) $subKriteria->skor_sub_kriteria;
+                }
+            } else {
+                // Numeric comparison with pattern matching
+                if ($this->matchesPattern($value, $subKriteria->sub_kriteria)) {
+                    return (int) $subKriteria->skor_sub_kriteria;
+                }
+            }
+        }
+
+        // If no match found, return the lowest score available
+        $lowestScore = $subKriterias->min('skor_sub_kriteria');
+        return (int) ($lowestScore ?? 0);
     }
 
     /**
-     * Hitung skor C2 (Kilometer) - Cost
-     * < 100000 Km = 5
-     * 100000-180000 Km = 4
-     * 180001-250000 Km = 3
-     * 250001-320000 Km = 2
-     * > 320000 Km = 1
+     * Check if numeric value matches the pattern from database
+     * Supports: "< 120", "> 300", ">= 2000", "120 - 160", etc.
      */
-    public function scoreC2()
+    private function matchesPattern($value, $pattern)
     {
-        $km = (float) $this->C2;
+        $value = (float) $value;
 
-        if ($km < 100000) {
-            return 5;
-        } elseif ($km < 180000) {
-            return 4;
-        } elseif ($km < 250000) {
-            return 3;
-        } elseif ($km < 320000) {
-            return 2;
-        } else {
-            return 1;
+        // Pattern: "< 120 Juta", "< 100000", etc.
+        if (preg_match('/^<\s*(\d+(?:\.\d+)?)\s*(Juta|juta|km|KM)?/', $pattern, $matches)) {
+            $threshold = $this->parseValue($matches[1], $matches[2] ?? '');
+            return $value < $threshold;
         }
+        // Pattern: "> 310 Juta", "> 320000", etc.
+        elseif (preg_match('/^>\s*(\d+(?:\.\d+)?)\s*(Juta|juta|km|KM)?/', $pattern, $matches)) {
+            $threshold = $this->parseValue($matches[1], $matches[2] ?? '');
+            return $value > $threshold;
+        }
+        // Pattern: "≥ 2000 CC", ">= 2000", "<= 1500", etc.
+        elseif (preg_match('/^(≥|>=|≤|<=)\s*(\d+(?:\.\d+)?)\s*(CC|cc|Juta|juta|km|KM)?/', $pattern, $matches)) {
+            $operator = ($matches[1] === '≥' || $matches[1] === '>=') ? '>=' : '<=';
+            $threshold = $this->parseValue($matches[2], $matches[3] ?? '');
+            return $operator === '>=' ? $value >= $threshold : $value <= $threshold;
+        }
+        // Pattern: "120 - 160", "100000 - 180000 km", "5 - 6 Penumpang", etc.
+        elseif (preg_match('/^(\d+(?:\.\d+)?)\s*(-|–)\s*(\d+(?:\.\d+)?)\s*(Juta|juta|km|KM|Penumpan|penumpang)?/', $pattern, $matches)) {
+            $min = $this->parseValue($matches[1], $matches[4] ?? '');
+            $max = $this->parseValue($matches[3], $matches[4] ?? '');
+            return $value >= $min && $value < $max;
+        }
+
+        return false;
     }
 
     /**
-     * Hitung skor C3 (Tahun) - Benefit
-     * 2025-2021 = 5
-     * 2020-2016 = 4
-     * 2015-2011 = 3
-     * 2010-2006 = 2
-     * 2005-2001 = 1
+     * Parse numeric value with optional suffix (Juta, km, CC, etc.)
      */
-    public function scoreC3()
+    private function parseValue($num, $suffix = '')
     {
-        $tahun = (int) $this->C3;
+        $num = (float) $num;
+        $suffix = strtolower(trim($suffix));
 
-        if ($tahun >= 2021) {
-            return 5;
-        } elseif ($tahun >= 2016) {
-            return 4;
-        } elseif ($tahun >= 2011) {
-            return 3;
-        } elseif ($tahun >= 2006) {
-            return 2;
-        } else {
-            return 1;
+        if (strpos($suffix, 'juta') !== false) {
+            return $num * 1000000;
         }
+
+        return $num;
     }
 
     /**
-     * Hitung skor C4 (Kapasitas Mesin cc) - Benefit
-     * > 2500 cc = 5
-     * 2000 cc = 4
-     * 1800 cc = 3
-     * 1500 cc = 2
-     * < 1200 cc = 1
+     * Get scores optimized with pre-loaded kriteria & sub_kriterias
+     * This prevents N+1 query problem
      */
-    public function scoreC4()
+    public function getAllScoresOptimized($kriteriaList)
     {
-        $cc = (float) $this->C4;
+        $scores = [];
 
-        if ($cc > 2500) {
-            return 5;
-        } elseif ($cc >= 2000) {
-            return 4;
-        } elseif ($cc >= 1800) {
-            return 3;
-        } elseif ($cc >= 1500) {
-            return 2;
-        } else {
-            return 1;
+        foreach ($kriteriaList as $kriteria) {
+            $columnName = $kriteria->kode;
+
+            if (isset($this->$columnName)) {
+                $scores[$kriteria->kode] = $this->getScoreByCriteriaOptimized(
+                    $kriteria->nama,
+                    $this->$columnName,
+                    $kriteria->subKriterias
+                );
+            }
         }
+
+        return $scores;
     }
 
     /**
-     * Hitung skor C5 (Kapasitas Penumpang) - Benefit
-     * 5-6 = 3
-     * 3-4 = 2
-     * 1-2 = 1
+     * Get score optimized using pre-loaded sub_kriterias
      */
-    public function scoreC5()
+    private function getScoreByCriteriaOptimized($criteriaName, $value, $subKriterias)
     {
-        $penumpang = (int) $this->C5;
-
-        if ($penumpang >= 5) {
-            return 3;
-        } elseif ($penumpang >= 3) {
-            return 2;
-        } else {
-            return 1;
+        if ($subKriterias->isEmpty()) {
+            return 0;
         }
-    }
 
-    /**
-     * Hitung skor C6 (Bahan Bakar) - Benefit
-     * Diesel = 2
-     * Bensin = 1
-     */
-    public function scoreC6()
-    {
-        if ($this->C6 === 'Diesel' || $this->C6 == 2) {
-            return 2;
-        } elseif ($this->C6 === 'Bensin' || $this->C6 == 1) {
-            return 1;
+        $firstSubKriteria = $subKriterias->first();
+        $isTextAttribute = ($firstSubKriteria->atribut === 'Text' || strtolower($criteriaName) === 'bahan bakar');
+
+        foreach ($subKriterias as $subKriteria) {
+            if ($isTextAttribute) {
+                if (strtolower($value) === strtolower($subKriteria->sub_kriteria)) {
+                    return (int) $subKriteria->skor_sub_kriteria;
+                }
+            } else {
+                if ($this->matchesPattern($value, $subKriteria->sub_kriteria)) {
+                    return (int) $subKriteria->skor_sub_kriteria;
+                }
+            }
         }
-        return 0;
-    }
 
-    /**
-     * Dapatkan array semua skor
-     */
-    public function getAllScores()
-    {
-        return [
-            'C1' => $this->scoreC1(),
-            'C2' => $this->scoreC2(),
-            'C3' => $this->scoreC3(),
-            'C4' => $this->scoreC4(),
-            'C5' => $this->scoreC5(),
-            'C6' => $this->scoreC6(),
-        ];
+        $lowestScore = $subKriterias->min('skor_sub_kriteria');
+        return (int) ($lowestScore ?? 0);
     }
 }

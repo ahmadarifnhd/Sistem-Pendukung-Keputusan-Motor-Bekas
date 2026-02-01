@@ -42,7 +42,10 @@ class HomeController extends Controller
             }
         }
 
-        return view('frontend.spk', compact('rankedMobils', 'sawResult'));
+        // Load kriteria dari database untuk display dinamis
+        $kriteria = \App\Models\Kriteria::orderBy('kode', 'asc')->get();
+
+        return view('frontend.spk', compact('rankedMobils', 'sawResult', 'kriteria'));
     }
     public function about()
     {
@@ -50,8 +53,9 @@ class HomeController extends Controller
     }
     public function detail(Mobil $mobil)
     {
-
-        return view('frontend.detail', compact('mobil'));
+        // Load kriteria dari database untuk display dinamis
+        $kriteria = \App\Models\Kriteria::orderBy('kode', 'asc')->get();
+        return view('frontend.detail', compact('mobil', 'kriteria'));
     }
 
     public function login()

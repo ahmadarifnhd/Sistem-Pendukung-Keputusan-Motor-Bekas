@@ -55,12 +55,9 @@
                         data-criteria=""
                         style="padding: 0.75em; border: 1px solid #dee2e6; border-radius: 4px; font-size: 0.95em;">
                         <option value="">Pilih Kriteria</option>
-                        <option value="harga" data-criteria="cost">Harga</option>
-                        <option value="kilometer" data-criteria="cost">Kilometer (KM)</option>
-                        <option value="tahun" data-criteria="benefit">Tahun</option>
-                        <option value="mesin" data-criteria="benefit">Kapasitas Mesin (CC)</option>
-                        <option value="penumpang" data-criteria="benefit">Kapasitas Penumpang</option>
-                        <option value="bahan_bakar" data-criteria="benefit">Bahan Bakar</option>
+                        @foreach($kriteria as $k)
+                            <option value="{{ strtolower($k->kode) }}" data-criteria="{{ strtolower($k->atribut) }}">{{ $k->nama }}</option>
+                        @endforeach
                     </select>
                 </div>
 
@@ -90,57 +87,57 @@
             <table style="width: 100%; border-collapse: collapse; font-size: 0.9em;">
                 <thead>
                     <tr style="background: #343a40; color: white; text-align: left;">
-                        <th style="padding: 1em; min-width: 50px;">No</th>
+                        <th style="padding: 1em; min-width: 50px;">Rank</th>
                         <th style="padding: 1em; min-width: 120px;">Gambar</th>
                         <th style="padding: 1em; min-width: 100px;">Nopol</th>
                         <th style="padding: 1em; min-width: 150px;">Nama</th>
-                        <th style="padding: 1em; min-width: 100px;">Harga</th>
-                        <th style="padding: 1em; min-width: 80px;">Tahun</th>
-                        <th style="padding: 1em; min-width: 120px;">Kilometer</th>
-                        <th style="padding: 1em; min-width: 110px;">Bahan Bakar</th>
-                        <th style="padding: 1em; min-width: 100px;">Mesin</th>
-                        <th style="padding: 1em; min-width: 90px;">Seater</th>
-                        <th style="padding: 1em; min-width: 110px;">Transmisi</th>
+                        @foreach($kriteria as $k)
+                            <th style="padding: 1em; min-width: 100px;">{{ $k->nama }} ({{ $k->kode }})</th>
+                        @endforeach
                         <th style="padding: 1em; min-width: 110px;">Ketersediaan</th>
                     </tr>
                 </thead>
                 <tbody id="mobil-table-body">
                     @foreach ($rankedMobils as $index => $mobil)
                     @php
+                    $rankInfo = $sawResult[$index] ?? null;
                     $badgeClass = ($index + 1) == 1 ? 'badge-success' :
                     (($index + 1) == 2 ? 'badge-info' :
                     (($index + 1) == 3 ? 'badge-warning' : 'badge-secondary'));
-                    $placeholder = asset('backend/img/mobil-placeholder.svg');
-
-                    if ($mobil->gambar) {
-                    if (filter_var($mobil->gambar, FILTER_VALIDATE_URL)) {
-                    $img = $mobil->gambar;
-                    } elseif (file_exists(public_path('storage/' . $mobil->gambar))) {
-                    $img = url('/storage/' . $mobil->gambar);
-                    } elseif (file_exists(public_path($mobil->gambar))) {
-                    $img = asset($mobil->gambar);
-                    } else {
-                    $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
-                    if (file_exists(public_path($staticPath))) {
-                    $img = asset($staticPath);
-                    } else {
-                    $img = $placeholder;
-                    }
-                    }
-                    } else {
-                    $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
-                    if (file_exists(public_path($staticPath))) {
-                    $img = asset($staticPath);
-                    } else {
-                    $img = $placeholder;
-                    }
-                    }
+                    $bgClass = '';
                     @endphp
                     <tr style="border-bottom: 1px solid #e9ecef; transition: background-color 0.2s;">
                         <td style="padding: 1em;">
-                            <span style="background: {{ ($index + 1) == 1 ? '#28a745' : (($index + 1) == 2 ? '#17a2b8' : (($index + 1) == 3 ? '#ffc107' : '#6c757d')) }}; color: {{ ($index + 1) == 3 ? '#000' : '#fff' }}; padding: 0.4em 0.8em; border-radius: 50px; font-weight: 600; font-size: 0.85em; display: inline-block;">#{{ $index + 1 }}</span>
+                            <strong style="background: {{ ($index + 1) == 1 ? '#28a745' : (($index + 1) == 2 ? '#17a2b8' : (($index + 1) == 3 ? '#ffc107' : '#6c757d')) }}; color: {{ ($index + 1) == 3 ? '#000' : '#fff' }}; padding: 0.4em 0.8em; border-radius: 50px; font-weight: 600; font-size: 0.85em; display: inline-block;">#{{ $index + 1 }}</strong>
                         </td>
                         <td style="padding: 1em;">
+                            @php
+                            $placeholder = asset('backend/img/mobil-placeholder.svg');
+
+                            if ($mobil->gambar) {
+                                if (filter_var($mobil->gambar, FILTER_VALIDATE_URL)) {
+                                    $img = $mobil->gambar;
+                                } elseif (file_exists(public_path('storage/' . $mobil->gambar))) {
+                                    $img = url('/storage/' . $mobil->gambar);
+                                } elseif (file_exists(public_path($mobil->gambar))) {
+                                    $img = asset($mobil->gambar);
+                                } else {
+                                    $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
+                                    if (file_exists(public_path($staticPath))) {
+                                        $img = asset($staticPath);
+                                    } else {
+                                        $img = $placeholder;
+                                    }
+                                }
+                            } else {
+                                $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
+                                if (file_exists(public_path($staticPath))) {
+                                    $img = asset($staticPath);
+                                } else {
+                                    $img = $placeholder;
+                                }
+                            }
+                            @endphp
                             <img src="{{ $img }}"
                                 style="max-width: 100px; max-height: 80px; border-radius: 4px; object-fit: cover;"
                                 alt="{{ $mobil->nama }}"
@@ -150,30 +147,21 @@
                             <strong style="color: #333;">{{ $mobil->nopol ?? '-' }}</strong>
                         </td>
                         <td style="padding: 1em;">{{ $mobil->nama ?? '-' }}</td>
-                        <td style="padding: 1em;">
-                            {{ $mobil->harga ?? '-' }}
-                            <span style="color: #666; font-size: 0.85em;">Juta</span>
-                        </td>
-                        <td style="padding: 1em;">{{ $mobil->tahun ?? '-' }}</td>
-                        <td style="padding: 1em;">
-                            {{ $mobil->kilometer ?? '-' }}
-                            <span style="color: #666; font-size: 0.85em;">KM</span>
-                        </td>
-                        <td style="padding: 1em;">
-                            <span style="background: {{ $mobil->bahan_bakar === 'Solar' || $mobil->bahan_bakar === 'Diesel' ? '#28a745' : '#007bff' }}; color: white; padding: 0.4em 0.8em; border-radius: 50px; font-size: 0.85em; display: inline-block;">
-                                {{ $mobil->bahan_bakar ?? '-' }}
-                            </span>
-                        </td>
-                        <td style="padding: 1em;">
-                            {{ $mobil->kapasitas_mesin ?? '-' }}
-                            <span style="color: #666; font-size: 0.85em;">cc</span>
-                        </td>
-                        <td style="padding: 1em;">
-                            <span style="background: #17a2b8; color: white; padding: 0.4em 0.8em; border-radius: 50px; font-size: 0.85em; display: inline-block;">
-                                {{ $mobil->jml_kursi ?? '-' }} Seat
-                            </span>
-                        </td>
-                        <td style="padding: 1em;">{{ $mobil->transmisi ?? '-' }}</td>
+                        @foreach($kriteria as $k)
+                            @php
+                                $fieldName = strtolower($k->kode);
+                                $value = $mobil->$fieldName ?? '-';
+                                
+                                // Handle JSON untuk C7-C20
+                                if (is_array($value) || is_object($value)) {
+                                    $value = is_object($value) ? (array)$value : $value;
+                                    $value = reset($value) ?: $value;
+                                }
+                            @endphp
+                            <td style="padding: 1em;">
+                                {{ $value }}
+                            </td>
+                        @endforeach
                         <td style="padding: 1em;">
                             <span style="background: {{ strtolower($mobil->ketersediaan) === 'tersedia' ? '#28a745' : '#dc3545' }}; color: white; padding: 0.4em 0.8em; border-radius: 50px; font-size: 0.85em; display: inline-block;">
                                 {{ $mobil->ketersediaan ?? '-' }}
@@ -207,39 +195,57 @@
 
         let mobilsData = [];
         let originalMobilsData = []; // Simpan data asli untuk reset
+        let fieldIndexMap = {}; // Map untuk field name ke index kolom
 
         // Kumpulkan data mobil dari tabel
         function collectMobilsData() {
             const rows = tableBody.querySelectorAll('tr');
-            mobilsData = [];
+            const headerRow = tables[tables.length - 1]?.querySelector('thead tr');
+            
+            // Bangun mapping field name ke index kolom
+            if (headerRow) {
+                const headers = headerRow.querySelectorAll('th');
+                headers.forEach((header, index) => {
+                    // Skip kolom Rank, Gambar, Nopol, Nama, Ketersediaan
+                    if (index > 3 && index < headers.length - 1) {
+                        const headerText = header.textContent.trim();
+                        // Extract kode dari header (misalnya "Harga (C1)" -> "c1")
+                        const match = headerText.match(/\(C(\d+)\)/i);
+                        if (match) {
+                            const fieldName = 'c' + match[1];
+                            fieldIndexMap[fieldName] = index;
+                        }
+                    }
+                });
+            }
 
-            rows.forEach((row, index) => {
+            mobilsData = [];
+            rows.forEach((row) => {
                 const cells = row.querySelectorAll('td');
                 if (cells.length > 0) {
                     const nopol = cells[2]?.textContent.trim() || '';
                     const nama = cells[3]?.textContent.trim() || '';
-                    const harga = parseInt(cells[4]?.textContent.trim()) || 0;
-                    const tahun = parseInt(cells[5]?.textContent.trim()) || 0;
-                    const kilometer = parseInt(cells[6]?.textContent.trim().replace(' KM', '')) || 0;
-                    const mesin = parseInt(cells[8]?.textContent.trim()) || 0;
-                    const seater = parseInt(cells[9]?.textContent.trim()) || 0;
-                    const bahanBakar = cells[7]?.textContent.trim() || '';
-
-                    mobilsData.push({
-                        index: index,
-                        element: row.cloneNode(true),
+                    
+                    const mobil = {
                         nopol: nopol,
                         nama: nama,
-                        harga: harga,
-                        tahun: tahun,
-                        kilometer: kilometer,
-                        mesin: mesin,
-                        seater: seater,
-                        bahanBakar: bahanBakar
+                        element: row.cloneNode(true),
+                        data: {}  // Store data dinamis
+                    };
+
+                    // Extract semua data kriteria dinamis
+                    Object.entries(fieldIndexMap).forEach(([fieldName, index]) => {
+                        const cellText = cells[index]?.textContent.trim() || '';
+                        const value = parseInt(cellText) || cellText;
+                        mobil.data[fieldName] = value;
                     });
+
+                    mobilsData.push(mobil);
                 }
             });
-            console.log('Data mobil:', mobilsData);
+            
+            console.log('Data mobil dikumpulkan:', mobilsData);
+            console.log('Field index map:', fieldIndexMap);
         }
 
         // Enable/disable input berdasarkan kriteria
@@ -270,31 +276,33 @@
                 return;
             }
 
-            collectMobilsData();
+            // PENTING: Gunakan originalMobilsData (clean), jangan re-collect dari DOM
+            // yang sudah ter-filter/ter-highlight dari pencarian sebelumnya
             const searchValue = parseFloat(inputValue);
 
             console.log('Search value:', searchValue);
 
-            // Sort berdasarkan tipe kriteria
-            let sortedData = [...mobilsData];
+            // Tentukan tipe kriteria dari attribute di option
+            const selectedOption = criteriaSelect.options[criteriaSelect.selectedIndex];
+            const isCost = selectedOption.getAttribute('data-criteria') === 'cost';
 
-            if (selectedCriteria === 'harga') {
+            // Sort berdasarkan tipe kriteria menggunakan ORIGINAL DATA (clean)
+            let sortedData = [...originalMobilsData];
+
+            if (isCost) {
                 // Cost: ascending (terendah ke tertinggi)
-                sortedData.sort((a, b) => a.harga - b.harga);
-            } else if (selectedCriteria === 'kilometer') {
-                // Cost: ascending
-                sortedData.sort((a, b) => a.kilometer - b.kilometer);
-            } else if (selectedCriteria === 'tahun') {
+                sortedData.sort((a, b) => {
+                    const aVal = a.data[selectedCriteria] || 0;
+                    const bVal = b.data[selectedCriteria] || 0;
+                    return aVal - bVal;
+                });
+            } else {
                 // Benefit: descending (tertinggi ke terendah)
-                sortedData.sort((a, b) => b.tahun - a.tahun);
-            } else if (selectedCriteria === 'mesin') {
-                // Benefit: descending
-                sortedData.sort((a, b) => b.mesin - a.mesin);
-            } else if (selectedCriteria === 'penumpang') {
-                // Benefit: descending
-                sortedData.sort((a, b) => b.seater - a.seater);
-            } else if (selectedCriteria === 'bahan_bakar') {
-                // Tidak perlu sort khusus untuk bahan bakar
+                sortedData.sort((a, b) => {
+                    const aVal = a.data[selectedCriteria] || 0;
+                    const bVal = b.data[selectedCriteria] || 0;
+                    return bVal - aVal;
+                });
             }
 
             // Cari nilai terdekat atau sama dengan input
@@ -303,82 +311,57 @@
             let minDifference = Infinity;
 
             sortedData.forEach(mobil => {
-                let actualValue = 0;
-                let isExactMatch = false;
-
-                if (selectedCriteria === 'harga') {
-                    actualValue = mobil.harga;
+                const actualValue = mobil.data[selectedCriteria] || 0;
+                
+                // Untuk nilai numeric, cari yang terdekat
+                if (typeof actualValue === 'number') {
                     const difference = Math.abs(actualValue - searchValue);
                     if (difference < minDifference) {
                         minDifference = difference;
                         closestMobil = mobil;
                     }
-                } else if (selectedCriteria === 'kilometer') {
-                    actualValue = mobil.kilometer;
-                    const difference = Math.abs(actualValue - searchValue);
-                    if (difference < minDifference) {
-                        minDifference = difference;
-                        closestMobil = mobil;
-                    }
-                } else if (selectedCriteria === 'tahun') {
-                    actualValue = mobil.tahun;
-                    const difference = Math.abs(actualValue - searchValue);
-                    if (difference < minDifference) {
-                        minDifference = difference;
-                        closestMobil = mobil;
-                    }
-                } else if (selectedCriteria === 'mesin') {
-                    actualValue = mobil.mesin;
-                    const difference = Math.abs(actualValue - searchValue);
-                    if (difference < minDifference) {
-                        minDifference = difference;
-                        closestMobil = mobil;
-                    }
-                } else if (selectedCriteria === 'penumpang') {
-                    // Untuk penumpang, cari yang sama persis
-                    if (mobil.seater === searchValue) {
+                } else {
+                    // Untuk text, cari yang sama persis
+                    if (actualValue.toString().toLowerCase() === inputValue.toLowerCase()) {
                         matchedMobils.push(mobil);
-                        isExactMatch = true;
-                    }
-                } else if (selectedCriteria === 'bahan_bakar') {
-                    // Untuk bahan bakar, cari yang sama persis (case-insensitive)
-                    if (mobil.bahanBakar.toLowerCase() === inputValue.toLowerCase()) {
-                        matchedMobils.push(mobil);
-                        isExactMatch = true;
                     }
                 }
             });
 
-            // Tampilkan hasil di tabel
+            // PENTING: Clear tabel sebelum render hasil baru
             tableBody.innerHTML = '';
+            
+            // Tampilkan hasil di tabel dengan highlight yang tepat
             sortedData.forEach((mobil) => {
                 const newRow = mobil.element.cloneNode(true);
 
-                // Highlight baris yang cocok dengan inline styles (hijau)
-                if (selectedCriteria === 'bahan_bakar' || selectedCriteria === 'penumpang') {
-                    // Untuk kriteria exact match
+                // Highlight baris yang cocok (HANYA 1!)
+                // Untuk text: highlight semua yang match
+                // Untuk numeric: highlight HANYA yang terdekat
+                let shouldHighlight = false;
+                
+                if (typeof mobil.data[selectedCriteria] === 'string') {
+                    // Text attribute: highlight semua yang match
                     if (matchedMobils.some(m => m.nopol === mobil.nopol)) {
-                        newRow.style.backgroundColor = '#d4edda';
-                        newRow.style.borderLeft = '4px solid #28a745';
-                    } else {
-                        newRow.style.backgroundColor = '';
-                        newRow.style.borderLeft = '';
+                        shouldHighlight = true;
                     }
                 } else {
-                    // Untuk kriteria nilai terdekat
+                    // Numeric attribute: highlight HANYA yang terdekat (closest value)
                     if (closestMobil && mobil.nopol === closestMobil.nopol) {
-                        newRow.style.backgroundColor = '#d4edda';
-                        newRow.style.borderLeft = '4px solid #28a745';
-                    } else {
-                        newRow.style.backgroundColor = '';
-                        newRow.style.borderLeft = '';
+                        shouldHighlight = true;
                     }
+                }
+                
+                if (shouldHighlight) {
+                    newRow.style.backgroundColor = '#d4edda';  // Light green
+                } else {
+                    newRow.style.backgroundColor = '';  // Clear background
                 }
 
                 tableBody.appendChild(newRow);
             });
 
-            console.log('Baris yang cocok:', selectedCriteria === 'bahan_bakar' || selectedCriteria === 'penumpang' ? matchedMobils : closestMobil);
+            console.log('Hasil pencarian:', selectedCriteria === 'string' ? matchedMobils : closestMobil);
         });
 
         // Reset fungsi - kembalikan ke kondisi awal
@@ -394,8 +377,7 @@
             tableBody.innerHTML = '';
             originalMobilsData.forEach(mobil => {
                 const newRow = mobil.element.cloneNode(true);
-                newRow.style.backgroundColor = '';
-                newRow.style.borderLeft = '';
+                newRow.style.backgroundColor = '';  // Clear background
                 tableBody.appendChild(newRow);
             });
 
@@ -404,7 +386,7 @@
 
         // Load data awal dan simpan sebagai original data
         collectMobilsData();
-        originalMobilsData = [...mobilsData]; // Simpan data asli untuk reset
+        originalMobilsData = mobilsData.map(m => ({...m, element: m.element.cloneNode(true)}));
         console.log('Data asli disimpan:', originalMobilsData);
     });
 </script>

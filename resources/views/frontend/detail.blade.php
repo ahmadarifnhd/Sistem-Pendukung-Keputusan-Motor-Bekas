@@ -90,48 +90,32 @@
                 <div class="detail-info">
                     <h2 class="title-detail text-white"> {{ $mobil->nama }}</h2>
                     <div class="pro-details-brand text-white">
-                        <span> Merek: <a href="shop.html">{{ $mobil->merek }}</a></span>
+                        <span> No. Polisi: <a href="shop.html">{{ $mobil->nopol }}</a></span>
                     </div>
                     <div class="clearfix product-price-cover">
                         <div class="product-price primary-color float-left">
-                            <ins><span class="text-brand">Rp.{{ $mobil->harga }} juta</span></ins>
-                            {{-- <ins><span class="old-price font-md ml-15">$200.00</span></ins>
-                                <span class="save-price  font-md color3 ml-15">25% Off</span> --}}
+                            <ins><span class="text-brand">Rp.{{ $mobil->c1 }} Juta</span></ins>
                         </div>
                     </div>
                     <ul class="list-unstyled list-style-group">
-                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
-                            <span>Tahun</span>
-                            <span style="font-weight: 600">{{ $mobil->tahun }}</span>
-                        </li>
-                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
-                            <span>Kilometer</span>
-                            <span style="font-weight: 600">{{ $mobil->kilometer }} km</span>
-                        </li>
-                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
-                            <span>Bahan Bakar</span>
-                            <span style="font-weight: 600">{{ $mobil->bahan_bakar }}</span>
-                        </li>
-                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
-                            <span>Kapasitas Mesin</span>
-                            <span style="font-weight: 600">{{ $mobil->kapasitas_mesin }} cc</span>
-                        </li>
-                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
-                            <span>Tipe</span>
-                            <span style="font-weight: 600">{{ $mobil->tipe_mobil }}</span>
-                        </li>
-                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
-                            <span>Jumlah Kursi</span>
-                            <span style="font-weight: 600">{{ $mobil->jml_kursi }} seater</span>
-                        </li>
-                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
-                            <span>Transmisi</span>
-                            <span style="font-weight: 600">{{ $mobil->transmisi }}</span>
-                        </li>
-                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
-                            <span>Warna</span>
-                            <span style="font-weight: 600">{{ $mobil->warna }}</span>
-                        </li>
+                        <!-- Render kriteria dinamis dari database C1-C20 -->
+                        @foreach($kriteria as $k)
+                            @php
+                                // Field name dari kode: C1 → c1, C2 → c2, dst
+                                $fieldName = strtolower($k->kode);
+                                
+                                // Get value dari Mobil, handle JSON
+                                $value = $mobil->$fieldName ?? '-';
+                                if (is_array($value) || is_object($value)) {
+                                    $value = is_object($value) ? (array)$value : $value;
+                                    $value = reset($value) ?: $value;
+                                }
+                            @endphp
+                            <li class="border-bottom p-2 d-flex justify-content-between text-white">
+                                <span>{{ $k->nama }}</span>
+                                <span style="font-weight: 600">{{ $value }}</span>
+                            </li>
+                        @endforeach
                         <li class="border-bottom p-2 d-flex justify-content-between text-white">
                             <span>Pemilik</span>
                             <span style="font-weight: 600">{{ $mobil->pemilik }}</span>
@@ -145,26 +129,29 @@
                     <div class="detail-extralink">
                         <div class="product-extra-link2">
                             @php
-                            // Prepare contact query params. If user is logged in, use their data.
+                            // Prepare contact query params dengan kriteria dinamis
+                            $kriteriaList = [];
+                            foreach($kriteria as $k) {
+                                $fieldName = strtolower($k->kode);
+                                $value = $mobil->$fieldName ?? '-';
+                                if (is_array($value) || is_object($value)) {
+                                    $value = is_object($value) ? (array)$value : $value;
+                                    $value = reset($value) ?: $value;
+                                }
+                                $kriteriaList[] = "{$k->nama}: {$value}";
+                            }
+                            
                             $contactParams = [
-                            'name' => auth()->check() ? optional(auth()->user())->name : null,
-                            'email' => auth()->check() ? optional(auth()->user())->email : null,
-                            'nomor' => auth()->check() ? (optional(auth()->user())->nomor ?? optional(auth()->user())->phone ?? null) : null,
-                            'subjek' => 'Pembelian Mobil',
-                            'pesan' => "Saya berencana untuk melakukan pembelian mobil dengan spesifikasi sebagai berikut :\n" .
-                            "Nama Mobil : {$mobil->nama},\n" .
-                            "Merek : {$mobil->merek},\n" .
-                            "Harga : Rp.{$mobil->harga} juta,\n" .
-                            "Tahun : {$mobil->tahun},\n" .
-                            "Kilometer : {$mobil->kilometer} KM,\n" .
-                            "Bahan Bakar : {$mobil->bahan_bakar},\n" .
-                            "Kapasitas Mesin : {$mobil->kapasitas_mesin} CC,\n" .
-                            "Tipe : {$mobil->tipe_mobil}\n" .
-                            "Jumlah Kursi : {$mobil->jml_kursi} Seater,\n" .
-                            "Transmisi : {$mobil->transmisi},\n" .
-                            "Warna : {$mobil->warna},\n" .
-                            "Pemilik : {$mobil->pemilik}, dan\n" .
-                            "Alamat Pemilik : {$mobil->alamat_pemilik}.",
+                                'name' => auth()->check() ? optional(auth()->user())->name : null,
+                                'email' => auth()->check() ? optional(auth()->user())->email : null,
+                                'nomor' => auth()->check() ? (optional(auth()->user())->nomor ?? optional(auth()->user())->phone ?? null) : null,
+                                'subjek' => 'Pembelian Mobil',
+                                'pesan' => "Saya berencana untuk melakukan pembelian mobil dengan spesifikasi sebagai berikut :\n" .
+                                "Nama Mobil : {$mobil->nama},\n" .
+                                "No. Polisi : {$mobil->nopol},\n" .
+                                implode(",\n", $kriteriaList) . ",\n" .
+                                "Pemilik : {$mobil->pemilik}, dan\n" .
+                                "Alamat Pemilik : {$mobil->alamat_pemilik}.",
                             ];
                             @endphp
 
