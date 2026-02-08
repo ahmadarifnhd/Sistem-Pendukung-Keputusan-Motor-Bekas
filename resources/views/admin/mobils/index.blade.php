@@ -37,9 +37,10 @@
                             <th>Gambar</th>
                             <th>Nopol</th>
                             <th>Nama</th>
+                            <th>Seri</th>
                             <!-- Kriteria Header - Dinamis dari Database C1-C20 -->
                             @foreach($kriteria as $k)
-                                <th>{{ $k->nama }} ({{ $k->kode }})</th>
+                            <th>{{ $k->nama }} ({{ $k->kode }})</th>
                             @endforeach
                             <th>Ketersediaan</th>
                             <th>Action</th>
@@ -60,20 +61,26 @@
                             </td>
                             <td>{{ $mobil->nopol }}</td>
                             <td>{{ $mobil->nama }}</td>
+                            <td>{{ $mobil->seri }}</td>
                             <!-- Kriteria Data - Dinamis dari Database C1-C20 -->
                             @foreach($kriteria as $k)
-                                @php
-                                    // Field name dari kode: C1 → c1, C2 → c2, dst
-                                    $fieldName = strtolower($k->kode);
-                                    
-                                    // Get value dari Mobil, handle JSON
-                                    $value = $mobil->$fieldName ?? '-';
-                                    if (is_array($value) || is_object($value)) {
-                                        $value = is_object($value) ? (array)$value : $value;
-                                        $value = reset($value) ?: $value;
-                                    }
-                                @endphp
-                                <td>{{ $value }}</td>
+                            @php
+                            // Field name dari kode: C1 → c1, C2 → c2, dst
+                            $fieldName = strtolower($k->kode);
+
+                            // Get value dari Mobil, handle JSON
+                            $value = $mobil->$fieldName ?? '-';
+                            if (is_array($value) || is_object($value)) {
+                            $value = is_object($value) ? (array)$value : $value;
+                            $value = reset($value) ?: $value;
+                            }
+
+                            // Tambahkan "Juta" untuk C1 (Harga)
+                            if ($k->kode === 'C1' && $value !== '-') {
+                            $value = $value . ' Juta';
+                            }
+                            @endphp
+                            <td>{{ $value }}</td>
                             @endforeach
                             <td>{{ $mobil->ketersediaan }}</td>
                             <td class="text-nowrap">

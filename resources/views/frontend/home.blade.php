@@ -16,6 +16,10 @@
         object-fit: cover;
         object-position: center;
     }
+
+    .single-slider-img img {
+        border-radius: 12px;
+    }
 </style>
 <main class="main">
     <section class="home-slider position-relative pt-50">
@@ -35,7 +39,7 @@
                         </div>
                         <div class="col-lg-7 col-md-6">
                             <div class="single-slider-img single-slider-img-1">
-                                <img class="animated slider-1-1" src="{{ asset('frontend/imgs/slider/slider-1.png') }}"
+                                <img class="animated slider-1-1" src="{{ asset('frontend/imgs/slider/slider-3.png') }}"
                                     alt="">
                             </div>
                         </div>

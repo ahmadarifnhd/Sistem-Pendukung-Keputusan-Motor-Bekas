@@ -89,21 +89,29 @@
             @endforeach
 
             <!-- Non-kriteria fields (tetap hardcoded) -->
+            <hr class="my-4">
+            <h5 class="mb-3">Informasi Pemilik dan Deskripsi</h5>
+            
+            <div class="form-group">
+                <label for="seri">Seri</label>
+                <input type="text" name="seri" class="form-control" placeholder="Masukan seri mobil" value="{{ old('seri') }}" />
+            </div>
+            
             <div class="form-group">
                 <label for="pemilik">Pemilik</label>
-                <textarea class="form-control" name="pemilik" placeholder="Masukan nama pemilik" id="pemilik"
-                    value="{{ old('pemilik') }}"></textarea>
+                <textarea class="form-control" name="pemilik" placeholder="Masukan nama pemilik" id="pemilik" rows="3">{{ old('pemilik') }}</textarea>
             </div>
+            
             <div class="form-group">
                 <label for="alamat_pemilik">Alamat Pemilik</label>
-                <textarea class="form-control" name="alamat_pemilik" placeholder="Masukan alamat pemilik"
-                    id="alamat_pemilik" value="{{ old('alamat_pemilik') }}"></textarea>
+                <textarea class="form-control" name="alamat_pemilik" placeholder="Masukan alamat pemilik" id="alamat_pemilik" rows="3">{{ old('alamat_pemilik') }}</textarea>
             </div>
+            
             <div class="form-group">
                 <label for="deskripsi">Deskripsi</label>
-                <textarea class="form-control" name="deskripsi" placeholder="Masukan Deskripsi" id="deskripsi"
-                    value="{{ old('deskripsi') }}"></textarea>
+                <textarea class="form-control" name="deskripsi" placeholder="Masukan Deskripsi" id="deskripsi" rows="4">{{ old('deskripsi') }}</textarea>
             </div>
+            
             <div class="form-group">
                 <label for="ketersediaan">Ketersediaan</label>
                 <select class="form-control" name="ketersediaan" id="ketersediaan">
@@ -111,7 +119,8 @@
                     <option value="tersedia">Tersedia</option>
                 </select>
             </div>
-            <div class="form-group">
+            
+            <div class="form-group mt-4">
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-fw fa-plus-circle mr-2"></i>Tambahkan
                 </button>

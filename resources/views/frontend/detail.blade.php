@@ -117,6 +117,10 @@
                             </li>
                         @endforeach
                         <li class="border-bottom p-2 d-flex justify-content-between text-white">
+                            <span>Seri</span>
+                            <span style="font-weight: 600">{{ $mobil->seri ?? '-' }}</span>
+                        </li>
+                        <li class="border-bottom p-2 d-flex justify-content-between text-white">
                             <span>Pemilik</span>
                             <span style="font-weight: 600">{{ $mobil->pemilik }}</span>
                         </li>
@@ -149,6 +153,7 @@
                                 'pesan' => "Saya berencana untuk melakukan pembelian mobil dengan spesifikasi sebagai berikut :\n" .
                                 "Nama Mobil : {$mobil->nama},\n" .
                                 "No. Polisi : {$mobil->nopol},\n" .
+                                "Seri : " . ($mobil->seri ?? '-') . ",\n" .
                                 implode(",\n", $kriteriaList) . ",\n" .
                                 "Pemilik : {$mobil->pemilik}, dan\n" .
                                 "Alamat Pemilik : {$mobil->alamat_pemilik}.",
