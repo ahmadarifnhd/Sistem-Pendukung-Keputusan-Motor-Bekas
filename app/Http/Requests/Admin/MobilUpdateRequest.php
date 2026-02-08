@@ -34,10 +34,11 @@ class MobilUpdateRequest extends FormRequest
             'nama' => 'required',  // Tidak perlu unique - bisa duplikat
             'slug' => 'nullable',  // Tidak perlu unique - bisa duplikat
             'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
-            'pemilik' => 'required',
-            'alamat_pemilik' => 'required',
-            'deskripsi' => 'required',
-            'ketersediaan' => 'required',
+            'seri' => 'nullable|string',
+            'pemilik' => 'nullable|string',
+            'alamat_pemilik' => 'nullable|string',
+            'deskripsi' => 'nullable|string',
+            'ketersediaan' => 'nullable|string',
         ];
         
         // Add dynamic rules for C1-C20 kriteria - Optional untuk update

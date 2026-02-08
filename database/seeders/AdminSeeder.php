@@ -15,10 +15,11 @@ class AdminSeeder extends Seeder
     public function run()
     {
         User::create([
-            'name' => 'ayasya',
-            'email' => 'ayasya@user.com',
-            'password' => bcrypt('user123'),
-            'is_admin' => 0,
+            'name' => 'ADMIN',
+            'email' => 'admintukumobil@gmail.com',
+            'no_telepon' => '081234567890',
+            'password' => bcrypt('admin12345'),
+            'is_admin' => 1,
         ]);
     }
 }

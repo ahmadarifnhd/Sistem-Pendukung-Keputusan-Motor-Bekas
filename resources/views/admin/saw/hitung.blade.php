@@ -77,7 +77,7 @@
                     <tr>
                         <th>Nama Alternatif</th>
                         @foreach($kriteriaList as $k)
-                            <th>{{ $k['nama'] }} ({{ $k['kode'] }})</th>
+                        <th>{{ $k['nama'] }} ({{ $k['kode'] }})</th>
                         @endforeach
                     </tr>
                 </thead>
@@ -86,7 +86,10 @@
                     <tr>
                         <td><strong>{{ $result['nama'] ?? '-' }}</strong></td>
                         @foreach($kriteriaList as $k)
-                            <td>{{ $result['scores'][$k['kode']] ?? '-' }}</td>
+                        @php
+                        $value = $result['scores'][$k['kode']] ?? '-';
+                        @endphp
+                        <td>{{ $value }}</td>
                         @endforeach
                     </tr>
                     @endforeach
@@ -175,14 +178,15 @@
                     data-column="1"
                     data-criteria="">
                     <option value="">Pilih Kriteria</option>
+                    <option value="seri" data-criteria="benefit">Seri</option>
                     @foreach($kriteria as $k)
-                        @php
-                            $fieldName = strtolower($k->kode);  // C1 -> c1, C2 -> c2, etc
-                            $isCost = $k->atribut === 'Cost';
-                        @endphp
-                        <option value="{{ $fieldName }}" data-criteria="{{ $isCost ? 'cost' : 'benefit' }}">
-                            {{ $k->nama }} ({{ $k->kode }})
-                        </option>
+                    @php
+                    $fieldName = strtolower($k->kode); // C1 -> c1, C2 -> c2, etc
+                    $isCost = $k->atribut === 'Cost';
+                    @endphp
+                    <option value="{{ $fieldName }}" data-criteria="{{ $isCost ? 'cost' : 'benefit' }}">
+                        {{ $k->nama }} ({{ $k->kode }})
+                    </option>
                     @endforeach
                 </select>
             </div>
@@ -218,8 +222,9 @@
                         <th style="width: 120px;">Gambar</th>
                         <th>Nopol</th>
                         <th>Nama</th>
+                        <th>Seri</th>
                         @foreach($kriteria as $k)
-                            <th>{{ $k->nama }} ({{ $k->kode }})</th>
+                        <th>{{ $k->nama }} ({{ $k->kode }})</th>
                         @endforeach
                         <th>Ketersediaan</th>
                     </tr>
@@ -287,20 +292,26 @@
                             <strong>{{ $mobil->nopol ?? '-' }}</strong>
                         </td>
                         <td>{{ $mobil->nama ?? '-' }}</td>
+                        <td>{{ $mobil->seri ?? '-' }}</td>
                         @foreach($kriteria as $k)
-                            @php
-                                $fieldName = strtolower($k->kode);  // C1 -> c1, C2 -> c2, etc
-                                $value = $mobil->$fieldName ?? '-';
-                                
-                                // Handle JSON untuk C7-C20
-                                if (is_array($value) || is_object($value)) {
-                                    $value = is_object($value) ? (array)$value : $value;
-                                    $value = reset($value) ?: $value;
-                                }
-                            @endphp
-                            <td>
-                                {{ $value }}
-                            </td>
+                        @php
+                        $fieldName = strtolower($k->kode); // C1 -> c1, C2 -> c2, etc
+                        $value = $mobil->$fieldName ?? '-';
+
+                        // Handle JSON untuk C7-C20
+                        if (is_array($value) || is_object($value)) {
+                        $value = is_object($value) ? (array)$value : $value;
+                        $value = reset($value) ?: $value;
+                        }
+
+                        // Tambahkan "Juta" untuk C1 (Harga)
+                        if ($k->kode === 'C1' && $value !== '-') {
+                        $value = $value . ' Juta';
+                        }
+                        @endphp
+                        <td>
+                            {{ $value }}
+                        </td>
                         @endforeach
                         <td>
                             <span class="badge 
@@ -345,16 +356,21 @@
         function collectMobilsData() {
             const rows = tableBody.querySelectorAll('tr');
             const headerRow = tables[tables.length - 1]?.querySelector('thead tr');
-            
+
             // Bangun mapping field name ke index kolom
             if (headerRow) {
                 const headers = headerRow.querySelectorAll('th');
                 headers.forEach((header, index) => {
-                    // Skip kolom Rank, Gambar, Nopol, Nama, Ketersediaan
-                    if (index > 3 && index < headers.length - 1) {
-                        const headerText = header.textContent.trim();
+                    const headerText = header.textContent.trim().toLowerCase();
+
+                    // Map untuk kolom Seri
+                    if (headerText === 'seri') {
+                        fieldIndexMap['seri'] = index;
+                    }
+                    // Map untuk kriteria C1-C7
+                    else if (index > 4 && index < headers.length - 1) {
                         // Extract kode dari header (misalnya "Harga (C1)" -> "c1")
-                        const match = headerText.match(/\(C(\d+)\)/i);
+                        const match = header.textContent.trim().match(/\(C(\d+)\)/i);
                         if (match) {
                             const fieldName = 'c' + match[1];
                             fieldIndexMap[fieldName] = index;
@@ -369,25 +385,28 @@
                 if (cells.length > 0) {
                     const nopol = cells[2]?.textContent.trim() || '';
                     const nama = cells[3]?.textContent.trim() || '';
-                    
+                    const seri = cells[4]?.textContent.trim() || '';
+
                     const mobil = {
                         nopol: nopol,
                         nama: nama,
+                        seri: seri,
                         element: row.cloneNode(true),
-                        data: {}  // Store data dinamis
+                        data: {} // Store data dinamis
                     };
 
                     // Extract semua data kriteria dinamis
                     Object.entries(fieldIndexMap).forEach(([fieldName, index]) => {
                         const cellText = cells[index]?.textContent.trim() || '';
-                        const value = parseInt(cellText) || cellText;
-                        mobil.data[fieldName] = value;
+                        // Parse angka jika bisa
+                        const numValue = parseFloat(cellText.replace(/[^0-9.-]/g, ''));
+                        mobil.data[fieldName] = isNaN(numValue) ? cellText : numValue;
                     });
 
                     mobilsData.push(mobil);
                 }
             });
-            
+
             console.log('Data mobil dikumpulkan:', mobilsData);
             console.log('Field index map:', fieldIndexMap);
         }
@@ -455,26 +474,31 @@
             let minDifference = Infinity;
 
             sortedData.forEach(mobil => {
-                const actualValue = mobil.data[selectedCriteria] || 0;
-                
-                // Untuk nilai numeric, cari yang terdekat
-                if (typeof actualValue === 'number') {
+                let actualValue = mobil.data[selectedCriteria] || mobil[selectedCriteria] || 0;
+
+                // Khusus untuk field seri, ambil langsung dari mobil object
+                if (selectedCriteria === 'seri') {
+                    actualValue = mobil.seri || '';
+                }
+
+                // Untuk field seri atau text lainnya: cari yang mengandung keyword (partial match)
+                if (selectedCriteria === 'seri' || (typeof actualValue === 'string' && selectedCriteria !== 'seri')) {
+                    if (actualValue.toString().toLowerCase().includes(inputValue.toLowerCase())) {
+                        matchedMobils.push(mobil);
+                    }
+                } else if (typeof actualValue === 'number') {
+                    // Untuk nilai numeric, cari yang terdekat
                     const difference = Math.abs(actualValue - searchValue);
                     if (difference < minDifference) {
                         minDifference = difference;
                         closestMobil = mobil;
-                    }
-                } else {
-                    // Untuk text, cari yang sama persis
-                    if (actualValue.toString().toLowerCase() === inputValue.toLowerCase()) {
-                        matchedMobils.push(mobil);
                     }
                 }
             });
 
             // PENTING: Clear tabel sebelum render hasil baru
             tableBody.innerHTML = '';
-            
+
             // Tampilkan hasil di tabel dengan highlight yang tepat
             sortedData.forEach((mobil) => {
                 const newRow = mobil.element.cloneNode(true);
@@ -483,9 +507,9 @@
                 // Untuk text: highlight semua yang match
                 // Untuk numeric: highlight HANYA yang terdekat
                 let shouldHighlight = false;
-                
-                if (typeof mobil.data[selectedCriteria] === 'string') {
-                    // Text attribute: highlight semua yang match
+
+                if (selectedCriteria === 'seri' || typeof mobil.data[selectedCriteria] === 'string') {
+                    // Text attribute (termasuk seri): highlight semua yang match
                     if (matchedMobils.some(m => m.nopol === mobil.nopol)) {
                         shouldHighlight = true;
                     }
@@ -495,11 +519,11 @@
                         shouldHighlight = true;
                     }
                 }
-                
+
                 if (shouldHighlight) {
-                    newRow.style.backgroundColor = '#d4edda';  // Light green
+                    newRow.style.backgroundColor = '#d4edda'; // Light green
                 } else {
-                    newRow.style.backgroundColor = '';  // Clear background
+                    newRow.style.backgroundColor = ''; // Clear background
                 }
 
                 tableBody.appendChild(newRow);
@@ -521,7 +545,7 @@
             tableBody.innerHTML = '';
             originalMobilsData.forEach(mobil => {
                 const newRow = mobil.element.cloneNode(true);
-                newRow.style.backgroundColor = '';  // Clear background
+                newRow.style.backgroundColor = ''; // Clear background
                 tableBody.appendChild(newRow);
             });
 
@@ -530,7 +554,10 @@
 
         // Load data awal dan simpan sebagai original data
         collectMobilsData();
-        originalMobilsData = mobilsData.map(m => ({...m, element: m.element.cloneNode(true)}));
+        originalMobilsData = mobilsData.map(m => ({
+            ...m,
+            element: m.element.cloneNode(true)
+        }));
         console.log('Data asli disimpan:', originalMobilsData);
     });
 </script>

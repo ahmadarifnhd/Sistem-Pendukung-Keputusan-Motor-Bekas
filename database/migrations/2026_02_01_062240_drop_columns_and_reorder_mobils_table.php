@@ -41,16 +41,16 @@ return new class extends Migration
         Schema::table('mobils', function (Blueprint $table) {
             // Add back dropped columns
             if (!Schema::hasColumn('mobils', 'tipe_mobil')) {
-                $table->varchar('tipe_mobil', 255)->nullable();
+                $table->string('tipe_mobil', 255)->nullable();
             }
             if (!Schema::hasColumn('mobils', 'transmisi')) {
-                $table->varchar('transmisi', 255)->nullable();
+                $table->string('transmisi', 255)->nullable();
             }
             if (!Schema::hasColumn('mobils', 'warna')) {
-                $table->varchar('warna', 255)->nullable();
+                $table->string('warna', 255)->nullable();
             }
             if (!Schema::hasColumn('mobils', 'merek')) {
-                $table->varchar('merek', 255)->nullable();
+                $table->string('merek', 255)->nullable();
             }
         });
     }
