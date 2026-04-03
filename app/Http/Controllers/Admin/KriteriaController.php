@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Kriteria;
 use App\Models\SubKriteria;
+use Illuminate\Support\Facades\DB;
 
 class KriteriaController extends Controller
 {
@@ -47,10 +48,10 @@ class KriteriaController extends Controller
         $this->validate($request, [
             'kode' => 'required',
             'nama' => 'required',
-            'bobot' => 'required',
+            'bobot' => 'required|numeric|min:0',
             'atribut' => 'required',
             'sub_kriteria.*' => 'nullable|string',
-            'skor_sub_kriteria.*' => 'nullable|string',
+            'skor_sub_kriteria.*' => 'nullable|numeric',
         ]);
 
         $kriteria = Kriteria::create([
@@ -112,10 +113,10 @@ class KriteriaController extends Controller
         $this->validate($request, [
             'kode' => 'required',
             'nama' => 'required',
-            'bobot' => 'required',
+            'bobot' => 'required|numeric|min:0',
             'atribut' => 'required',
             'sub_kriteria.*' => 'nullable|string',
-            'skor_sub_kriteria.*' => 'nullable|string',
+            'skor_sub_kriteria.*' => 'nullable|numeric',
         ]);
 
         $kriteria = Kriteria::findorfail($id);
@@ -159,7 +160,7 @@ class KriteriaController extends Controller
     public function destroy($id)
     {
         $kriteria = Kriteria::findorfail($id);
-        
+
         // Get the deleted kriteria's kode (C1, C2, C3, etc)
         $deletedKode = $kriteria->kode;
         $fieldName = strtolower($deletedKode); // C7 -> c7
@@ -169,7 +170,7 @@ class KriteriaController extends Controller
 
         // Clear the column data from all mobils
         // Example: if deleting C7, set c7 = NULL for all mobils
-        \DB::table('mobils')->update([$fieldName => null]);
+        DB::table('mobils')->update([$fieldName => null]);
 
         // Delete the kriteria itself
         $kriteria->delete();
@@ -181,16 +182,20 @@ class KriteriaController extends Controller
             $newKode = 'C' . ($index + 1);
             $oldFieldName = strtolower($k->kode);
             $newFieldName = strtolower($newKode);
-            
+
             // Update kriteria kode
             if ($k->kode !== $newKode) {
                 $k->update(['kode' => $newKode]);
-                
+
                 // If field name changed, rename column data
                 if ($oldFieldName !== $newFieldName) {
                     // Rename column: oldFieldName -> newFieldName
-                    // Since we're renumbering, we need to shift data
-                    \DB::statement("ALTER TABLE mobils CHANGE COLUMN $oldFieldName $newFieldName JSON NULL");
+                    // PostgreSQL menggunakan RENAME COLUMN, MySQL menggunakan CHANGE COLUMN.
+                    if (DB::connection()->getDriverName() === 'pgsql') {
+                        DB::statement("ALTER TABLE mobils RENAME COLUMN {$oldFieldName} TO {$newFieldName}");
+                    } else {
+                        DB::statement("ALTER TABLE mobils CHANGE COLUMN {$oldFieldName} {$newFieldName} JSON NULL");
+                    }
                 }
             }
         }

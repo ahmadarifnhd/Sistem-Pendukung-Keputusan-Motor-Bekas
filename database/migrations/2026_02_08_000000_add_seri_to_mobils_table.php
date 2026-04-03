@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -14,14 +15,21 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('mobils', function (Blueprint $table) {
-            // Tambahkan kolom seri setelah c20
-            $table->string('seri', 255)->nullable()->after('c20');
-        });
-        
-        // Reorder kolom seri agar berada sebelum pemilik
-        \DB::statement('ALTER TABLE mobils MODIFY COLUMN seri VARCHAR(255) AFTER c20');
-        \DB::statement('ALTER TABLE mobils MODIFY COLUMN pemilik VARCHAR(255) AFTER seri');
+        if (!Schema::hasTable('mobils')) {
+            return;
+        }
+
+        if (!Schema::hasColumn('mobils', 'seri')) {
+            Schema::table('mobils', function (Blueprint $table) {
+                $table->string('seri', 255)->nullable()->after('c20');
+            });
+        }
+
+        // AFTER/MODIFY hanya berlaku di MySQL.
+        if (DB::connection()->getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE mobils MODIFY COLUMN seri VARCHAR(255) AFTER c20');
+            DB::statement('ALTER TABLE mobils MODIFY COLUMN pemilik VARCHAR(255) AFTER seri');
+        }
     }
 
     /**
@@ -31,8 +39,10 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('mobils', function (Blueprint $table) {
-            $table->dropColumn('seri');
-        });
+        if (Schema::hasTable('mobils') && Schema::hasColumn('mobils', 'seri')) {
+            Schema::table('mobils', function (Blueprint $table) {
+                $table->dropColumn('seri');
+            });
+        }
     }
 };

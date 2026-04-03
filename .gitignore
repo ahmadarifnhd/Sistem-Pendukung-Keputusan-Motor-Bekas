@@ -18,3 +18,8 @@ composer.phar
 /.vscode
 
 .vercel
+
+# Backup lokal — tidak di-push ke GitHub
+CARA_BACKUP.txt
+scripts/register-backup-task.ps1
+scripts/backup-supabase.ps1

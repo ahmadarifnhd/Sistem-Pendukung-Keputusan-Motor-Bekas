@@ -53,17 +53,18 @@ class HitungController extends Controller
 
         // Bobot ternormalisasi dari kriteria
         $bobots = [];
-        $totalBobot = Kriteria::sum('bobot');
+        $kriteria = Kriteria::orderby('id', 'asc')->get();
+        $totalBobot = $kriteria->sum(function ($item) {
+            return (float) $item->bobot;
+        });
 
         if ($totalBobot > 0) {
-            $kriteria = Kriteria::orderby('id', 'asc')->get();
             foreach ($kriteria as $k) {
-                $bobots[$k->kode] = round($k->bobot / $totalBobot, 4);
+                $bobots[$k->kode] = round(((float) $k->bobot) / $totalBobot, 4);
             }
         }
 
         // Untuk kompatibilitas view lama, set widget dengan bobot dari DB
-        $kriteria = Kriteria::orderby('id', 'asc')->get();
         $widget1 = ['kriterias' => $bobots['C1'] ?? 0.3];
         $widget2 = ['kriterias' => $bobots['C2'] ?? 0.25];
         $widget3 = ['kriterias' => $bobots['C3'] ?? 0.2];

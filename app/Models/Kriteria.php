@@ -8,7 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Kriteria extends Model
 {
     use HasFactory;
+
     protected $fillable = ['kode', 'nama', 'bobot', 'atribut'];
+
+    protected $casts = [
+        'bobot' => 'float',
+    ];
 
     public function alternatif()
     {
