@@ -12,7 +12,7 @@ Anda sudah memasukkan credentials ke .env, namun ada beberapa konfigurasi di Sup
 2. Pilih project Anda (nmjloelvqyigmmifdlkc)
 3. Di sidebar kiri, pilih "Storage"
 4. Klik tombol "+ New bucket"
-5. Masukkan nama: mobil-images
+5. Masukkan nama: motor-images
 6. PENTING: UNCHECK "Private bucket" → Pilih PUBLIC
 7. Klik "Create bucket"
 
@@ -24,7 +24,7 @@ Status: ⏳ PERLU DILAKUKAN
 📋 LANGKAH 2: Konfigurasi Storage Policies (RLS)
 ─────────────────────────────────────────────────
 
-1. Di Storage → Pilih bucket "mobil-images"
+1. Di Storage → Pilih bucket "motor-images"
 2. Klik tab "Policies"
 3. Klik "New policy" → "For queries in this bucket"
 4. Pilih "Create a policy from scratch"
@@ -71,7 +71,7 @@ File: .env (sudah Anda isi)
 
 ✅ SUPABASE_URL=https://nmjloelvqyigmmifdlkc.supabase.co
 ✅ SUPABASE_KEY=eyJhbGci... (Anon key Anda)
-✅ SUPABASE_BUCKET=mobil-images
+✅ SUPABASE_BUCKET=motor-images
 ✅ SUPABASE_MAX_FILE_SIZE=5242880 (5MB)
 
 Status: ✅ SUDAH BENAR
@@ -86,7 +86,7 @@ Yang sudah dilakukan:
 
 ✅ AppServiceProvider.php - Config Supabase sudah terdaftar
 ✅ SupabaseService.php - Service untuk upload/delete sudah dibuat
-✅ MobilController.php - Sudah diupdate untuk gunakan Supabase
+✅ MotorController.php - Sudah diupdate untuk gunakan Supabase
 ✅ Blade Templates - Sudah diupdate untuk URL Supabase
 
 Status: ✅ SUDAH SELESAI
@@ -99,12 +99,12 @@ Status: ✅ SUDAH SELESAI
 
 Setelah menyelesaikan semua langkah di atas, Anda bisa:
 
-1. Akses halaman: http://localhost:8000/admin/mobils/create (atau domain Anda)
+1. Akses halaman: http://localhost:8000/admin/motors/create (atau domain Anda)
 2. Isi form dan upload gambar
 3. Gambar akan tersimpan ke Supabase
 4. Database hanya menyimpan URL Supabase (bukan file lokal)
 
-Anda tidak perlu lagi menyimpan gambar di public/uploads/mobils/
+Anda tidak perlu lagi menyimpan gambar di public/uploads/motors/
 
 
 ═══════════════════════════════════════════════════════════════════
@@ -121,9 +121,9 @@ ERROR 2: "Gagal upload (Status: 401)"
 → Cek ulang SUPABASE_KEY dari dashboard Supabase
 
 ERROR 3: "Gagal upload (Status: 404)"
-→ Bucket "mobil-images" belum dibuat
+→ Bucket "motor-images" belum dibuat
 → Atau nama bucket salah di .env
-→ Pastikan SUPABASE_BUCKET=mobil-images (exact match)
+→ Pastikan SUPABASE_BUCKET=motor-images (exact match)
 
 ERROR 4: "Gagal upload (Status: 403)"
 → Bucket policies belum dikonfigurasi
@@ -159,7 +159,7 @@ Persiapan Supabase:  ⏳ PERLU DILAKUKAN (Langkah 1-3 di atas)
 
 1. ✅ Selesaikan Langkah 1-3 di Supabase Dashboard
 2. ✅ Clear Laravel config cache: php artisan config:clear
-3. ✅ Test upload gambar di halaman edit/create mobil
+3. ✅ Test upload gambar di halaman edit/create motor
 4. ✅ Verifikasi gambar tersimpan di Supabase Storage
 5. ✅ Verifikasi database hanya menyimpan URL (tidak ada file lokal)
 

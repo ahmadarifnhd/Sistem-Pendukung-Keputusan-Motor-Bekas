@@ -6,7 +6,7 @@
         <div class="sidebar-brand-icon ">
             <i href="{{route('homepage')}}"><img src="{{ asset('backend') }}/img/logo.png" alt="logo"></i>
         </div>
-        <div class="sidebar-brand-text mx-3">Tuku Mobil</div>
+        <div class="sidebar-brand-text mx-3">Tuku Motor</div>
     </a>
 
     <!-- Divider -->
@@ -22,7 +22,7 @@
     <hr class="sidebar-divider">
 
     <div class="sidebar-heading">
-        DATA MOBIL
+        DATA MOTOR
     </div>
 
     <li class="nav-item">
@@ -40,8 +40,8 @@
 
     <!-- Nav Item - Charts -->
     <li class="nav-item">
-        <a class="nav-link" href="{{route('mobils.index')}}">
-            <i class="fas fa-fw fa-car-side"></i>
+        <a class="nav-link" href="{{route('motors.index')}}">
+            <i class="fas fa-fw fa-motorcycle"></i>
             <span>Alternatif</span></a>
     </li>
 

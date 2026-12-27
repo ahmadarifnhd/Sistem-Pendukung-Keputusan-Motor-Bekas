@@ -3,7 +3,7 @@
 use App\Http\Controllers\Admin\HitungController;
 use \App\Http\Controllers\Admin\KriteriaController;
 use \App\Http\Controllers\Admin\AlternatifController;
-use \App\Http\Controllers\Admin\MobilController;
+use \App\Http\Controllers\Admin\MotorController;
 use \App\Http\Controllers\Admin\TestSupabaseController;
 use \App\Http\Controllers\HomeController;
 use \App\Http\Controllers\Admin\DashboardController;
@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Auth;
 */
 
 Route::get('/', [\App\Http\Controllers\HomeController::class, 'index'])->name('homepage');
-Route::get('detail/{mobil:slug}', [\App\Http\Controllers\HomeController::class, 'detail'])->name('detail');
+Route::get('detail/{motor:slug}', [\App\Http\Controllers\HomeController::class, 'detail'])->name('detail');
 Route::get('about', [\App\Http\Controllers\HomeController::class, 'about'])->name('about');
 Route::get('contact', [\App\Http\Controllers\HomeController::class, 'contact'])->name('contact');
 Route::post('contact', [\App\Http\Controllers\HomeController::class, 'contactStore'])->name('contact.store');
@@ -40,8 +40,8 @@ Route::get('admin/test-supabase', [TestSupabaseController::class, 'index'])->nam
 Route::post('admin/test-supabase/upload', [TestSupabaseController::class, 'testUpload'])->name('admin.test-supabase.upload');
 Route::get('admin/test-supabase/logs', [TestSupabaseController::class, 'logs'])->name('admin.test-supabase.logs');
 
-Route::resource('admin/mobils', \App\Http\Controllers\Admin\MobilController::class);
-Route::get('admin/mobils/check-slug', [\App\Http\Controllers\Admin\MobilController::class, 'checkSlug'])->name('admin.mobils.checkSlug');
+Route::resource('admin/motors', \App\Http\Controllers\Admin\MotorController::class);
+Route::get('admin/motors/check-slug', [\App\Http\Controllers\Admin\MotorController::class, 'checkSlug'])->name('admin.motors.checkSlug');
 Route::resource('admin/kriteria', KriteriaController::class);
 Route::resource('admin/alternatif', AlternatifController::class);
 Route::get('admin/hitung', [\App\Http\Controllers\Admin\HitungController::class, 'hitung'])->name('hitung');

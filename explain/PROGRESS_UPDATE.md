@@ -28,7 +28,7 @@ DIAGNOSIS:
 Buka Supabase Dashboard:
 https://app.supabase.com/project/nmjloelvqyigmmifdlkc
 
-1. Storage → mobil-images bucket
+1. Storage → motor-images bucket
    
 2. Verifikasi bucket PUBLIC:
    ├─ Settings → Check "Public bucket"

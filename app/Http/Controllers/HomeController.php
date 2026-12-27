@@ -6,15 +6,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\Message;
-use App\Models\Mobil;
+use App\Models\Motor;
 
 class HomeController extends Controller
 {
 
     public function index()
     {
-        $mobils = Mobil::latest()->get();
-        return view('frontend.home', compact('mobils'));
+        $motors = Motor::latest()->get();
+        return view('frontend.home', compact('motors'));
     }
 
     public function contact()
@@ -29,14 +29,14 @@ class HomeController extends Controller
         // Hitung SAW
         $sawResult = $sawService->calculateSAW();
 
-        // Ambil mobil berdasarkan ID dari sawResult
-        $rankedMobils = [];
+        // Ambil motor berdasarkan ID dari sawResult
+        $rankedMotors = [];
         if (!empty($sawResult) && is_array($sawResult)) {
             foreach ($sawResult as $result) {
                 if (isset($result['id'])) {
-                    $mobil = Mobil::find($result['id']);
-                    if ($mobil) {
-                        $rankedMobils[] = $mobil;
+                    $motor = Motor::find($result['id']);
+                    if ($motor) {
+                        $rankedMotors[] = $motor;
                     }
                 }
             }
@@ -45,17 +45,17 @@ class HomeController extends Controller
         // Load kriteria dari database untuk display dinamis
         $kriteria = \App\Models\Kriteria::orderBy('kode', 'asc')->get();
 
-        return view('frontend.spk', compact('rankedMobils', 'sawResult', 'kriteria'));
+        return view('frontend.spk', compact('rankedMotors', 'sawResult', 'kriteria'));
     }
     public function about()
     {
         return view('frontend.about');
     }
-    public function detail(Mobil $mobil)
+    public function detail(Motor $motor)
     {
         // Load kriteria dari database untuk display dinamis
         $kriteria = \App\Models\Kriteria::orderBy('kode', 'asc')->get();
-        return view('frontend.detail', compact('mobil', 'kriteria'));
+        return view('frontend.detail', compact('motor', 'kriteria'));
     }
 
     public function login()

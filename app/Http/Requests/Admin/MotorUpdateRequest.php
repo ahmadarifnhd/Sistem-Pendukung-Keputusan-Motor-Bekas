@@ -5,7 +5,7 @@ namespace App\Http\Requests\Admin;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class MobilUpdateRequest extends FormRequest
+class MotorUpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,13 +24,13 @@ class MobilUpdateRequest extends FormRequest
      */
     public function rules()
     {
-        $mobilId = $this->route('mobil')->id;
+        $motorId = $this->route('motor')->id;
         
         // Get all kriteria to dynamically add validation rules for C1-C20
         $kriteria = \App\Models\Kriteria::all();
         
         $rules = [
-            'nopol' => ['required', Rule::unique('mobils', 'nopol')->ignore($mobilId)],
+            'nopol' => ['required', Rule::unique('motors', 'nopol')->ignore($motorId)],
             'nama' => 'required',  // Tidak perlu unique - bisa duplikat
             'slug' => 'nullable',  // Tidak perlu unique - bisa duplikat
             'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
@@ -57,14 +57,14 @@ class MobilUpdateRequest extends FormRequest
      */
     public function messages()
     {
-        $mobilId = $this->route('mobil')->id;
+        $motorId = $this->route('motor')->id;
         $nopol = $this->input('nopol');
 
         $messages = [];
 
-        // Check if nopol already exists on other mobil
-        if ($nopol && \App\Models\Mobil::where('nopol', $nopol)->where('id', '!=', $mobilId)->exists()) {
-            $messages['nopol.unique'] = "Nopol '{$nopol}' sudah digunakan oleh mobil lain. Silakan gunakan nopol lain.";
+        // Check if nopol already exists on other motor
+        if ($nopol && \App\Models\Motor::where('nopol', $nopol)->where('id', '!=', $motorId)->exists()) {
+            $messages['nopol.unique'] = "Nopol '{$nopol}' sudah digunakan oleh motor lain. Silakan gunakan nopol lain.";
         }
 
         return $messages;

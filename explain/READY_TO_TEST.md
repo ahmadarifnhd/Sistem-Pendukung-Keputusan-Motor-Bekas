@@ -14,7 +14,7 @@ penting di Supabase yang HARUS diselesaikan terlebih dahulu.
 
 1. Laravel Code:
    ✓ SupabaseService dibuat (upload, delete, replace)
-   ✓ MobilController diupdate untuk gunakan Supabase
+   ✓ MotorController diupdate untuk gunakan Supabase
    ✓ Blade templates diupdate untuk handle URL Supabase
    ✓ AppServiceProvider dikonfigurasi
    ✓ TestSupabaseController dibuat untuk testing
@@ -22,7 +22,7 @@ penting di Supabase yang HARUS diselesaikan terlebih dahulu.
 2. Environment Variables:
    ✓ SUPABASE_URL sudah diisi
    ✓ SUPABASE_KEY sudah diisi
-   ✓ SUPABASE_BUCKET=mobil-images
+   ✓ SUPABASE_BUCKET=motor-images
    ✓ SUPABASE_MAX_FILE_SIZE=5242880 (5MB)
 
 
@@ -36,7 +36,7 @@ Buka dashboard: https://app.supabase.com
 LANGKAH 1: Buat Bucket
    • Pilih project (nmjloelvqyigmmifdlkc)
    • Menu: Storage → New bucket
-   • Nama: mobil-images
+   • Nama: motor-images
    • Pilih PUBLIC (uncheck "Private bucket")
    • Klik Create
    
@@ -44,7 +44,7 @@ LANGKAH 1: Buat Bucket
 
 
 LANGKAH 2: Setup Storage Policies
-   • Di bucket "mobil-images" → Tab "Policies"
+   • Di bucket "motor-images" → Tab "Policies"
    • Buat policy "Allow public read" (SELECT untuk public)
    • Buat policy "Allow authenticated upload" (INSERT untuk authenticated)
    
@@ -73,7 +73,7 @@ atau
 
 Halaman ini membantu Anda:
 ✓ Lihat status konfigurasi Supabase
-✓ Test upload gambar tanpa perlu membuat mobil
+✓ Test upload gambar tanpa perlu membuat motor
 ✓ Debug errors jika ada masalah
 ✓ Lihat log files untuk troubleshooting
 
@@ -95,12 +95,12 @@ Halaman ini membantu Anda:
    └─→ Verifikasi konfigurasi
 
 4. Upload gambar test:
-   └─→ Jika berhasil → OK, siap test di mobils
+   └─→ Jika berhasil → OK, siap test di motors
    └─→ Jika gagal → Lihat error message dan perbaiki
 
 5. Jika OK, silakan test di:
-   http://localhost:8000/admin/mobils/create
-   └─→ Upload gambar mobil
+   http://localhost:8000/admin/motors/create
+   └─→ Upload gambar motor
    └─→ Gambar akan tersimpan ke Supabase
    └─→ Database hanya menyimpan URL
 
@@ -117,7 +117,7 @@ Error: "Gagal upload (Status: 401)"
 → Solusi: SUPABASE_KEY salah atau tidak valid
 
 Error: "Gagal upload (Status: 404)"
-→ Solusi: Bucket "mobil-images" belum dibuat
+→ Solusi: Bucket "motor-images" belum dibuat
 
 Error: "Gagal upload (Status: 403)"
 → Solusi: Storage policies belum dikonfigurasi atau bucket masih Private
@@ -136,7 +136,7 @@ Error: CORS Error di browser
 3. Ikuti Langkah 1-3 di "Apa yang masih perlu dilakukan di Supabase"
 4. Setelah selesai, akses: http://localhost:8000/admin/test-supabase
 5. Upload test gambar dan verifikasi berhasil
-6. Baru test di halaman create/edit mobil
+6. Baru test di halaman create/edit motor
 
 ═══════════════════════════════════════════════════════════════════
 

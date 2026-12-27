@@ -24,7 +24,7 @@ Anon Key:
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tamxvZWx2cXlpZ21taWZkbGtjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg0OTUwOTksImV4cCI6MjA4NDA3MTA5OX0.aA2otKD8K4JvmRRTcgZNQk5TE8W63NRYqPIFyuWIMQ0
 
 Bucket Name:
-mobil-images
+motor-images
 
 Max File Size:
 5242880 bytes (5 MB)
@@ -47,7 +47,7 @@ https://spk-tukumobil.vercel.app/admin/test-supabase
 📋 CHECKLIST SEBELUM TEST
 ─────────────────────────
 
-□ Bucket "mobil-images" sudah dibuat
+□ Bucket "motor-images" sudah dibuat
 □ Bucket diset sebagai PUBLIC
 □ Storage Policies sudah dikonfigurasi:
   □ Allow public read (SELECT)

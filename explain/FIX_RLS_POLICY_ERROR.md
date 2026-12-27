@@ -25,7 +25,7 @@ LANGKAH 1: Verifikasi Bucket adalah PUBLIC
 1. Buka: https://app.supabase.com
 2. Project: nmjloelvqyigmmifdlkc
 3. Menu: Storage
-4. Klik bucket "mobil-images"
+4. Klik bucket "motor-images"
 5. Lihat di info:
    ├─ Pilihan "Public bucket" harus CHECKED ✅
    └─ Jika belum, edit settings → Check "Public bucket"
@@ -34,7 +34,7 @@ LANGKAH 1: Verifikasi Bucket adalah PUBLIC
 LANGKAH 2: Setup Storage Policies (PENTING!)
 ──────────────────────────────────────────────
 
-1. Di bucket "mobil-images"
+1. Di bucket "motor-images"
 2. Klik tab "Policies"
 3. Klik "New Policy" atau "+ Create Policy"
 
@@ -51,7 +51,7 @@ SQL:
 CREATE POLICY "allow public read" 
 ON storage.objects FOR SELECT 
 TO public 
-USING (bucket_id = 'mobil-images');
+USING (bucket_id = 'motor-images');
 ```
 
 Atau via UI:
@@ -68,14 +68,14 @@ Settings:
 ├─ Target roles: PUBLIC
 ├─ Allowed operations: INSERT (check)
 ├─ USING expression: true
-└─ WITH expression: (bucket_id = 'mobil-images')
+└─ WITH expression: (bucket_id = 'motor-images')
 
 SQL:
 ```sql
 CREATE POLICY "allow public insert" 
 ON storage.objects FOR INSERT 
 TO public 
-WITH (bucket_id = 'mobil-images');
+WITH (bucket_id = 'motor-images');
 ```
 
 Atau via UI:
@@ -83,7 +83,7 @@ Atau via UI:
 ├─ Operation: INSERT
 ├─ Role: public
 ├─ Using: true
-├─ With: bucket_id = 'mobil-images'
+├─ With: bucket_id = 'motor-images'
 └─ Save
 
 
@@ -100,7 +100,7 @@ SQL:
 CREATE POLICY "allow public delete" 
 ON storage.objects FOR DELETE 
 TO public 
-USING (bucket_id = 'mobil-images');
+USING (bucket_id = 'motor-images');
 ```
 
 
@@ -112,7 +112,7 @@ USING (bucket_id = 'mobil-images');
 1. Login ke https://app.supabase.com
 2. Select project: nmjloelvqyigmmifdlkc
 3. Menu: Storage (sidebar kiri)
-4. Pilih bucket: mobil-images
+4. Pilih bucket: motor-images
 5. Klik tab: "Policies"
 6. Lihat daftar policies:
    Harusnya ada 3 policies:
@@ -140,7 +140,7 @@ UNTUK MEMBUAT POLICY:
 ✅ BENAR: Harus ada policy INSERT untuk allow upload
 
 ❌ SALAH: Policy WITH expression kosong
-✅ BENAR: INSERT policy harus WITH (bucket_id = 'mobil-images')
+✅ BENAR: INSERT policy harus WITH (bucket_id = 'motor-images')
 
 ❌ SALAH: Role pilihan "authenticated"
 ✅ BENAR: Role harus "public" untuk allow siapa saja upload
@@ -174,7 +174,7 @@ UNTUK MEMBUAT POLICY:
 Di Supabase Dashboard:
 
 Storage
-  └─ mobil-images (bucket)
+  └─ motor-images (bucket)
      ├─ Settings
      │  └─ Public bucket: ✅ CHECKED
      │
@@ -190,7 +190,7 @@ Storage
 ──────────────────────────
 
 Di Supabase:
-├─ [ ] Bucket "mobil-images" ada
+├─ [ ] Bucket "motor-images" ada
 ├─ [ ] Bucket setting: "Public bucket" ✅ CHECKED
 ├─ [ ] Policy "allow public read" ✅ ada
 ├─ [ ] Policy "allow public insert" ✅ ada
@@ -215,7 +215,7 @@ Test:
 1. Refresh page (Ctrl+F5 hard refresh)
 2. Coba incognito mode
 3. Verifikasi policies:
-   ├─ Tab Policies di bucket mobil-images
+   ├─ Tab Policies di bucket motor-images
    ├─ Pastikan ada 3 policies
    ├─ Klik detail, pastikan settings benar
    └─ Jika ada yang salah, delete & buat ulang

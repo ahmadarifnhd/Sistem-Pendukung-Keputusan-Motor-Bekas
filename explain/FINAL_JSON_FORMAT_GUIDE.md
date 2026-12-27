@@ -35,7 +35,7 @@
 
 ## 📊 Contoh Hasil Scoring
 
-### Honda Mobilio (ID 69)
+### Honda Vario 160 (ID 69)
 ```
 C7 (Biaya Perawatan - Cost):
   Value: "Murah"
@@ -91,7 +91,7 @@ $subKriterias = [
 DB::table('sub_kriterias')->insert($subKriterias);
 ```
 
-### Langkah 3: Input Data Mobil
+### Langkah 3: Input Data Motor
 - Form akan **otomatis** menampilkan field C9
 - **Input type otomatis ditentukan** dari sub_kriteria pattern
 - Tidak perlu kode tambahan!
@@ -112,16 +112,16 @@ DB::table('sub_kriterias')->insert($subKriterias);
    - Value type detection (numeric vs text)
    - Cost/Benefit normalization working correctly
 
-2. **[create.blade.php](resources/views/admin/mobils/create.blade.php)**
+2. **[create.blade.php](resources/views/admin/motors/create.blade.php)**
    - Smart input type detection
    - Dropdown untuk text values
    - Number input untuk numeric values
 
-3. **[edit.blade.php](resources/views/admin/mobils/edit.blade.php)**
+3. **[edit.blade.php](resources/views/admin/motors/edit.blade.php)**
    - Same smart detection as create
    - Pre-populate values correctly
 
-4. **[Mobil Model](app/Models/Mobil.php)**
+4. **[Motor Model](app/Models/Motor.php)**
    - JSON casting untuk C7-C20
    - Proper type handling
 

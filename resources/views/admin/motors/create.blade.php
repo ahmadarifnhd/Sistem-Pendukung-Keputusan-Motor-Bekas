@@ -6,7 +6,7 @@
         Form Tambah Data
     </div>
     <div class="card-body">
-        <form action="{{ route('mobils.store') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('motors.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="form-group">
                 <label for="nopol">Nopol</label>
@@ -15,12 +15,12 @@
             </div>
             <div class="form-group">
                 <label for="nama">Nama</label>
-                <input type="text" name="nama" class="form-control" placeholder="Masukan Mobil "
+                <input type="text" name="nama" class="form-control" placeholder="Masukan Motor "
                     value="{{ old('nama') }}" />
             </div>
             <div class="form-group">
                 <label for="slug">Nama Slug (URL) </label>
-                <input type="text" name="slug" class="form-control" placeholder="Masukan slug mobil"
+                <input type="text" name="slug" class="form-control" placeholder="Masukan slug motor"
                     value="{{ old('slug') }}" />
             </div>
             <div class="form-group">
@@ -94,7 +94,7 @@
             
             <div class="form-group">
                 <label for="seri">Seri</label>
-                <input type="text" name="seri" class="form-control" placeholder="Masukan seri mobil" value="{{ old('seri') }}" />
+                <input type="text" name="seri" class="form-control" placeholder="Masukan seri motor" value="{{ old('seri') }}" />
             </div>
             
             <div class="form-group">

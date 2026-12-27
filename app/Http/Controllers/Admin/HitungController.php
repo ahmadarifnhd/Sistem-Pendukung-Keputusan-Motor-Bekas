@@ -72,14 +72,14 @@ class HitungController extends Controller
         $widget5 = ['kriterias' => $bobots['C5'] ?? 0.1];
         $widget6 = ['kriterias' => $bobots['C6'] ?? 0.05];
 
-        // Ambil mobil berdasarkan ID dari sawResult
-        $rankedMobils = [];
+        // Ambil motor berdasarkan ID dari sawResult
+        $rankedMotors = [];
         if (!empty($sawResult) && is_array($sawResult)) {
             foreach ($sawResult as $result) {
                 if (isset($result['id'])) {
-                    $mobil = \App\Models\Mobil::find($result['id']);
-                    if ($mobil) {
-                        $rankedMobils[] = $mobil;
+                    $motor = \App\Models\Motor::find($result['id']);
+                    if ($motor) {
+                        $rankedMotors[] = $motor;
                     }
                 }
             }
@@ -113,7 +113,7 @@ class HitungController extends Controller
             'C4max',
             'C5min',
             'C5max',
-            'rankedMobils',
+            'rankedMotors',
             'kriteria'
         ));
     }

@@ -30,20 +30,20 @@
     </h3>
 </article>
 
-<!-- Hasil Pemilihan Mobil Terbaik Section -->
-@if(!empty($rankedMobils) && count($rankedMobils) > 0)
+<!-- Hasil Pemilihan Motor Terbaik Section -->
+@if(!empty($rankedMotors) && count($rankedMotors) > 0)
 <div style="max-width:95%; margin: 2em auto; background: #f8f9fa; border-radius: 8px; padding: 2em;">
     <div style="background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden;">
 
         <!-- Header Section -->
         <div style="background: linear-gradient(135deg, #ff4c3b 0%, #270404 100%); padding: 2em; color: white;">
-            <h4 style="margin: 0; font-weight: 600; color: #ffffff;">Hasil Pemilihan Mobil Terbaik</h4>
+            <h4 style="margin: 0; font-weight: 600; color: #ffffff;">Hasil Pemilihan Motor Terbaik</h4>
         </div>
 
         <!-- Filter Section -->
         <div style="padding: 2em; border-bottom: 1px solid #e9ecef;">
             <h6 style="margin-bottom: 1.5em; color: #333; font-weight: 600; font-size: 1rem;">
-                Filter Pencarian Mobil Berdasarkan Kriteria
+                Filter Pencarian Motor Berdasarkan Kriteria
             </h6>
 
             <!-- Input Area -->
@@ -99,8 +99,8 @@
                         <th style="padding: 1em; min-width: 110px;">Ketersediaan</th>
                     </tr>
                 </thead>
-                <tbody id="mobil-table-body">
-                    @foreach ($rankedMobils as $index => $mobil)
+                <tbody id="motor-table-body">
+                    @foreach ($rankedMotors as $index => $motor)
                     @php
                     $rankInfo = $sawResult[$index] ?? null;
                     $badgeClass = ($index + 1) == 1 ? 'badge-success' :
@@ -114,17 +114,17 @@
                         </td>
                         <td style="padding: 1em;">
                             @php
-                            $placeholder = asset('backend/img/mobil-placeholder.svg');
+                            $placeholder = asset('backend/img/motor-placeholder.svg');
 
-                            if ($mobil->gambar) {
-                            if (filter_var($mobil->gambar, FILTER_VALIDATE_URL)) {
-                            $img = $mobil->gambar;
-                            } elseif (file_exists(public_path('storage/' . $mobil->gambar))) {
-                            $img = url('/storage/' . $mobil->gambar);
-                            } elseif (file_exists(public_path($mobil->gambar))) {
-                            $img = asset($mobil->gambar);
+                            if ($motor->gambar) {
+                            if (filter_var($motor->gambar, FILTER_VALIDATE_URL)) {
+                            $img = $motor->gambar;
+                            } elseif (file_exists(public_path('storage/' . $motor->gambar))) {
+                            $img = url('/storage/' . $motor->gambar);
+                            } elseif (file_exists(public_path($motor->gambar))) {
+                            $img = asset($motor->gambar);
                             } else {
-                            $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
+                            $staticPath = 'frontend/imgs/motors/motor-' . trim($motor->nopol) . '.png';
                             if (file_exists(public_path($staticPath))) {
                             $img = asset($staticPath);
                             } else {
@@ -132,7 +132,7 @@
                             }
                             }
                             } else {
-                            $staticPath = 'frontend/imgs/mobils/mobil-' . trim($mobil->nopol) . '.png';
+                            $staticPath = 'frontend/imgs/motors/motor-' . trim($motor->nopol) . '.png';
                             if (file_exists(public_path($staticPath))) {
                             $img = asset($staticPath);
                             } else {
@@ -142,18 +142,18 @@
                             @endphp
                             <img src="{{ $img }}"
                                 style="max-width: 100px; max-height: 80px; border-radius: 4px; object-fit: cover;"
-                                alt="{{ $mobil->nama }}"
+                                alt="{{ $motor->nama }}"
                                 onerror="this.onerror=null;this.src='{{ $placeholder }}';">
                         </td>
                         <td style="padding: 1em;">
-                            <strong style="color: #333;">{{ $mobil->nopol ?? '-' }}</strong>
+                            <strong style="color: #333;">{{ $motor->nopol ?? '-' }}</strong>
                         </td>
-                        <td style="padding: 1em;">{{ $mobil->nama ?? '-' }}</td>
-                        <td style="padding: 1em;">{{ $mobil->seri ?? '-' }}</td>
+                        <td style="padding: 1em;">{{ $motor->nama ?? '-' }}</td>
+                        <td style="padding: 1em;">{{ $motor->seri ?? '-' }}</td>
                         @foreach($kriteria as $k)
                         @php
                         $fieldName = strtolower($k->kode);
-                        $value = $mobil->$fieldName ?? '-';
+                        $value = $motor->$fieldName ?? '-';
 
                         // Handle JSON untuk C7-C20
                         if (is_array($value) || is_object($value)) {
@@ -171,8 +171,8 @@
                         </td>
                         @endforeach
                         <td style="padding: 1em;">
-                            <span style="background: {{ strtolower($mobil->ketersediaan) === 'tersedia' ? '#28a745' : '#dc3545' }}; color: white; padding: 0.4em 0.8em; border-radius: 50px; font-size: 0.85em; display: inline-block;">
-                                {{ $mobil->ketersediaan ?? '-' }}
+                            <span style="background: {{ strtolower($motor->ketersediaan) === 'tersedia' ? '#28a745' : '#dc3545' }}; color: white; padding: 0.4em 0.8em; border-radius: 50px; font-size: 0.85em; display: inline-block;">
+                                {{ $motor->ketersediaan ?? '-' }}
                             </span>
                         </td>
                     </tr>
@@ -192,7 +192,7 @@
         const searchBtn = document.getElementById('searchBtn');
         const resetBtn = document.getElementById('resetBtn');
 
-        // Cari table terakhir di halaman (tabel data mobil)
+        // Cari table terakhir di halaman (tabel data motor)
         const tables = document.querySelectorAll('table');
         const tableBody = tables[tables.length - 1]?.querySelector('tbody');
 
@@ -201,12 +201,12 @@
             return;
         }
 
-        let mobilsData = [];
-        let originalMobilsData = []; // Simpan data asli untuk reset
+        let motorsData = [];
+        let originalMotorsData = []; // Simpan data asli untuk reset
         let fieldIndexMap = {}; // Map untuk field name ke index kolom
 
-        // Kumpulkan data mobil dari tabel
-        function collectMobilsData() {
+        // Kumpulkan data motor dari tabel
+        function collectMotorsData() {
             const rows = tableBody.querySelectorAll('tr');
             const headerRow = tables[tables.length - 1]?.querySelector('thead tr');
 
@@ -232,7 +232,7 @@
                 });
             }
 
-            mobilsData = [];
+            motorsData = [];
             rows.forEach((row) => {
                 const cells = row.querySelectorAll('td');
                 if (cells.length > 0) {
@@ -240,7 +240,7 @@
                     const nama = cells[3]?.textContent.trim() || '';
                     const seri = cells[4]?.textContent.trim() || '';
 
-                    const mobil = {
+                    const motor = {
                         nopol: nopol,
                         nama: nama,
                         seri: seri,
@@ -252,14 +252,14 @@
                     Object.entries(fieldIndexMap).forEach(([fieldName, index]) => {
                         const cellText = cells[index]?.textContent.trim() || '';
                         const value = parseInt(cellText) || cellText;
-                        mobil.data[fieldName] = value;
+                        motor.data[fieldName] = value;
                     });
 
-                    mobilsData.push(mobil);
+                    motorsData.push(motor);
                 }
             });
 
-            console.log('Data mobil dikumpulkan:', mobilsData);
+            console.log('Data motor dikumpulkan:', motorsData);
             console.log('Field index map:', fieldIndexMap);
         }
 
@@ -291,7 +291,7 @@
                 return;
             }
 
-            // PENTING: Gunakan originalMobilsData (clean), jangan re-collect dari DOM
+            // PENTING: Gunakan originalMotorsData (clean), jangan re-collect dari DOM
             // yang sudah ter-filter/ter-highlight dari pencarian sebelumnya
             const searchValue = parseFloat(inputValue);
 
@@ -302,7 +302,7 @@
             const isCost = selectedOption.getAttribute('data-criteria') === 'cost';
 
             // Sort berdasarkan tipe kriteria menggunakan ORIGINAL DATA (clean)
-            let sortedData = [...originalMobilsData];
+            let sortedData = [...originalMotorsData];
 
             if (isCost) {
                 // Cost: ascending (terendah ke tertinggi)
@@ -321,29 +321,29 @@
             }
 
             // Cari nilai terdekat atau sama dengan input
-            let matchedMobils = [];
-            let closestMobil = null;
+            let matchedMotors = [];
+            let closestMotor = null;
             let minDifference = Infinity;
 
-            sortedData.forEach(mobil => {
-                let actualValue = mobil.data[selectedCriteria] || mobil[selectedCriteria] || 0;
+            sortedData.forEach(motor => {
+                let actualValue = motor.data[selectedCriteria] || motor[selectedCriteria] || 0;
 
-                // Khusus untuk field seri, ambil langsung dari mobil object
+                // Khusus untuk field seri, ambil langsung dari motor object
                 if (selectedCriteria === 'seri') {
-                    actualValue = mobil.seri || '';
+                    actualValue = motor.seri || '';
                 }
 
                 // Untuk field seri atau text lainnya: cari yang mengandung keyword (partial match)
                 if (selectedCriteria === 'seri' || (typeof actualValue === 'string' && selectedCriteria !== 'seri')) {
                     if (actualValue.toString().toLowerCase().includes(inputValue.toLowerCase())) {
-                        matchedMobils.push(mobil);
+                        matchedMotors.push(motor);
                     }
                 } else if (typeof actualValue === 'number') {
                     // Untuk nilai numeric, cari yang terdekat
                     const difference = Math.abs(actualValue - searchValue);
                     if (difference < minDifference) {
                         minDifference = difference;
-                        closestMobil = mobil;
+                        closestMotor = motor;
                     }
                 }
             });
@@ -352,22 +352,22 @@
             tableBody.innerHTML = '';
 
             // Tampilkan hasil di tabel dengan highlight yang tepat
-            sortedData.forEach((mobil) => {
-                const newRow = mobil.element.cloneNode(true);
+            sortedData.forEach((motor) => {
+                const newRow = motor.element.cloneNode(true);
 
                 // Highlight baris yang cocok (HANYA 1!)
                 // Untuk text: highlight semua yang match
                 // Untuk numeric: highlight HANYA yang terdekat
                 let shouldHighlight = false;
 
-                if (selectedCriteria === 'seri' || typeof mobil.data[selectedCriteria] === 'string') {
+                if (selectedCriteria === 'seri' || typeof motor.data[selectedCriteria] === 'string') {
                     // Text attribute (termasuk seri): highlight semua yang match
-                    if (matchedMobils.some(m => m.nopol === mobil.nopol)) {
+                    if (matchedMotors.some(m => m.nopol === motor.nopol)) {
                         shouldHighlight = true;
                     }
                 } else {
                     // Numeric attribute: highlight HANYA yang terdekat (closest value)
-                    if (closestMobil && mobil.nopol === closestMobil.nopol) {
+                    if (closestMotor && motor.nopol === closestMotor.nopol) {
                         shouldHighlight = true;
                     }
                 }
@@ -381,7 +381,7 @@
                 tableBody.appendChild(newRow);
             });
 
-            console.log('Hasil pencarian:', selectedCriteria === 'string' ? matchedMobils : closestMobil);
+            console.log('Hasil pencarian:', selectedCriteria === 'string' ? matchedMotors : closestMotor);
         });
 
         // Reset fungsi - kembalikan ke kondisi awal
@@ -395,8 +395,8 @@
 
             // Restore tabel ke data asli tanpa filter/sort
             tableBody.innerHTML = '';
-            originalMobilsData.forEach(mobil => {
-                const newRow = mobil.element.cloneNode(true);
+            originalMotorsData.forEach(motor => {
+                const newRow = motor.element.cloneNode(true);
                 newRow.style.backgroundColor = ''; // Clear background
                 tableBody.appendChild(newRow);
             });
@@ -405,12 +405,12 @@
         });
 
         // Load data awal dan simpan sebagai original data
-        collectMobilsData();
-        originalMobilsData = mobilsData.map(m => ({
+        collectMotorsData();
+        originalMotorsData = motorsData.map(m => ({
             ...m,
             element: m.element.cloneNode(true)
         }));
-        console.log('Data asli disimpan:', originalMobilsData);
+        console.log('Data asli disimpan:', originalMotorsData);
     });
 </script>
 

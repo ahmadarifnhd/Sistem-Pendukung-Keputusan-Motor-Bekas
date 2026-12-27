@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
  * 
  * Akses: /admin/test-supabase
  * 
- * Controller ini membantu debug konfigurasi Supabase tanpa perlu membuat mobil
+ * Controller ini membantu debug konfigurasi Supabase tanpa perlu membuat motor
  */
 class TestSupabaseController extends Controller
 {

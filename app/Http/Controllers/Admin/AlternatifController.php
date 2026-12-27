@@ -47,7 +47,7 @@ class AlternatifController extends Controller
             'C3' => 'required|numeric',
             'C4' => 'required|numeric',
             'C5' => 'required|numeric',
-            'C6' => 'required|string|in:Bensin,Diesel',
+            'C6' => 'required|string|in:Bensin,Listrik',
         ]);
 
         Alternatif::create([
@@ -103,7 +103,7 @@ class AlternatifController extends Controller
             'C3' => 'required|numeric',
             'C4' => 'required|numeric',
             'C5' => 'required|numeric',
-            'C6' => 'required|string|in:Bensin,Diesel',
+            'C6' => 'required|string|in:Bensin,Listrik',
         ]);
 
         Alternatif::whereId($id)->update([

@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Tuku Mobil</title>
+    <title>Tuku Motor</title>
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -52,7 +52,7 @@
                                     <li><a href="{{route('home')}}">Beranda </a></li>
                                     <li><a href="{{route('about')}}">Tentang</a></li>
                                     <li><a href="{{route('contact')}}">Kontak</a></li>
-                                    <li><a href="{{route('spk')}}">Rekomendasi Mobil</a></li>
+                                    <li><a href="{{route('spk')}}">Rekomendasi Motor Bekas</a></li>
                                 </ul>
                             </nav>
                         </div>
@@ -117,7 +117,7 @@
                             <div class="contact-lines">
                                 <p><strong>Alamat:</strong> Jl. Soekarno Hatta No.62, Kota Kediri</p>
                                 <p><strong>Phone:</strong> 0856-8796-0972</p>
-                                <p><strong>Email:</strong> contact@tukumobil.com</p>
+                                <p><strong>Email:</strong> contact@tukumotor.com</p>
                             </div>
                         </div>
 
@@ -134,7 +134,7 @@
                                 <li><a href="{{route('contact')}}">Kontak</a></li>
                             </ul>
                             <ul class="footer-rekomend list-unstyled">
-                                <li><a href="{{route('spk')}}">Rekomendasi Mobil</a></li>
+                                <li><a href="{{route('spk')}}">Rekomendasi Motor Bekas</a></li>
                             </ul>
                         </div>
                     </div>
@@ -158,7 +158,7 @@
                         </div>
 
                         <div class="col-lg-4 col-md-4 text-lg-end text-start">
-                            <small class="text-muted d-block">&copy; Tuku Mobil All rights reserved</small>
+                            <small class="text-muted d-block">&copy; Tuku Motor All rights reserved</small>
                             <small class="text-muted d-block">Designed by Fakultas Teknik UNISKA - Kediri</small>
                         </div>
                     </div>

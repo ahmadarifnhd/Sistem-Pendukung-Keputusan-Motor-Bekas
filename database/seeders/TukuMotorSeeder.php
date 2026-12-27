@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 use App\Models\Kriteria;
 use App\Models\Alternatif;
 
-class TukumobilSeeder extends Seeder
+class TukuMotorSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -63,55 +63,55 @@ class TukumobilSeeder extends Seeder
             'atribut' => 'Benefit',
         ]);
 
-        // Create Sample Alternatif (Mobil)
+        // Create Sample Alternatif (Motor)
         Alternatif::create([
-            'nama' => 'Honda Civic',
-            'C1' => 150000000,  // 150 juta
-            'C2' => 150000,     // 150k km
+            'nama' => 'Honda Vario 160',
+            'C1' => 26000000,   // 26 juta
+            'C2' => 18000,      // 18k km
             'C3' => 2022,       // Tahun 2022
-            'C4' => 1800,       // 1800 cc
-            'C5' => 5,          // 5 penumpang
+            'C4' => 160,        // 160 cc
+            'C5' => 2,          // 2 penumpang
             'C6' => 'Bensin',
         ]);
 
         Alternatif::create([
-            'nama' => 'Toyota Camry',
-            'C1' => 250000000,  // 250 juta
-            'C2' => 80000,      // 80k km
+            'nama' => 'Yamaha NMAX 155',
+            'C1' => 25000000,   // 25 juta
+            'C2' => 24000,      // 24k km
             'C3' => 2023,       // Tahun 2023
-            'C4' => 2500,       // 2500 cc
-            'C5' => 5,          // 5 penumpang
+            'C4' => 155,        // 155 cc
+            'C5' => 2,          // 2 penumpang
             'C6' => 'Bensin',
         ]);
 
         Alternatif::create([
-            'nama' => 'Mitsubishi Xpander',
-            'C1' => 180000000,  // 180 juta
-            'C2' => 120000,     // 120k km
+            'nama' => 'Honda Beat 110',
+            'C1' => 13000000,   // 13 juta
+            'C2' => 32000,      // 32k km
             'C3' => 2021,       // Tahun 2021
-            'C4' => 1500,       // 1500 cc
-            'C5' => 7,          // 7 penumpang
-            'C6' => 'Diesel',
-        ]);
-
-        Alternatif::create([
-            'nama' => 'Daihatsu Xenia',
-            'C1' => 100000000,  // 100 juta
-            'C2' => 200000,     // 200k km
-            'C3' => 2020,       // Tahun 2020
-            'C4' => 1200,       // 1200 cc
-            'C5' => 7,          // 7 penumpang
+            'C4' => 110,        // 110 cc
+            'C5' => 2,          // 2 penumpang
             'C6' => 'Bensin',
         ]);
 
         Alternatif::create([
-            'nama' => 'BMW X5',
-            'C1' => 500000000,  // 500 juta
-            'C2' => 50000,      // 50k km
+            'nama' => 'Kawasaki Ninja 250',
+            'C1' => 48000000,   // 48 juta
+            'C2' => 21000,      // 21k km
+            'C3' => 2020,       // Tahun 2020
+            'C4' => 250,        // 250 cc
+            'C5' => 2,          // 2 penumpang
+            'C6' => 'Bensin',
+        ]);
+
+        Alternatif::create([
+            'nama' => 'Suzuki Satria F150',
+            'C1' => 22000000,   // 22 juta
+            'C2' => 15000,      // 15k km
             'C3' => 2024,       // Tahun 2024
-            'C4' => 3000,       // 3000 cc
-            'C5' => 5,          // 5 penumpang
-            'C6' => 'Diesel',
+            'C4' => 150,        // 150 cc
+            'C5' => 2,          // 2 penumpang
+            'C6' => 'Bensin',
         ]);
     }
 }

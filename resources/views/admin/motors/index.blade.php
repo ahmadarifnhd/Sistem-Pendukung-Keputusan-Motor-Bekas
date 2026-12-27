@@ -19,8 +19,8 @@
     <div class="col-md">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h3 class="m-0 font-weight-bold text-primary">Daftar Semua Mobil</h3>
-                <a href="{{ route('mobils.create') }}" class="btn btn-primary">
+                <h3 class="m-0 font-weight-bold text-primary">Daftar Semua Motor</h3>
+                <a href="{{ route('motors.create') }}" class="btn btn-primary">
                     <i class="fas fa-fw fa-plus-circle"></i> Tambah Data
                 </a>
             </div>
@@ -47,29 +47,29 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($mobils as $mobil)
+                        @forelse ($motors as $motor)
                         <tr>
                             <td>
                                 @php
-                                $placeholder = asset('backend/img/mobil-placeholder.svg');
+                                $placeholder = asset('backend/img/motor-placeholder.svg');
                                 // Gambar berupa URL dari Supabase atau placeholder
-                                $img = !empty($mobil->gambar) ? $mobil->gambar : $placeholder;
+                                $img = !empty($motor->gambar) ? $motor->gambar : $placeholder;
                                 @endphp
-                                <img src="{{ $img }}" width="60" alt="{{ $mobil->nama }}"
+                                <img src="{{ $img }}" width="60" alt="{{ $motor->nama }}"
                                     style="object-fit: cover; height: 60px; width: auto; border-radius: 4px;"
                                     onerror="this.onerror=null;this.src='{{ $placeholder }}';">
                             </td>
-                            <td>{{ $mobil->nopol }}</td>
-                            <td>{{ $mobil->nama }}</td>
-                            <td>{{ $mobil->seri }}</td>
+                            <td>{{ $motor->nopol }}</td>
+                            <td>{{ $motor->nama }}</td>
+                            <td>{{ $motor->seri }}</td>
                             <!-- Kriteria Data - Dinamis dari Database C1-C20 -->
                             @foreach($kriteria as $k)
                             @php
                             // Field name dari kode: C1 → c1, C2 → c2, dst
                             $fieldName = strtolower($k->kode);
 
-                            // Get value dari Mobil, handle JSON
-                            $value = $mobil->$fieldName ?? '-';
+                            // Get value dari Motor, handle JSON
+                            $value = $motor->$fieldName ?? '-';
                             if (is_array($value) || is_object($value)) {
                             $value = is_object($value) ? (array)$value : $value;
                             $value = reset($value) ?: $value;
@@ -82,12 +82,12 @@
                             @endphp
                             <td>{{ $value }}</td>
                             @endforeach
-                            <td>{{ $mobil->ketersediaan }}</td>
+                            <td>{{ $motor->ketersediaan }}</td>
                             <td class="text-nowrap">
-                                <a href="{{route('mobils.edit', $mobil->id)}}"
+                                <a href="{{route('motors.edit', $motor->id)}}"
                                     class="btn btn-sm btn-warning">Edit</a>
                                 <form onclick="return confirm('anda yakin data dihapus?');" class="d-inline"
-                                    action="{{route('mobils.destroy', $mobil->id)}}" method="POST">
+                                    action="{{route('motors.destroy', $motor->id)}}" method="POST">
                                     @csrf
                                     @method('delete')
                                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>
@@ -102,7 +102,7 @@
                     </tbody>
                 </table>
             </div>
-            {{-- {{ $mobils->links() }} --}}
+            {{-- {{ $motors->links() }} --}}
         </div>
     </div>
 </div>

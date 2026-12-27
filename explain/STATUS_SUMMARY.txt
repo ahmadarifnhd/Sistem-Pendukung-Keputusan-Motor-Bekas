@@ -32,7 +32,7 @@
   2️⃣  Update .env
       SUPABASE_URL=https://your-project.supabase.co
       SUPABASE_KEY=your-anon-key-here
-      SUPABASE_BUCKET=mobil-images
+      SUPABASE_BUCKET=motor-images
       SUPABASE_MAX_FILE_SIZE=5242880
 
   3️⃣  Clear Cache & Test
@@ -50,7 +50,7 @@
        → replaceFile()
 
   Controllers:
-    ✅ app/Http/Controllers/Admin/MobilController.php (Updated)
+    ✅ app/Http/Controllers/Admin/MotorController.php (Updated)
        → store() - Upload ke Supabase
        → update() - Replace gambar
        → destroy() - Delete gambar
@@ -59,9 +59,9 @@
        → Test page untuk verify setup
 
   Views:
-    ✅ resources/views/admin/mobils/index.blade.php (Updated)
-    ✅ resources/views/admin/mobils/create.blade.php (Updated)
-    ✅ resources/views/admin/mobils/edit.blade.php (Updated)
+    ✅ resources/views/admin/motors/index.blade.php (Updated)
+    ✅ resources/views/admin/motors/create.blade.php (Updated)
+    ✅ resources/views/admin/motors/edit.blade.php (Updated)
     ✅ resources/views/admin/supabase-test.blade.php (New)
 
   Config:
@@ -105,7 +105,7 @@
     (Long string dimulai dengan "eyJ")
 
   ✓ Bucket Name
-    Harus: mobil-images
+    Harus: motor-images
 
   ✓ Bucket Privacy
     Harus: Public (agar gambar bisa diakses)
@@ -120,15 +120,15 @@
   4. Verify semua status ✅ (hijau)
   5. Upload test gambar
   6. Jika berhasil → setup selesai!
-  7. Test real upload di Admin → Daftar Mobil
+  7. Test real upload di Admin → Daftar Motor
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 💾 DATABASE:
 
-  Field: mobils.gambar
+  Field: motors.gambar
 
-  Format LAMA:  "uploads/mobils/1234567890_uniqid.jpg"
+  Format LAMA:  "uploads/motors/1234567890_uniqid.jpg"
   Format BARU:  "https://project.supabase.co/storage/v1/object/public/..."
 
   ✓ Tidak perlu migration
@@ -139,7 +139,7 @@
 
 🚀 MULAI PAKAI:
 
-  Admin Panel → Daftar Mobil → Tambah Data
+  Admin Panel → Daftar Motor → Tambah Data
   
   Isi form → Upload gambar → Otomatis ke Supabase → URL disimpan → Done!
 

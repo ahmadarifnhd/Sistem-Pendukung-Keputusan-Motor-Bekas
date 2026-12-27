@@ -29,7 +29,7 @@ class SupabaseService
      * @param string $folder - Folder dalam bucket (opsional)
      * @return array - Array berisi 'success' (bool) dan 'url' atau 'error'
      */
-    public function uploadFile($file, $folder = 'mobils')
+    public function uploadFile($file, $folder = 'motors')
     {
         try {
             // Validasi credentials
@@ -194,7 +194,7 @@ class SupabaseService
      * @param string $folder - Folder dalam bucket
      * @return array
      */
-    public function replaceFile($newFile, $oldFilePath, $folder = 'mobils')
+    public function replaceFile($newFile, $oldFilePath, $folder = 'motors')
     {
         // Hapus file lama
         if ($oldFilePath) {

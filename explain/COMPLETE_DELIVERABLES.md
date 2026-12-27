@@ -2,7 +2,7 @@
 
 ## 🎯 Project Overview
 
-Sistem penyimpanan gambar Tuku Mobil telah berhasil diintegrasikan dengan **Supabase Storage**.
+Sistem penyimpanan gambar Tuku Motor telah berhasil diintegrasikan dengan **Supabase Storage**.
 
 **Status**: ✅ COMPLETE & READY FOR DEPLOYMENT
 
@@ -29,7 +29,7 @@ Sistem penyimpanan gambar Tuku Mobil telah berhasil diintegrasikan dengan **Supa
 
 #### 2. Controllers
 ```
-✅ app/Http/Controllers/Admin/MobilController.php
+✅ app/Http/Controllers/Admin/MotorController.php
    Updated Methods:
    - store() : Updated untuk upload ke Supabase
    - update() : Updated untuk ganti gambar
@@ -72,20 +72,20 @@ Sistem penyimpanan gambar Tuku Mobil telah berhasil diintegrasikan dengan **Supa
 
 #### 1. Admin Views
 ```
-✅ resources/views/admin/mobils/index.blade.php
+✅ resources/views/admin/motors/index.blade.php
    Updated:
    - Gambar display logic
    - Now shows URL from Supabase
    - Fallback ke placeholder jika tidak ada
    Changes: ~10 lines modified
 
-✅ resources/views/admin/mobils/create.blade.php
+✅ resources/views/admin/motors/create.blade.php
    Updated:
    - Image preview implementation
    - File validation message (max 5MB)
    Changes: ~5 lines modified
 
-✅ resources/views/admin/mobils/edit.blade.php
+✅ resources/views/admin/motors/edit.blade.php
    Updated:
    - Current image display (dari Supabase URL)
    - Preview on file change
@@ -112,7 +112,7 @@ Sistem penyimpanan gambar Tuku Mobil telah berhasil diintegrasikan dengan **Supa
    Added:
    SUPABASE_URL=https://your-project.supabase.co
    SUPABASE_KEY=your-anon-key
-   SUPABASE_BUCKET=mobil-images
+   SUPABASE_BUCKET=motor-images
    SUPABASE_MAX_FILE_SIZE=5242880
 
 ✅ .env.supabase.example (NEW)
@@ -394,15 +394,15 @@ SUPABASE_SETUP.md
 
 ### Backend Code
 - [ ] app/Services/SupabaseService.php (171 lines)
-- [ ] app/Http/Controllers/Admin/MobilController.php (80+ modified)
+- [ ] app/Http/Controllers/Admin/MotorController.php (80+ modified)
 - [ ] app/Http/Controllers/Admin/SupabaseTestController.php (60 lines)
 - [ ] app/Providers/AppServiceProvider.php (8+ added)
 - [ ] config/supabase.php (15 lines)
 
 ### Frontend Views
-- [ ] resources/views/admin/mobils/index.blade.php (10+ modified)
-- [ ] resources/views/admin/mobils/create.blade.php (5+ modified)
-- [ ] resources/views/admin/mobils/edit.blade.php (8+ modified)
+- [ ] resources/views/admin/motors/index.blade.php (10+ modified)
+- [ ] resources/views/admin/motors/create.blade.php (5+ modified)
+- [ ] resources/views/admin/motors/edit.blade.php (8+ modified)
 - [ ] resources/views/admin/supabase-test.blade.php (95 lines)
 
 ### Configuration
@@ -446,8 +446,8 @@ SUPABASE_SETUP.md
 
 ### For Feature Additions
 - Code: app/Services/SupabaseService.php
-- Views: resources/views/admin/mobils/
-- Controller: app/Http/Controllers/Admin/MobilController.php
+- Views: resources/views/admin/motors/
+- Controller: app/Http/Controllers/Admin/MotorController.php
 
 ### For Documentation Updates
 - Update relevant .md file
@@ -480,7 +480,7 @@ SUPABASE_SETUP.md
 
 ---
 
-**Project**: Tuku Mobil - Supabase Integration  
+**Project**: Tuku Motor - Supabase Integration
 **Completion Date**: 2026-01-16  
 **Status**: ✅ COMPLETE  
 **Quality**: Production Ready  

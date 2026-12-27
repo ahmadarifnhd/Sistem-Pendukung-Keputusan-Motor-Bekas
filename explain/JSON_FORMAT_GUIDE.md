@@ -54,10 +54,10 @@ false
 
 ## Contoh Data di Database
 
-| ID | Nama Mobil | C1 (Harga) | C2 (KM) | C6 (BBM) | C7 (Biaya Perawatan) | C8 (Custom) |
+| ID | Nama Motor | C1 (Harga) | C2 (KM) | C6 (BBM) | C7 (Biaya Perawatan) | C8 (Custom) |
 |----|------------|-----------|---------|----------|----------------------|------------|
-| 69 | Honda Mobilio | 149 | 97608 | "\"Bensin\"" | "\"Murah\"" | 75000 |
-| 68 | Honda Mobilio | 148 | 14354 | "\"Bensin\"" | NULL | NULL |
+| 69 | Honda Vario 160 | 149 | 97608 | "\"Bensin\"" | "\"Murah\"" | 75000 |
+| 68 | Honda Vario 160 | 148 | 14354 | "\"Bensin\"" | NULL | NULL |
 
 ---
 
@@ -98,7 +98,7 @@ c8 = 75000        // Plain numeric value
 
 ```php
 // Decode JSON value dengan benar
-$value = $mobil->$fieldName;  // Bisa "\"Murah\"" atau 150 atau NULL
+$value = $motor->$fieldName;  // Bisa "\"Murah\"" atau 150 atau NULL
 
 // Step 1: Decode JSON
 $decoded = json_decode($value);

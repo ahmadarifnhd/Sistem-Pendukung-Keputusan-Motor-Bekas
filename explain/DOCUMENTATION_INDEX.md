@@ -72,14 +72,14 @@
 ```
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-SUPABASE_BUCKET=mobil-images
+SUPABASE_BUCKET=motor-images
 SUPABASE_MAX_FILE_SIZE=5242880
 ```
 
 ### File Locations
 ```
 app/Services/SupabaseService.php → Core service
-app/Http/Controllers/Admin/MobilController.php → Updated
+app/Http/Controllers/Admin/MotorController.php → Updated
 app/Http/Controllers/Admin/SupabaseTestController.php → Test
 resources/views/admin/supabase-test.blade.php → Test page
 config/supabase.php → Config
@@ -127,11 +127,11 @@ config/supabase.php → Config
 
 ### Code Added/Updated
 - ✅ `app/Services/SupabaseService.php` - New service
-- ✅ `app/Http/Controllers/Admin/MobilController.php` - Updated
+- ✅ `app/Http/Controllers/Admin/MotorController.php` - Updated
 - ✅ `app/Http/Controllers/Admin/SupabaseTestController.php` - New
 - ✅ `app/Providers/AppServiceProvider.php` - Updated
 - ✅ `config/supabase.php` - New config
-- ✅ `resources/views/admin/mobils/` - Updated views
+- ✅ `resources/views/admin/motors/` - Updated views
 - ✅ `resources/views/admin/supabase-test.blade.php` - New test page
 
 ### Configuration
@@ -178,10 +178,10 @@ See: **SUPABASE_SETUP.md** (Security section)
 
 No migration needed!
 
-**Field**: `mobils.gambar`
+**Field**: `motors.gambar`
 
-- **Old format**: `uploads/mobils/12345.jpg`
-- **New format**: `https://project.supabase.co/storage/v1/object/public/mobil-images/mobils/12345.jpg`
+- **Old format**: `uploads/motors/12345.jpg`
+- **New format**: `https://project.supabase.co/storage/v1/object/public/motor-images/motors/12345.jpg`
 
 Both work with same field. Just store URL as is.
 
@@ -196,7 +196,7 @@ A: No, new uploads go to Supabase. Old local files remain. You can optionally mi
 A: No, same field, just different value format.
 
 **Q: Is free tier enough?**
-A: Yes! Free tier includes 100MB storage (for 100+ cars) and 2GB bandwidth/month.
+A: Yes! Free tier includes 100MB storage (for 100+ motorcycles) and 2GB bandwidth/month.
 
 **Q: Can I rollback if something breaks?**
 A: Yes, see SUPABASE_SETUP.md (Rollback section)

@@ -133,7 +133,7 @@ JIKA BERHASIL:
 ├─ Success message: "Upload berhasil! URL: https://..."
 ├─ File tersimpan di Supabase Storage
 ├─ Database siap terima URL Supabase
-└─ Lanjut test form mobil ✅
+└─ Lanjut test form motor ✅
 
 JIKA MASIH ERROR:
 ├─ Error message akan berbeda
@@ -150,7 +150,7 @@ JIKA MASIH ERROR:
 1. ✅ ENV fixed
 2. ✅ Config cleared
 3. ⏳ Test upload di /admin/test-supabase
-4. ⏳ Jika OK, test form mobil
+4. ⏳ Jika OK, test form motor
 5. ⏳ Verifikasi gambar tersimpan di Supabase
 
 

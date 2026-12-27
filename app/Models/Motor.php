@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Mobil extends Model
+class Motor extends Model
 {
     use HasFactory;
 
@@ -33,7 +33,7 @@ class Mobil extends Model
 
     /**
      * Accessor to normalize ketersediaan display (e.g. 'tersedia' -> 'Tersedia').
-     * This will be used whenever $mobil->ketersediaan is accessed in views.
+     * This will be used whenever $motor->ketersediaan is accessed in views.
      */
     public function getKetersediaanAttribute($value)
     {

@@ -5,7 +5,7 @@
 ✅ **Masalah yang ditemukan dan diperbaiki:**
 1. C7 Format di database: Double-encoded (`"\"Murah\""`) → Fixed: Single-encoded (`"Murah"`)
 2. C7 Atribut: `Cost` (salah) → Fixed: `Text` (benar)
-3. C7 Score Honda Mobilio: Score 1 (salah) → Fixed: Score 3 (benar)
+3. C7 Score Honda Vario 160: Score 1 (salah) → Fixed: Score 3 (benar)
 4. SAWCalculationService: Tidak handle JSON dengan benar → Fixed: Proper JSON decoding
 5. Form Input: Text input untuk semua → Fixed: Dropdown untuk Text, Number untuk Numeric
 
@@ -68,7 +68,7 @@ Type: JSON
 
 ---
 
-## Model Casting (Mobil.php)
+## Model Casting (Motor.php)
 
 ```php
 protected $casts = [
@@ -80,8 +80,8 @@ protected $casts = [
 ```
 
 **Dengan casting ini, value otomatis:**
-- Decoded saat di-retrieve: `$mobil->c7` → `"Murah"` (string, bukan JSON)
-- Encoded saat di-save: `$mobil->c7 = "Murah"` → disimpan sebagai `"Murah"` (JSON)
+- Decoded saat di-retrieve: `$motor->c7` → `"Murah"` (string, bukan JSON)
+- Encoded saat di-save: `$motor->c7 = "Murah"` → disimpan sebagai `"Murah"` (JSON)
 
 ---
 
@@ -89,7 +89,7 @@ protected $casts = [
 
 ```php
 // Step 1: Model casting sudah handle decode otomatis
-$value = $mobil->c7;  // Sudah decode otomatis, bukan JSON string
+$value = $motor->c7;  // Sudah decode otomatis, bukan JSON string
 
 // Step 2: Handle edge cases (jika masih JSON string)
 if (is_string($value) && strpos($value, '"') === 0) {
@@ -130,10 +130,10 @@ INSERT INTO sub_kriterias (sub_kriteria, skor_sub_kriteria, by_kriteria, atribut
 ('Buruk', 1, 'Kondisi Mesin', 'Text');
 ```
 
-### Langkah 3: Input Data Mobil
+### Langkah 3: Input Data Motor
 ```php
-$mobil->c8 = 'Sangat Baik';
-$mobil->save();
+$motor->c8 = 'Sangat Baik';
+$motor->save();
 // Disimpan di DB sebagai: "Sangat Baik" (JSON string)
 ```
 
@@ -170,7 +170,7 @@ $data['c7'] = $request->c7;  // "Murah" - plain string
 $data['c8'] = (int)$request->c8;  // atau integer
 
 // Model casting akan handle JSON encoding otomatis
-$mobil->update($data);
+$motor->update($data);
 ```
 
 ### Issue: C8-C20 tidak muncul di form
@@ -179,7 +179,7 @@ $mobil->update($data);
 ```php
 // Controller
 $kriteria = Kriteria::with('subKriterias')->orderBy('kode')->get();
-return view('mobil.create', compact('kriteria'));
+return view('motor.create', compact('kriteria'));
 
 // View form sudah handle dynamic fields
 ```
@@ -205,13 +205,13 @@ NULL:     NULL (jika belum input)
 
 **Decoding:**
 ```php
-$value = $mobil->c7;  // Auto-decoded karena casting
+$value = $motor->c7;  // Auto-decoded karena casting
 // Result: "Murah" (string), 150 (int/float), NULL
 ```
 
 **Encoding:**
 ```php
-$mobil->c7 = "Murah";  // Auto-encoded karena casting
+$motor->c7 = "Murah";  // Auto-encoded karena casting
 // Stored as: "Murah" (JSON string)
 ```
 

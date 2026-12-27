@@ -100,7 +100,7 @@ Cache status:
 4. Verifikasi credentials:
    ├─ .env sudah ada SUPABASE_URL?
    ├─ .env sudah ada SUPABASE_KEY?
-   └─ SUPABASE_BUCKET=mobil-images?
+   └─ SUPABASE_BUCKET=motor-images?
 
 
 ═══════════════════════════════════════════════════════════════════
@@ -124,7 +124,7 @@ Untuk production:
 
 1. ✅ SSL disabled (DONE)
 2. ⏳ Test upload gambar
-3. ⏳ Test mobil form
+3. ⏳ Test motor form
 4. ⏳ Verify Supabase storage
 
 

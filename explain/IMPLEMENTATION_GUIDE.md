@@ -1,4 +1,4 @@
-# 🚀 Panduan Implementasi Supabase untuk Tuku Mobil
+# 🚀 Panduan Implementasi Supabase untuk Tuku Motor
 
 ## Ringkasan Perubahan
 Sistem penyimpanan gambar telah diubah dari **Local Storage** ke **Supabase Storage**. Hanya URL gambar yang disimpan di database.
@@ -15,13 +15,13 @@ Sistem penyimpanan gambar telah diubah dari **Local Storage** ke **Supabase Stor
 - **`.env`** - Environment variables untuk Supabase
 
 ### Controllers
-- **`app/Http/Controllers/Admin/MobilController.php`** - Updated untuk menggunakan Supabase
+- **`app/Http/Controllers/Admin/MotorController.php`** - Updated untuk menggunakan Supabase
 - **`app/Http/Controllers/Admin/SupabaseTestController.php`** - Testing controller
 
 ### Views
-- **`resources/views/admin/mobils/index.blade.php`** - Updated untuk menampilkan URL dari Supabase
-- **`resources/views/admin/mobils/create.blade.php`** - Updated
-- **`resources/views/admin/mobils/edit.blade.php`** - Updated
+- **`resources/views/admin/motors/index.blade.php`** - Updated untuk menampilkan URL dari Supabase
+- **`resources/views/admin/motors/create.blade.php`** - Updated
+- **`resources/views/admin/motors/edit.blade.php`** - Updated
 - **`resources/views/admin/supabase-test.blade.php`** - Testing page
 
 ### Documentation
@@ -40,7 +40,7 @@ Sistem penyimpanan gambar telah diubah dari **Local Storage** ke **Supabase Stor
 ### Step 2: Buat Project Baru
 1. Klik "New Project"
 2. Isi form:
-   - **Name**: tuku-mobil (atau nama lain)
+   - **Name**: tuku-motor (atau nama lain)
    - **Region**: Pilih yang terdekat (Asia)
    - **Password**: Buat password yang kuat
 3. Klik "Create new project"
@@ -62,7 +62,7 @@ Key: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 1. Di sidebar Supabase, klik **Storage**
 2. Klik **Create a new bucket**
 3. Isi:
-   - **Name**: `mobil-images`
+   - **Name**: `motor-images`
    - **Privacy**: Select **Public**
 4. Klik **Create bucket**
 
@@ -73,7 +73,7 @@ Edit file `.env` di root project:
 # Supabase Configuration
 SUPABASE_URL=https://your-project-id.supabase.co
 SUPABASE_KEY=your-anon-key-here
-SUPABASE_BUCKET=mobil-images
+SUPABASE_BUCKET=motor-images
 SUPABASE_MAX_FILE_SIZE=5242880
 ```
 
@@ -108,25 +108,25 @@ Setelah configure `.env`, test koneksi Anda:
 
 ## 📝 Cara Menggunakan
 
-### Tambah Data Mobil Baru
+### Tambah Data Motor Baru
 1. Login ke admin panel
-2. Klik **Daftar Mobil** → **Tambah Data**
+2. Klik **Daftar Motor** → **Tambah Data**
 3. Isi form seperti biasa
 4. Upload gambar (otomatis ke Supabase)
 5. Klik **Tambahkan**
 
 → Gambar akan tersimpan di Supabase, URL disimpan di database
 
-### Edit Data Mobil
-1. Klik tombol **Edit** pada mobil yang ingin diubah
+### Edit Data Motor
+1. Klik tombol **Edit** pada motor yang ingin diubah
 2. Bisa mengubah gambar atau tidak
 3. Jika upload gambar baru:
    - Gambar lama otomatis terhapus dari Supabase
    - Gambar baru disimpan
 4. Klik **Update Data**
 
-### Hapus Data Mobil
-1. Klik tombol **Delete** pada mobil yang ingin dihapus
+### Hapus Data Motor
+1. Klik tombol **Delete** pada motor yang ingin dihapus
 2. Konfirmasi penghapusan
 3. Gambar otomatis terhapus dari Supabase, data terhapus dari database
 
@@ -149,13 +149,13 @@ Jika frontend di domain berbeda dari backend, update CORS:
 Opsional, untuk production lebih aman. Jalankan di SQL Editor Supabase:
 
 ```sql
--- Allow public to read files in mobil-images bucket
+-- Allow public to read files in motor-images bucket
 CREATE POLICY "Public read access" ON storage.objects
-  FOR SELECT USING (bucket_id = 'mobil-images');
+  FOR SELECT USING (bucket_id = 'motor-images');
 
 -- Allow only authenticated users to insert
 CREATE POLICY "Authenticated uploads" ON storage.objects
-  FOR INSERT WITH CHECK (bucket_id = 'mobil-images');
+  FOR INSERT WITH CHECK (bucket_id = 'motor-images');
 ```
 
 ---
@@ -167,7 +167,7 @@ Method-method yang tersedia:
 
 ```php
 // Upload file
-$result = $supabase->uploadFile($file, 'mobils');
+$result = $supabase->uploadFile($file, 'motors');
 // Return: ['success' => bool, 'url' => string, 'error' => string]
 
 // Delete file
@@ -175,11 +175,11 @@ $success = $supabase->deleteFile($fileUrl);
 // Return: bool
 
 // Replace file (delete old, upload new)
-$result = $supabase->replaceFile($newFile, $oldUrl, 'mobils');
+$result = $supabase->replaceFile($newFile, $oldUrl, 'motors');
 // Return: ['success' => bool, 'url' => string, 'error' => string]
 ```
 
-### MobilController.php
+### MotorController.php
 - **store()** - Upload gambar baru ke Supabase
 - **update()** - Replace gambar (hapus lama, upload baru)
 - **destroy()** - Hapus gambar dari Supabase saat delete record
@@ -199,15 +199,15 @@ $result = $supabase->replaceFile($newFile, $oldUrl, 'mobils');
 **Penyebab**: URL atau bucket name salah
 **Solusi**:
 - Cek `SUPABASE_URL` di `.env` (format: `https://xxxxx.supabase.co`)
-- Cek `SUPABASE_BUCKET` harus `mobil-images` (atau sesuai nama bucket Anda)
+- Cek `SUPABASE_BUCKET` harus `motor-images` (atau sesuai nama bucket Anda)
 - Pastikan bucket sudah dibuat di Supabase Dashboard
 
 ### Error: "Bucket not found"
 **Penyebab**: Bucket belum dibuat atau nama salah
 **Solusi**:
 - Buka Supabase Dashboard → Storage
-- Pastikan bucket `mobil-images` ada
-- Jika tidak ada, buat bucket baru dengan nama `mobil-images`
+- Pastikan bucket `motor-images` ada
+- Jika tidak ada, buat bucket baru dengan nama `motor-images`
 
 ### Gambar tidak muncul di preview
 **Penyebab**: URL tidak accessible atau CORS issue
@@ -229,7 +229,7 @@ $result = $supabase->replaceFile($newFile, $oldUrl, 'mobils');
 
 ### Cek Upload Count & Storage Usage
 1. Buka Supabase Dashboard
-2. Klik **Storage** → **mobil-images**
+2. Klik **Storage** → **motor-images**
 3. Lihat jumlah file dan total storage
 
 ### Cek Activity Log
@@ -247,23 +247,23 @@ php artisan tinker
 
 # Jalankan perintah ini di tinker
 $supabase = new App\Services\SupabaseService();
-$mobils = \App\Models\Mobil::whereNotNull('gambar')->get();
+$motors = \App\Models\Motor::whereNotNull('gambar')->get();
 
-foreach ($mobils as $mobil) {
-    $localPath = public_path($mobil->gambar);
+foreach ($motors as $motor) {
+    $localPath = public_path($motor->gambar);
     if (file_exists($localPath)) {
         // Buat UploadedFile instance
         $file = new \Illuminate\Http\UploadedFile(
             $localPath,
-            basename($mobil->gambar),
+            basename($motor->gambar),
             mime_content_type($localPath)
         );
         
-        $result = $supabase->uploadFile($file, 'mobils');
+        $result = $supabase->uploadFile($file, 'motors');
         
         if ($result['success']) {
-            $mobil->update(['gambar' => $result['url']]);
-            echo "✅ Migrated: {$mobil->nama}\n";
+            $motor->update(['gambar' => $result['url']]);
+            echo "✅ Migrated: {$motor->nama}\n";
         }
     }
 }

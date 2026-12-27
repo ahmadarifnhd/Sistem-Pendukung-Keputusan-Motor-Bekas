@@ -85,7 +85,7 @@
                     <div class="alert alert-warning">
                         <strong>⚠️ Important:</strong>
                         <ul class="mb-0 mt-2">
-                            <li>Pastikan bucket "mobil-images" sudah dibuat di Supabase Dashboard</li>
+                            <li>Pastikan bucket "motor-images" sudah dibuat di Supabase Dashboard</li>
                             <li>Set bucket akses ke "Public" untuk bisa diakses tanpa auth</li>
                             <li>SUPABASE_KEY harus Anon Key (bukan Service Key)</li>
                             <li>Check CORS settings di Supabase Storage Settings</li>

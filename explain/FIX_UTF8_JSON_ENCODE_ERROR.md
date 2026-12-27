@@ -130,7 +130,7 @@ Jika masih error, check:
 
 1. Supabase bucket sudah PUBLIC?
    → Buka dashboard.supabase.co
-   → Storage → mobil-images → Check "Public"
+   → Storage → motor-images → Check "Public"
 
 2. Storage Policies sudah dikonfigurasi?
    → Tab "Policies" harus ada 2 policies:
@@ -153,7 +153,7 @@ Jika masih error, check:
 
 1. Test upload image di /admin/test-supabase
 2. Jika berhasil:
-   ✓ Test upload di /admin/mobils/create
+   ✓ Test upload di /admin/motors/create
    ✓ Verify gambar tersimpan di Supabase
    ✓ Verify database hanya menyimpan URL
 

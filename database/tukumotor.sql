@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `tukumobil`
+-- Database: `tukumotor`
 --
 
 -- --------------------------------------------------------
@@ -45,11 +45,11 @@ CREATE TABLE `alternatifs` (
 -- Dumping data for table `alternatifs`
 --
 
-INSERT INTO `alternatifs` (`id`, `nama`, `C1`, `C2`, `C3`, `C4`, `C5`, `kriteria_id`, `created_at`, `updated_at`) VALUES
-(1, 'Daihatsu Great New Xenia', '140', '80', '1200', '7', '25', NULL, '2023-06-21 06:26:16', '2023-06-21 06:26:16'),
-(2, 'Toyota Innova', '168', '60', '2000', '7', '25', NULL, '2023-06-21 06:26:54', '2023-06-21 06:34:06'),
-(3, 'Honda Brio', '155', '90', '1500', '5', '50', NULL, '2023-06-21 06:27:21', '2023-06-21 06:27:21'),
-(4, 'Toyota Agya', '115', '70', '1000', '5', '50', NULL, '2023-06-21 06:28:16', '2023-06-21 06:28:16');
+INSERT INTO `alternatifs` (`id`, `nama`, `C1`, `C2`, `C3`, `C4`, `C5`, `C6`, `kriteria_id`, `created_at`, `updated_at`) VALUES
+(1, 'Honda Vario 160', '26000000', '18000', '2022', '160', '2', 'Bensin', NULL, '2023-06-21 06:26:16', '2023-06-21 06:26:16'),
+(2, 'Yamaha NMAX 155', '25000000', '24000', '2021', '155', '2', 'Bensin', NULL, '2023-06-21 06:26:54', '2023-06-21 06:34:06'),
+(3, 'Kawasaki Ninja 250', '48000000', '21000', '2019', '250', '2', 'Bensin', NULL, '2023-06-21 06:27:21', '2023-06-21 06:27:21'),
+(4, 'Honda Beat 110', '13000000', '32000', '2020', '110', '2', 'Bensin', NULL, '2023-06-21 06:28:16', '2023-06-21 06:28:16');
 
 -- --------------------------------------------------------
 
@@ -118,7 +118,7 @@ CREATE TABLE `messages` (
 
 INSERT INTO `messages` (`id`, `name`, `email`, `nomor`, `subjek`, `pesan`, `created_at`, `updated_at`) VALUES
 (1, 'Nurliesia', 'Nurliesia@gmail.com', '089826561721', 'Kesan', 'Website sangat intetraktiv', '2023-06-28 02:33:41', '2023-06-28 02:33:41'),
-(2, 'Aisyatun', 'ais@gmail.com', '088674646543', 'Pesan', 'Bagaimana cara menjual mobil disini?', '2023-06-28 04:07:12', '2023-06-28 04:07:12');
+(2, 'Aisyatun', 'ais@gmail.com', '088674646543', 'Pesan', 'Bagaimana cara menjual motor disini?', '2023-06-28 04:07:12', '2023-06-28 04:07:12');
 
 -- --------------------------------------------------------
 
@@ -181,15 +181,15 @@ CREATE TABLE `mobils` (
 --
 
 INSERT INTO `mobils` (`id`, `nopol`, `nama`, `slug`, `gambar`, `harga`, `tahun`, `kilometer`, `bahan_bakar`, `kapasitas_mesin`, `tipe_mobil`, `jml_kursi`, `transmisi`, `warna`, `merek`, `pemilik`, `alamat_pemilik`, `deskripsi`, `ketersediaan`, `created_at`, `updated_at`) VALUES
-(25, 'G1693PYQ', 'Daihatsu Xenia', 'daihatsu-xenia', 'assets/mobil/SLyoc5WsNCDkZPFQp9fwXaH6LBCTBeygoqUx79Cq.png', 140, '2018', 129256, 'Bensin', 1200, 'MPV', 7, 'Manual', 'Silver', 'Daihatsu', 'Riky Raharjo', 'Bulakamba, Brebes', 'Kondisi Mobil Sangat baik, AC nyala, mesin mash bagus, tidak ada lecet', 'tersedia', '2023-06-28 03:47:13', '2023-06-28 03:47:13'),
-(26, 'G2725KVE', 'Toyota Innova', 'toyota-innova', 'assets/mobil/tCoLK0KGkYDjDOeEsSpcTlIyel9e3JIwpqx9qFMu.png', 168, '2014', 128575, 'Bensin', 2000, 'MPV', 7, 'Manual', 'Abu-Abu', 'Toyota', 'Kartika Devi', 'Demangharjo', 'Mesin yang sudah maksimal, dijual karena butuh', 'tersedia', '2023-06-28 03:49:44', '2023-06-28 03:49:44'),
-(27, 'G2113FFK', 'Honda Brio', 'honda-brio', 'assets/mobil/09A6HqLTTLYg2f2BUWSBNV9FEdLCpuGN6B6GXXBH.png', 155, '2020', 32564, 'Bensin', 1500, 'Hatchback', 5, 'Matic', 'Silver', 'Honda', 'Hasnita', 'Limbangan, Brebes', 'Kondisi Mobil sangat oke', 'tersedia', '2023-06-28 03:51:48', '2023-06-28 03:51:48'),
-(28, 'G2187SKS', 'Toyota Agya', 'toyota-agya', 'assets/mobil/5IeU8CNiLOIJfrckg8cn07VCR2huHEA2I4mOZIVh.png', 115, '2016', 120571, 'Solar', 1000, 'Hatchback', 5, 'Matic', 'Merah', 'Toyota', 'Bima', 'Slawi', 'Ac Oke, Mesin Oke', 'tersedia', '2023-06-28 03:53:30', '2023-06-28 03:53:30'),
-(29, 'G1500HFI', 'Daihatsu Ayla', 'daihatsu-ayla', 'assets/mobil/KAB0wmjdsy6umCmUKhjJKOmAQGrp4x9Rcz7Qo1NZ.png', 145, '2022', 10261, 'Bensin', 1200, 'Hatchback', 5, 'Matic', 'Merah', 'Daihatsu', 'Shulthon', 'Suradadi', 'Okee bangett nih mobil', 'tersedia', '2023-06-28 03:55:34', '2023-06-28 03:55:34'),
-(30, 'G1056NMQ', 'Daihatsu Terios', 'daihatsu-terios', 'assets/mobil/vxGCLThZNL8fkaGrnFhTgGSRtGo6cWq0tDsXKtfN.png', 122, '2011', 137989, 'Solar', 1500, 'SUV', 7, 'Matic', 'Putih', 'Daihatsu', 'Rakhma', 'Pemalang', 'Tidak ada deskripsi', 'tersedia', '2023-06-28 03:59:01', '2023-06-28 03:59:01'),
-(31, 'G2862TYY', 'Daihatsu Sigra', 'daihatsu-sigra', 'assets/mobil/F1YBHSPO5Y1ZBJ8OAApmqQxyJNsCYpdyE530BycA.png', 105, '2019', 63641, 'Bensin', 1000, 'MPV', 7, 'Manual', 'Hitam', 'Daihatsu', 'Atikah', 'Batang', 'Dijual Cepat', 'tersedia', '2023-06-28 04:01:06', '2023-06-28 04:01:06'),
-(32, 'G2770SZE', 'Suzuki Ignis', 'suzuki-ignis', 'assets/mobil/hcn8anOCGPdCstgC7g4qP2MGuYbxlkh9Px6C9YnD.png', 135, '2017', 62227, 'Bensin', 1200, 'SUV', 7, 'Manual', 'Merah', 'Suzuki', 'Putra', 'Pekalongan', 'Semuanya Oke', 'tersedia', '2023-06-28 04:02:44', '2023-06-28 04:02:44'),
-(33, 'G3850YQ', 'Nissan Grand Livina', 'nissan-grand-livina', 'assets/mobil/8KX2mnasgsjU3tzFh3JeDdnPqo20FSsSn7RhLf94.png', 110, '2013', 100789, 'Solar', 1500, 'Hatchback', 7, 'Matic', 'Hitam', 'Nissan', 'Ivan', 'Bojongsana', 'Semuanya Oke kecuali Ac servis dikit', 'tersedia', '2023-06-28 04:06:05', '2023-06-28 04:06:05');
+(25, 'G1693PYQ', 'Honda Vario 160', 'honda-vario-160', '', 26, '2022', 18000, 'Bensin', 160, 'Skuter', 2, 'Matic', 'Silver', 'Honda', 'Riky Raharjo', 'Bulakamba, Brebes', 'Honda Vario 160 bekas, mesin terawat dan surat lengkap', 'tersedia', '2023-06-28 03:47:13', '2023-06-28 03:47:13'),
+(26, 'G2725KVE', 'Yamaha NMAX 155', 'yamaha-nmax-155', '', 25, '2021', 24000, 'Bensin', 155, 'Skuter', 2, 'Matic', 'Abu-Abu', 'Yamaha', 'Kartika Devi', 'Demangharjo', 'Yamaha NMAX 155 dengan kondisi baik dan nyaman untuk perjalanan', 'tersedia', '2023-06-28 03:49:44', '2023-06-28 03:49:44'),
+(27, 'G2113FFK', 'Honda Beat 110', 'honda-beat-110', '', 13, '2020', 32564, 'Bensin', 110, 'Skuter', 2, 'Matic', 'Silver', 'Honda', 'Hasnita', 'Limbangan, Brebes', 'Honda Beat 110 irit untuk aktivitas harian', 'tersedia', '2023-06-28 03:51:48', '2023-06-28 03:51:48'),
+(28, 'G2187SKS', 'Kawasaki Ninja 250', 'kawasaki-ninja-250', '', 48, '2019', 21000, 'Bensin', 250, 'Sport', 2, 'Manual', 'Merah', 'Kawasaki', 'Bima', 'Slawi', 'Kawasaki Ninja 250 dengan mesin responsif dan terawat', 'tersedia', '2023-06-28 03:53:30', '2023-06-28 03:53:30'),
+(29, 'G1500HFI', 'Yamaha Aerox 155', 'yamaha-aerox-155', '', 32, '2019', 14000, 'Bensin', 155, 'Skuter', 2, 'Matic', 'Merah', 'Yamaha', 'Shulthon', 'Suradadi', 'Yamaha Aerox 155 dengan kondisi baik dan siap digunakan', 'tersedia', '2023-06-28 03:55:34', '2023-06-28 03:55:34'),
+(30, 'G1056NMQ', 'Suzuki Satria F150', 'suzuki-satria-f150', '', 22, '2018', 15000, 'Bensin', 150, 'Sport', 2, 'Manual', 'Putih', 'Suzuki', 'Rakhma', 'Pemalang', 'Suzuki Satria F150 yang terawat dan irit bahan bakar', 'tersedia', '2023-06-28 03:59:01', '2023-06-28 03:59:01'),
+(31, 'G2862TYY', 'Honda PCX 160', 'honda-pcx-160', '', 35, '2022', 12000, 'Bensin', 160, 'Skuter', 2, 'Matic', 'Hitam', 'Honda', 'Atikah', 'Batang', 'Honda PCX 160 nyaman digunakan untuk perjalanan jauh', 'tersedia', '2023-06-28 04:01:06', '2023-06-28 04:01:06'),
+(32, 'G2770SZE', 'Yamaha Mio M3 125', 'yamaha-mio-m3-125', '', 12, '2019', 33000, 'Bensin', 125, 'Skuter', 2, 'Matic', 'Merah', 'Yamaha', 'Putra', 'Pekalongan', 'Yamaha Mio M3 125 untuk pemakaian harian', 'tersedia', '2023-06-28 04:02:44', '2023-06-28 04:02:44'),
+(33, 'G3850YQ', 'Kawasaki KLX 150', 'kawasaki-klx-150', '', 30, '2018', 19000, 'Bensin', 150, 'Trail', 2, 'Manual', 'Hitam', 'Kawasaki', 'Ivan', 'Bojongsana', 'Kawasaki KLX 150 dengan kondisi terawat', 'tersedia', '2023-06-28 04:06:05', '2023-06-28 04:06:05');
 
 -- --------------------------------------------------------
 
@@ -244,7 +244,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `is_admin`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'fadila', 'admin@tukumobil.com', NULL, '$2y$10$iupTK1iS..JJ7jR7/BI.a.3j/MM7MSAWPQDcMKQFyWtfUElOO0Jia', 1, NULL, '2023-06-19 06:05:14', '2023-06-19 06:05:14'),
+(1, 'fadila', 'admintukumotor@gmail.com', NULL, '$2y$10$iupTK1iS..JJ7jR7/BI.a.3j/MM7MSAWPQDcMKQFyWtfUElOO0Jia', 1, NULL, '2023-06-19 06:05:14', '2023-06-19 06:05:14'),
 (2, 'ayasya', 'ayasya@user.com', NULL, '$2y$10$NlJ6Qoh/d/kGNnzA5nHEyOlNZIs2me09Zy00hew4uUE9IXQjATDcq', 0, NULL, '2023-06-19 06:58:41', '2023-06-19 06:58:41'),
 (3, 'Aisyatun', 'ais@user1.com', NULL, '$2y$10$cGAbNwxofF8X.lJICwvIt.slRyUtxR0eqGVIX5tpp8jmwSU84umMe', 0, NULL, '2023-06-26 03:25:41', '2023-06-26 03:25:41');
 

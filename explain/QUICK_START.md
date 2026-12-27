@@ -6,7 +6,7 @@
 # 1. Edit .env dan tambahkan ini:
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=your-anon-key
-SUPABASE_BUCKET=mobil-images
+SUPABASE_BUCKET=motor-images
 SUPABASE_MAX_FILE_SIZE=5242880
 
 # 2. Clear cache
@@ -29,7 +29,7 @@ http://localhost:8000/admin/supabase-test
 
 1. Di Supabase Dashboard, klik **Storage**
 2. Create new bucket
-3. Name: `mobil-images`
+3. Name: `motor-images`
 4. Privacy: **Public**
 
 ## ✨ That's it!

@@ -26,17 +26,17 @@
         <tr>
             <td>
                 <p style="text-indent: 45px; color: white; padding: 1.5em;">
-                    Platform ini merupakan sebuah Sistem Pendukung Keputusan (SPK) untuk pemilihan mobil bekas
+                    Platform ini merupakan sebuah Sistem Pendukung Keputusan (SPK) untuk pemilihan motor bekas
                     yang dirancang untuk membantu pengguna dalam menentukan pilihan kendaraan terbaik sesuai dengan kebutuhan dan preferensi
-                    mereka. Melalui sistem ini, pengguna tidak hanya dapat menelusuri berbagai jenis mobil bekas berdasarkan merek,
+                    mereka. Melalui sistem ini, pengguna tidak hanya dapat menelusuri berbagai jenis motor bekas berdasarkan merek,
                     harga, tahun, maupun kondisi, tetapi juga memperoleh rekomendasi objektif yang dihasilkan dari proses analisis
                     berbasis metode Simple Additive Weighting (SAW).
                 </p>
                 <p style="text-indent: 45px; color: white; padding: 1.5em;">
                     Dengan mengintegrasikan data dan kriteria penilaian yang relevan, seperti performa kendaraan,
                     efisiensi bahan bakar, harga pasar, serta tingkat kenyamanan—platform ini menghadirkan solusi informatif, akurat, dan
-                    efisien bagi calon pembeli mobil bekas. Tujuan utama pengembangan sistem ini adalah untuk meminimalkan risiko kesalahan
-                    dalam pengambilan keputusan, serta memberikan pengalaman yang lebih cerdas dan terarah bagi pengguna dalam menemukan mobil
+                    efisien bagi calon pembeli motor bekas. Tujuan utama pengembangan sistem ini adalah untuk meminimalkan risiko kesalahan
+                    dalam pengambilan keputusan, serta memberikan pengalaman yang lebih cerdas dan terarah bagi pengguna dalam menemukan motor
                     terbaik sesuai preferensi dan anggaran mereka.
                 </p>
             </td>

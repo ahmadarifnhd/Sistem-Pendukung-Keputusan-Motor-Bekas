@@ -8,7 +8,7 @@ Gunakan checklist ini untuk memastikan setup Supabase berjalan dengan optimal.
 - [ ] Project Supabase sudah dibuat
 - [ ] Mendapat Project URL dari Supabase Dashboard
 - [ ] Mendapat Anon Key dari Supabase Dashboard → Settings → API
-- [ ] Bucket "mobil-images" sudah dibuat dengan akses "Public"
+- [ ] Bucket "motor-images" sudah dibuat dengan akses "Public"
 
 ## 🔧 KONFIGURASI (.env)
 
@@ -16,7 +16,7 @@ Gunakan checklist ini untuk memastikan setup Supabase berjalan dengan optimal.
 - [ ] Tambahkan/update 4 variabel Supabase:
   - [ ] `SUPABASE_URL=https://your-project.supabase.co`
   - [ ] `SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...` (Anon Key)
-  - [ ] `SUPABASE_BUCKET=mobil-images`
+  - [ ] `SUPABASE_BUCKET=motor-images`
   - [ ] `SUPABASE_MAX_FILE_SIZE=5242880` (5MB)
 - [ ] Pastikan TIDAK ada spasi di awal/akhir value
 - [ ] Simpan file `.env`
@@ -33,13 +33,13 @@ File-file yang sudah dibuat otomatis:
 - [x] `app/Providers/AppServiceProvider.php` - Updated untuk load config
 
 ### ✅ Controllers
-- [x] `app/Http/Controllers/Admin/MobilController.php` - Updated dengan Supabase
+- [x] `app/Http/Controllers/Admin/MotorController.php` - Updated dengan Supabase
 - [x] `app/Http/Controllers/Admin/SupabaseTestController.php` - Testing endpoint
 
 ### ✅ Views
-- [x] `resources/views/admin/mobils/index.blade.php` - Updated
-- [x] `resources/views/admin/mobils/create.blade.php` - Updated
-- [x] `resources/views/admin/mobils/edit.blade.php` - Updated
+- [x] `resources/views/admin/motors/index.blade.php` - Updated
+- [x] `resources/views/admin/motors/create.blade.php` - Updated
+- [x] `resources/views/admin/motors/edit.blade.php` - Updated
 - [x] `resources/views/admin/supabase-test.blade.php` - Testing page
 
 ### ✅ Documentation
@@ -68,7 +68,7 @@ https://your-domain.com/admin/supabase-test
 Di halaman test, seharusnya muncul:
 - [x] ✅ SUPABASE_URL - Configured
 - [x] ✅ SUPABASE_KEY - Configured
-- [x] ✅ SUPABASE_BUCKET - mobil-images
+- [x] ✅ SUPABASE_BUCKET - motor-images
 - [x] ✅ SUPABASE_MAX_FILE_SIZE - 5.0MB
 
 Jika ada yang ❌, cek kembali file `.env`
@@ -79,31 +79,31 @@ Jika ada yang ❌, cek kembali file `.env`
 2. Jika upload berhasil:
    - Muncul pesan "Upload berhasil!"
    - Tampil preview gambar dari Supabase
-   - URL ditampilkan (format: `https://your-project.supabase.co/storage/v1/object/public/mobil-images/...`)
+   - URL ditampilkan (format: `https://your-project.supabase.co/storage/v1/object/public/motor-images/...`)
 3. Jika gagal, lihat error message dan troubleshoot sesuai SUPABASE_SETUP.md
 
 ## ✨ PRODUCTION USAGE
 
 Setelah testing berhasil:
 
-### Tambah Data Mobil
-- [x] Buka Admin → Daftar Mobil
+### Tambah Data Motor
+- [x] Buka Admin → Daftar Motor
 - [x] Klik "Tambah Data"
 - [x] Isi semua field
 - [x] Upload gambar (akan otomatis ke Supabase)
 - [x] Klik "Tambahkan"
-- [x] Cek di Supabase Dashboard → Storage → mobil-images (file ada?)
+- [x] Cek di Supabase Dashboard → Storage → motor-images (file ada?)
 
-### Edit Data Mobil
-- [x] Klik "Edit" pada mobil yang ingin diubah
+### Edit Data Motor
+- [x] Klik "Edit" pada motor yang ingin diubah
 - [x] Update informasi
 - [x] Jika update gambar:
   - [x] Upload gambar baru
   - [x] Gambar lama otomatis terhapus dari Supabase
 - [x] Klik "Update Data"
 
-### Delete Data Mobil
-- [x] Klik "Delete" pada mobil
+### Delete Data Motor
+- [x] Klik "Delete" pada motor
 - [x] Konfirmasi penghapusan
 - [x] Cek Supabase Storage (gambar sudah dihapus?)
 
@@ -135,18 +135,18 @@ Setelah live:
 
 Jika ingin kembali ke local storage:
 
-1. Undo changes di MobilController (git checkout atau restore old code)
+1. Undo changes di MotorController (git checkout atau restore old code)
 2. Update database field untuk path local (atau migrasi ulang)
-3. Pastikan `public/uploads/mobils/` folder ada
+3. Pastikan `public/uploads/motors/` folder ada
 4. Upload ulang gambar dari Supabase ke local (manual)
 
 ## 💾 DATABASE NOTES
 
-**Field yang menyimpan gambar**: `mobils.gambar`
+**Field yang menyimpan gambar**: `motors.gambar`
 
 Sekarang field ini menyimpan:
-- **Sebelum**: `uploads/mobils/1234567890_uniqid.jpg` (path lokal)
-- **Sekarang**: `https://your-project.supabase.co/storage/v1/object/public/mobil-images/mobils/1234567890_uniqid.jpg` (URL lengkap)
+- **Sebelum**: `uploads/motors/1234567890_uniqid.jpg` (path lokal)
+- **Sekarang**: `https://your-project.supabase.co/storage/v1/object/public/motor-images/motors/1234567890_uniqid.jpg` (URL lengkap)
 
 Tidak perlu migration database, field string bisa menampung URL lengkap.
 
@@ -174,10 +174,10 @@ Sebelum declare setup "done":
 
 - [ ] Upload test file berhasil di `/admin/supabase-test`
 - [ ] Gambar muncul di preview setelah upload
-- [ ] Bisa tambah mobil dengan gambar
-- [ ] Bisa edit mobil dengan gambar baru
-- [ ] Bisa delete mobil (gambar ikut terhapus)
-- [ ] Gambar muncul di daftar mobil (index page)
+- [ ] Bisa tambah motor dengan gambar
+- [ ] Bisa edit motor dengan gambar baru
+- [ ] Bisa delete motor (gambar ikut terhapus)
+- [ ] Gambar muncul di daftar motor (index page)
 - [ ] Storage di Supabase menunjukkan file ada
 - [ ] Tidak ada error di browser console
 - [ ] Tidak ada error di Laravel logs

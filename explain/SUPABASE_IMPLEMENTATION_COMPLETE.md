@@ -6,7 +6,7 @@ Sistem penyimpanan gambar telah **berhasil diintegrasikan** dengan Supabase Stor
 
 ### Sebelum ❌
 ```
-User Upload Gambar → Simpan ke /public/uploads/mobils/ → Path disimpan ke DB
+User Upload Gambar → Simpan ke /public/uploads/motors/ → Path disimpan ke DB
 Problem: Server disk penuh, tidak scalable, tidak secure
 ```
 
@@ -37,7 +37,7 @@ Benefit: Cloud storage, CDN global, automatic scaling, secure
 
 ### Controller Updates (2 files)
 ```
-✅ app/Http/Controllers/Admin/MobilController.php
+✅ app/Http/Controllers/Admin/MotorController.php
    - store() - Updated untuk Supabase
    - update() - Updated untuk Supabase
    - destroy() - Updated untuk delete dari Supabase
@@ -49,13 +49,13 @@ Benefit: Cloud storage, CDN global, automatic scaling, secure
 
 ### View Updates (4 files)
 ```
-✅ resources/views/admin/mobils/index.blade.php
+✅ resources/views/admin/motors/index.blade.php
    - Update gambar display (URL dari Supabase)
 
-✅ resources/views/admin/mobils/create.blade.php
+✅ resources/views/admin/motors/create.blade.php
    - Update gambar preview
 
-✅ resources/views/admin/mobils/edit.blade.php
+✅ resources/views/admin/motors/edit.blade.php
    - Update gambar display & preview
 
 ✅ resources/views/admin/supabase-test.blade.php (NEW)
@@ -98,7 +98,7 @@ Benefit: Cloud storage, CDN global, automatic scaling, secure
 1. Buka https://supabase.com
 2. Daftar dan buat project baru
 3. Copy Project URL dan Anon Key
-4. Buka Storage → Create bucket "mobil-images"
+4. Buka Storage → Create bucket "motor-images"
 5. Set bucket privacy ke "Public"
 ```
 
@@ -109,7 +109,7 @@ Benefit: Cloud storage, CDN global, automatic scaling, secure
 
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-SUPABASE_BUCKET=mobil-images
+SUPABASE_BUCKET=motor-images
 SUPABASE_MAX_FILE_SIZE=5242880
 ```
 
@@ -138,7 +138,7 @@ Seharusnya semua item ✅ (hijau)
 3. Jika berhasil, lanjut ke step 6
 
 ### Step 6: Start Using!
-1. Buka Admin → Daftar Mobil
+1. Buka Admin → Daftar Motor
 2. Tambah data dengan gambar
 3. Gambar otomatis tersimpan di Supabase
 4. URL disimpan di database
@@ -195,10 +195,10 @@ Before Deploy:
 
 [ ] Upload test file di /admin/supabase-test
 [ ] Gambar muncul di preview
-[ ] Bisa tambah mobil dengan gambar
-[ ] Bisa edit mobil dengan gambar baru
-[ ] Bisa delete mobil (gambar ikut terhapus)
-[ ] Gambar muncul di daftar mobil
+[ ] Bisa tambah motor dengan gambar
+[ ] Bisa edit motor dengan gambar baru
+[ ] Bisa delete motor (gambar ikut terhapus)
+[ ] Gambar muncul di daftar motor
 [ ] Cek Supabase Dashboard (file ada?)
 [ ] Browser console tidak ada error
 [ ] Laravel logs tidak ada error
@@ -234,11 +234,11 @@ Production: Consider Service Key + Backend auth (more secure)
 
 ## 💾 Database Notes
 
-**Field gambar**: `mobils.gambar`
+**Field gambar**: `motors.gambar`
 
 **Format data**:
-- Lama: `uploads/mobils/1234567890_uniqid.jpg`
-- Baru: `https://project.supabase.co/storage/v1/object/public/mobil-images/mobils/1234567890_uniqid.jpg`
+- Lama: `uploads/motors/1234567890_uniqid.jpg`
+- Baru: `https://project.supabase.co/storage/v1/object/public/motor-images/motors/1234567890_uniqid.jpg`
 
 **Migration**: ✅ Tidak perlu DB migration (field string bisa muat URL)
 
@@ -292,10 +292,10 @@ Jika ingin kembali ke local storage:
 
 ```bash
 # 1. Restore controller code
-git checkout app/Http/Controllers/Admin/MobilController.php
+git checkout app/Http/Controllers/Admin/MotorController.php
 
-# 2. Pastikan public/uploads/mobils/ ada
-mkdir -p public/uploads/mobils
+# 2. Pastikan public/uploads/motors/ ada
+mkdir -p public/uploads/motors
 
 # 3. Manual migrate gambar (opsional)
 # Download dari Supabase, simpan ke public/uploads

@@ -152,7 +152,7 @@ class KriteriaController extends Controller
     /**
      * Remove the specified resource from storage.
      * When a kriteria is deleted, renumber the remaining kriteria (kode)
-     * AND clear the corresponding column data from all mobils
+     * AND clear the corresponding column data from all motors
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
@@ -168,9 +168,9 @@ class KriteriaController extends Controller
         // Delete related sub kriterias
         SubKriteria::where('by_kriteria', $kriteria->nama)->delete();
 
-        // Clear the column data from all mobils
-        // Example: if deleting C7, set c7 = NULL for all mobils
-        DB::table('mobils')->update([$fieldName => null]);
+        // Clear the column data from all motors
+        // Example: if deleting C7, set c7 = NULL for all motors
+        DB::table('motors')->update([$fieldName => null]);
 
         // Delete the kriteria itself
         $kriteria->delete();
@@ -192,9 +192,9 @@ class KriteriaController extends Controller
                     // Rename column: oldFieldName -> newFieldName
                     // PostgreSQL menggunakan RENAME COLUMN, MySQL menggunakan CHANGE COLUMN.
                     if (DB::connection()->getDriverName() === 'pgsql') {
-                        DB::statement("ALTER TABLE mobils RENAME COLUMN {$oldFieldName} TO {$newFieldName}");
+                        DB::statement("ALTER TABLE motors RENAME COLUMN {$oldFieldName} TO {$newFieldName}");
                     } else {
-                        DB::statement("ALTER TABLE mobils CHANGE COLUMN {$oldFieldName} {$newFieldName} JSON NULL");
+                        DB::statement("ALTER TABLE motors CHANGE COLUMN {$oldFieldName} {$newFieldName} JSON NULL");
                     }
                 }
             }

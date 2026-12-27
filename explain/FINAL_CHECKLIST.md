@@ -4,7 +4,7 @@
 BACKEND SETUP:
 ──────────────
 ✅ SupabaseService dibuat dengan GuzzleHTTP (FIXED)
-✅ MobilController updated untuk gunakan SupabaseService
+✅ MotorController updated untuk gunakan SupabaseService
 ✅ Blade templates diupdate untuk handle URL Supabase
 ✅ TestSupabaseController dibuat
 ✅ Routes dikonfigurasi
@@ -22,7 +22,7 @@ Project: nmjloelvqyigmmifdlkc
 
 LANGKAH 1: Create Bucket
 ├─ Menu: Storage → New bucket
-├─ Nama: mobil-images
+├─ Nama: motor-images
 ├─ UNCHECK "Private bucket" (harus PUBLIC) ← PENTING!
 └─ Create
 
@@ -78,8 +78,8 @@ STEP 2: Test Upload Gambar
 
 
 STEP 3: Test Real Form
-├─ Akses: http://localhost:8000/admin/mobils/create
-├─ Isi form data mobil:
+├─ Akses: http://localhost:8000/admin/motors/create
+├─ Isi form data motor:
 │  ├─ Nopol, Nama, Slug
 │  ├─ Harga, Tahun, Merek
 │  └─ ... field lainnya
@@ -105,12 +105,12 @@ SETELAH FIX:
 ├─ Upload gambar → Success ✅
 ├─ Database: 
 │  ├─ id: 1
-│  ├─ nama: Honda Mobilio
+│  ├─ nama: Honda Vario 160
 │  ├─ gambar: https://nmjloelvqyigmmifdlkc.supabase.co/storage/...
 │  └─ ... field lain
 └─ Supabase Storage:
-   ├─ Bucket: mobil-images
-   ├─ Folder: mobils/
+   ├─ Bucket: motor-images
+   ├─ Folder: motors/
    └─ File: 1234567890_abcd1234.jpg
 
 
@@ -140,7 +140,7 @@ Solution:
 
 Problem: "Status: 404"
 Solution:
-├─ Bucket mobil-images belum dibuat
+├─ Bucket motor-images belum dibuat
 ├─ Atau nama bucket salah
 ├─ Ikuti LANGKAH 1 di SUPABASE SETUP
 └─ Pastikan PUBLIC, bukan Private
@@ -170,11 +170,11 @@ Documentation:
 
 Code:
 ├─ app/Services/SupabaseService.php → Service upload/delete
-├─ app/Http/Controllers/Admin/MobilController.php → Updated
+├─ app/Http/Controllers/Admin/MotorController.php → Updated
 ├─ app/Http/Controllers/Admin/TestSupabaseController.php → Test
-├─ resources/views/admin/mobils/create.blade.php → Updated
-├─ resources/views/admin/mobils/edit.blade.php → Updated
-├─ resources/views/admin/mobils/index.blade.php → Updated
+├─ resources/views/admin/motors/create.blade.php → Updated
+├─ resources/views/admin/motors/edit.blade.php → Updated
+├─ resources/views/admin/motors/index.blade.php → Updated
 ├─ resources/views/admin/test-supabase.blade.php → Test page
 ├─ routes/web.php → Routes added
 ├─ config/supabase.php → Config
@@ -206,7 +206,7 @@ Persentase Completion: 85% (Backend done, tunggu Supabase setup)
 1. Complete Supabase setup (3 langkah di atas) - ~5 menit
 2. Test di /admin/test-supabase
 3. Upload image test
-4. Jika berhasil → lanjut form mobil
+4. Jika berhasil → lanjut form motor
 5. Done! Selamat! 🎉
 
 

@@ -72,7 +72,7 @@ Langkah berikutnya:
 3. Verifikasi:
    ✓ Tidak ada "json_encode error"
    ✓ Upload berhasil / error message berbeda
-4. Jika berhasil, lanjut test di /admin/mobils/create
+4. Jika berhasil, lanjut test di /admin/motors/create
 
 
 ═══════════════════════════════════════════════════════════════════
@@ -82,9 +82,9 @@ Langkah berikutnya:
 
 WAJIB SUDAH DILAKUKAN:
 
-☐ 1. Bucket "mobil-images" sudah dibuat di Supabase
+☐ 1. Bucket "motor-images" sudah dibuat di Supabase
    Buka: https://app.supabase.com
-   → Storage → New bucket → mobil-images
+   → Storage → New bucket → motor-images
    → UNCHECK "Private bucket" (harus PUBLIC)
 
 ☐ 2. Storage Policies sudah dikonfigurasi
@@ -101,7 +101,7 @@ WAJIB SUDAH DILAKUKAN:
 ☐ 4. .env sudah diisi dengan Supabase credentials
    SUPABASE_URL=https://...
    SUPABASE_KEY=ey...
-   SUPABASE_BUCKET=mobil-images
+   SUPABASE_BUCKET=motor-images
 
 
 ═══════════════════════════════════════════════════════════════════
@@ -118,7 +118,7 @@ Error message baru? Check:
    Solusi: Ikuti langkah di "SYARAT AGAR UPLOAD BERHASIL"
 
 3. "Status: 404" → Bucket tidak ada
-   Solusi: Buat bucket "mobil-images" dulu
+   Solusi: Buat bucket "motor-images" dulu
 
 4. CORS error di browser → CORS belum konfigurasi
    Solusi: Set CORS di Supabase API settings
@@ -134,7 +134,7 @@ Error message baru? Check:
 
 Supabase Integration:
 ✅ SupabaseService code: FIXED
-✅ MobilController: UPDATED
+✅ MotorController: UPDATED
 ✅ Blade templates: UPDATED
 ✅ Routes: CONFIGURED
 ✅ Test page: READY
@@ -155,7 +155,7 @@ Tunggu user:
 
 1. Buka: /admin/test-supabase
 2. Upload test image
-3. Jika berhasil → Lanjut test form mobil
+3. Jika berhasil → Lanjut test form motor
 4. Jika error → Share error message untuk debug lebih lanjut
 
 

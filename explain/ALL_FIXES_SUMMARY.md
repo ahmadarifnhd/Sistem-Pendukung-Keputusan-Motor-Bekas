@@ -98,7 +98,7 @@ Step 3: Upload test image
 JIKA SUCCESS:
 ├─ Message: "Upload berhasil! URL: https://..."
 ├─ File ada di Supabase Storage
-└─ Lanjut test form mobil ✅
+└─ Lanjut test form motor ✅
 
 JIKA GAGAL DENGAN ERROR BERBEDA:
 ├─ Status 401 → Auth error (key salah)
@@ -155,7 +155,7 @@ Cache cleared:
 ───────────────
 
 1. Test upload di /admin/test-supabase
-2. Jika OK → test form mobil
+2. Jika OK → test form motor
 3. Jika error → share error message
 
 

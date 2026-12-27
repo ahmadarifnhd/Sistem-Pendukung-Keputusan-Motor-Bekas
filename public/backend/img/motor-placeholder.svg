@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title">
+  <title id="title">Gambar motor bekas</title>
+  <rect width="640" height="420" fill="#f3f4f6"/>
+  <g fill="none" stroke="#6b7280" stroke-linecap="round" stroke-linejoin="round" stroke-width="14">
+    <circle cx="180" cy="292" r="64"/>
+    <circle cx="470" cy="292" r="64"/>
+    <path d="M180 292h96l-48-105h86l73 105h83M288 187l-63-35h-45M404 292l61-105h-66M306 184h53"/>
+    <path d="M271 187h37M383 187l-16-29h-46"/>
+  </g>
+  <text x="320" y="390" fill="#6b7280" font-family="Arial, sans-serif" font-size="24" text-anchor="middle">Gambar motor tidak tersedia</text>
+</svg>

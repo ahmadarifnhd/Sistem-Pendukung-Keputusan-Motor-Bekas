@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\Mobil;
+use App\Models\Motor;
 use Illuminate\View\View;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
@@ -10,12 +10,12 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use App\Http\Requests\Admin\MobilStoreRequest;
-use App\Http\Requests\Admin\MobilUpdateRequest;
+use App\Http\Requests\Admin\MotorStoreRequest;
+use App\Http\Requests\Admin\MotorUpdateRequest;
 use App\Services\SupabaseService;
 
 
-class MobilController extends Controller
+class MotorController extends Controller
 {
     protected $supabaseService;
 
@@ -31,10 +31,10 @@ class MobilController extends Controller
      */
     public function index()
     {
-        $mobils = Mobil::latest()->get();
+        $motors = Motor::latest()->get();
         // Load kriteria dari database untuk table header dinamis
         $kriteria = \App\Models\Kriteria::orderBy('kode', 'asc')->get();
-        return response()->view('admin.mobils.index', compact('mobils', 'kriteria'));
+        return response()->view('admin.motors.index', compact('motors', 'kriteria'));
     }
 
     /**
@@ -46,7 +46,7 @@ class MobilController extends Controller
     {
         // Load kriteria dari database untuk form dinamis
         $kriteria = \App\Models\Kriteria::with('subKriterias')->orderBy('kode', 'asc')->get();
-        return view('admin.mobils.create', compact('kriteria'));
+        return view('admin.motors.create', compact('kriteria'));
     }
 
     /**
@@ -55,7 +55,7 @@ class MobilController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(MobilStoreRequest $request)
+    public function store(MotorStoreRequest $request)
     {
         // validated() akan mengembalikan array data yang tervalidasi
         $data = $request->validated();
@@ -64,16 +64,16 @@ class MobilController extends Controller
         $slug = isset($data['slug']) && $data['slug'] ? Str::slug($data['slug'], '-') : Str::slug($data['nama'] ?? '', '-');
 
         // Cek uniqueness slug - jika ada duplikasi, berikan warning ke admin
-        if (Mobil::where('slug', $slug)->exists()) {
+        if (Motor::where('slug', $slug)->exists()) {
             return redirect()->back()->withInput()->withErrors([
-                'slug' => '⚠️ PERINGATAN: Slug "' . $slug . '" sudah digunakan. Setiap mobil harus memiliki slug yang unik! Silakan ubah nama atau tambahkan angka/karakter untuk membedakan (contoh: honda-mobilio-2, honda-mobilio-3, dll).'
+                'slug' => '⚠️ PERINGATAN: Slug "' . $slug . '" sudah digunakan. Setiap motor harus memiliki slug yang unik! Silakan ubah nama atau tambahkan angka/karakter untuk membedakan (contoh: honda-vario-2, honda-vario-3, dll).'
             ]);
         }
 
         // Handle file upload ke Supabase
         $gambarUrl = null;
         if ($request->hasFile('gambar') && $request->file('gambar')->isValid()) {
-            $uploadResult = $this->supabaseService->uploadFile($request->file('gambar'), 'mobils');
+            $uploadResult = $this->supabaseService->uploadFile($request->file('gambar'), 'motors');
             
             if (!$uploadResult['success']) {
                 return redirect()->back()->withInput()->withErrors([
@@ -89,9 +89,9 @@ class MobilController extends Controller
         $data['slug'] = $slug;
 
         // Create record
-        Mobil::create($data);
+        Motor::create($data);
 
-        return redirect()->route('mobils.index')->with([
+        return redirect()->route('motors.index')->with([
             'message' => 'Data Berhasil di tambahkan',
             'alert-type' => 'success'
         ]);
@@ -114,35 +114,35 @@ class MobilController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit(Mobil $mobil)
+    public function edit(Motor $motor)
     {
         // Load kriteria dari database untuk form dinamis
         $kriteria = \App\Models\Kriteria::with('subKriterias')->orderBy('kode', 'asc')->get();
-        return view('admin.mobils.edit', compact('mobil', 'kriteria'));
+        return view('admin.motors.edit', compact('motor', 'kriteria'));
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  MobilUpdateRequest  $request
-     * @param  Mobil  $mobil
+     * @param  MotorUpdateRequest  $request
+     * @param  Motor  $motor
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(MobilUpdateRequest $request, Mobil $mobil)
+    public function update(MotorUpdateRequest $request, Motor $motor)
     {
         if ($request->validated()) {
             $data = $request->validated();
             // Gunakan slug dari form input, bukan dari nama
             $slug = isset($data['slug']) && $data['slug'] ? Str::slug($data['slug'], '-') : Str::slug($data['nama'] ?? '', '-');
 
-            // Cek apakah slug sudah digunakan oleh mobil lain (exclude mobil yang sedang diedit)
-            $existingSlug = Mobil::where('slug', $slug)
-                ->where('id', '!=', $mobil->id)
+            // Cek apakah slug sudah digunakan oleh motor lain (exclude motor yang sedang diedit)
+            $existingSlug = Motor::where('slug', $slug)
+                ->where('id', '!=', $motor->id)
                 ->first();
 
             if ($existingSlug) {
                 return redirect()->back()->withInput()->withErrors([
-                    'slug' => '⚠️ PERINGATAN: Slug "' . $slug . '" sudah digunakan oleh mobil lain. Setiap mobil harus memiliki slug yang unik. Silakan ubah nama atau tambahkan angka/karakter untuk membedakan (contoh: nama-mobil-2, nama-mobil-3, dll).'
+                    'slug' => '⚠️ PERINGATAN: Slug "' . $slug . '" sudah digunakan oleh motor lain. Setiap motor harus memiliki slug yang unik. Silakan ubah nama atau tambahkan angka/karakter untuk membedakan (contoh: nama-motor-2, nama-motor-3, dll).'
                 ]);
             }
 
@@ -150,8 +150,8 @@ class MobilController extends Controller
             if ($request->hasFile('gambar') && $request->file('gambar')->isValid()) {
                 $uploadResult = $this->supabaseService->replaceFile(
                     $request->file('gambar'),
-                    $mobil->gambar, // Old file URL
-                    'mobils'
+                    $motor->gambar, // Old file URL
+                    'motors'
                 );
                 
                 if (!$uploadResult['success']) {
@@ -164,9 +164,9 @@ class MobilController extends Controller
             }
 
             $data['slug'] = $slug;
-            $mobil->update($data);
+            $motor->update($data);
 
-            return redirect()->route('mobils.index')->with([
+            return redirect()->route('motors.index')->with([
                 'message' => 'Data Berhasil di Update',
                 'alert-type' => 'success'
             ]);
@@ -178,17 +178,17 @@ class MobilController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  Mobil  $mobil
+     * @param  Motor  $motor
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy(Mobil $mobil)
+    public function destroy(Motor $motor)
     {
         // Hapus gambar dari Supabase jika ada
-        if ($mobil->gambar) {
-            $this->supabaseService->deleteFile($mobil->gambar);
+        if ($motor->gambar) {
+            $this->supabaseService->deleteFile($motor->gambar);
         }
         
-        $mobil->delete();
+        $motor->delete();
         
         return redirect()->back()->with([
             'message' => 'Data Berhasil di Hapus',

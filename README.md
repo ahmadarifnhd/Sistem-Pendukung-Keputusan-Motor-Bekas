@@ -7,14 +7,14 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Tukumobil - SAW Decision Support System
+## About Tuku Motor - Used Motorcycle Decision Support System
 
-**Tukumobil** is a Laravel-based decision support system implementing the **Simple Additive Weighting (SAW)** algorithm to help users make informed decisions about vehicle selection based on multiple criteria.
+**Tuku Motor** is a Laravel-based decision support system implementing the **Simple Additive Weighting (SAW)** algorithm to help users compare used motorcycles based on multiple criteria.
 
 ## 🎯 Key Features
 
 - **Range-Based Scoring** - Automatic conversion of raw values to categorical scores
-- **Multi-Criteria Decision Making** - Evaluate vehicles across 6 important criteria
+- **Multi-Criteria Decision Making** - Evaluate motorcycles across 6 important criteria
 - **Transparent Ranking** - Clear visualization of SAW calculation steps
 - **Easy Data Entry** - Intuitive forms with helpful hints and validation
 - **Automated Calculation** - SAW algorithm computes rankings instantly
@@ -23,15 +23,18 @@
 ## 🚀 Quick Start
 
 ### For First-Time Users
-1. Navigate to `/admin/alternatif` to view sample vehicles
+1. Navigate to `/admin/alternatif` to view motorcycles used in the decision ranking
 2. Navigate to `/admin/saw/hitung` to see rankings
-3. Try adding a new vehicle via `/admin/alternatif/create`
+3. Try adding a motorcycle to the ranking via `/admin/alternatif/create`
 4. Read [QUICK_START_SAW.md](./QUICK_START_SAW.md) for complete guide
 
 ### For Developers
 1. Check [DOCUMENTATION_INDEX.md](./DOCUMENTATION_INDEX.md) for all guides
 2. Review [RINGKASAN_PERUBAHAN_SAW.md](./RINGKASAN_PERUBAHAN_SAW.md) for code changes
 3. Study [SAW_DIAGRAMS.md](./SAW_DIAGRAMS.md) for architecture
+
+### Existing Installations
+Run `php artisan migrate` to rename the existing `mobils` table to `motors`. The migration keeps existing records; update any old car listings and images manually because they cannot be reliably converted into motorcycle data.
 
 ## 📊 The 6 Kriteria
 
@@ -41,8 +44,8 @@
 | C2: Kilometer | 0.25 | Cost | 1-5 (higher score = lower mileage) |
 | C3: Tahun | 0.20 | Benefit | 1-5 (newer = higher score) |
 | C4: Kapasitas Mesin | 0.15 | Benefit | 1-5 (larger = higher score) |
-| C5: Kapasitas Penumpang | 0.10 | Benefit | 1-3 (more capacity = higher score) |
-| C6: Bahan Bakar | 0.05 | Benefit | 1-2 (Diesel = 2, Bensin = 1) |
+| C5: Kapasitas Penumpang | 0.10 | Benefit | Up to 2 people for motorcycles |
+| C6: Bahan Bakar | 0.05 | Benefit | 1-2 based on fuel type |
 
 ## 📋 Documentation
 
@@ -83,7 +86,7 @@ resources/views/admin/
 ├── alternatif/
 │   ├── create.blade.php         [Form with range hints]
 │   ├── edit.blade.php           [Edit form]
-│   └── index.blade.php          [Vehicle list]
+│   └── index.blade.php          [Motorcycle list]
 └── saw/
     ├── hitung.blade.php         [3 tables: bobot, scores, ranking]
     └── normalisasi.blade.php    [Normalized values]
@@ -92,15 +95,15 @@ database/
 ├── migrations/
 │   └── 2025_11_12_000001_add_c6_to_alternatifs_table.php
 └── seeders/
-    └── TukumobilSeeder.php      [6 kriteria + 5 sample vehicles]
+    └── TukuMotorSeeder.php      [6 criteria + 5 sample motorcycles]
 ```
 
 ## 🎯 Main Features
 
-### 1. Vehicle Management
-- Add new vehicles with 6 criteria values
-- Edit existing vehicle data
-- Delete vehicles from ranking
+### 1. Motorcycle Management
+- Add new motorcycles with 6 criteria values
+- Edit existing motorcycle data
+- Delete motorcycles from ranking
 - Automatic range-to-score conversion
 
 ### 2. SAW Calculation
@@ -118,7 +121,7 @@ database/
 
 ### 4. Data Validation
 - Numeric validation for C1-C5
-- Enum validation for C6 (Bensin/Diesel)
+- Enum validation for C6 (Bensin/Listrik)
 - Range hints in forms
 - Error messages for invalid input
 
@@ -136,10 +139,10 @@ database/
 
 ```
 Admin Panel:
-  /admin/alternatif          → View all vehicles
-  /admin/alternatif/create   → Add new vehicle
-  /admin/alternatif/{id}     → View vehicle
-  /admin/alternatif/{id}/edit → Edit vehicle
+  /admin/motors              → View all motorcycles
+  /admin/motors/create       → Add new motorcycle
+  /admin/motors/{id}         → View motorcycle
+  /admin/motors/{id}/edit    → Edit motorcycle
 
 SAW Calculation:
   /admin/saw/hitung          → View ranking results
@@ -150,11 +153,11 @@ SAW Calculation:
 ## 📈 Sample Results
 
 ```
-Rank 1: BMW X5              Score: 0.9048 🏆
-Rank 2: Toyota Camry        Score: 0.7381
-Rank 3: Mitsubishi Xpander  Score: 0.6643
-Rank 4: Honda Civic         Score: 0.6452
-Rank 5: Daihatsu Xenia      Score: 0.3095
+Honda Vario 160
+Yamaha NMAX 155
+Honda Beat 110
+Kawasaki Ninja 250
+Suzuki Satria F150
 ```
 
 ## 🔒 Security Features
@@ -182,16 +185,16 @@ composer install
 # Run migrations
 php artisan migrate
 
-# Seed sample data (6 criteria + 5 vehicles)
-php artisan db:seed --class=TukumobilSeeder
+# Seed sample data (6 criteria + 5 motorcycles)
+php artisan db:seed --class=TukuMotorSeeder
 
 # Start development server
 php artisan serve
 ```
 
 ### First Steps
-1. Visit `http://localhost:8000/admin/alternatif`
-2. View the 5 sample vehicles
+1. Visit `http://localhost:8000/admin/motors`
+2. View the sample motorcycles
 3. Visit `http://localhost:8000/admin/saw/hitung`
 4. See the SAW ranking with detailed calculations
 

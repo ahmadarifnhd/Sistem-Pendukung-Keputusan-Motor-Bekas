@@ -1,6 +1,6 @@
 # Setup Supabase untuk Penyimpanan Gambar
 
-Panduan lengkap untuk mengintegrasikan Supabase Storage ke project Tuku Mobil.
+Panduan lengkap untuk mengintegrasikan Supabase Storage ke project Tuku Motor.
 
 ## 📋 Persyaratan
 - Account Supabase (gratis di https://supabase.com)
@@ -32,7 +32,7 @@ SUPABASE_KEY = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 1. Di sidebar, pilih "Storage"
 2. Klik "Create a new bucket"
-3. Nama bucket: **mobil-images** (atau sesuai preferensi)
+3. Nama bucket: **motor-images** (atau sesuai preferensi)
 4. Pilih akses: **Public** (agar gambar bisa diakses publik)
 5. Klik "Create bucket"
 
@@ -44,14 +44,14 @@ Edit file `.env` di root project dan tambahkan/update:
 # Supabase Configuration
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=your-anon-key-here
-SUPABASE_BUCKET=mobil-images
+SUPABASE_BUCKET=motor-images
 SUPABASE_MAX_FILE_SIZE=5242880
 ```
 
 **Ganti nilai berikut dengan data Anda:**
 - `your-project` → nama project Supabase Anda
 - `your-anon-key-here` → Anon Key dari Settings → API
-- `mobil-images` → nama bucket jika berbeda
+- `motor-images` → nama bucket jika berbeda
 - `5242880` → ukuran max file dalam bytes (5MB)
 
 ### 5. Testing Koneksi
@@ -89,10 +89,10 @@ http://localhost:8000
 
 ```sql
 CREATE POLICY "Public read access" ON storage.objects
-  FOR SELECT USING (bucket_id = 'mobil-images');
+  FOR SELECT USING (bucket_id = 'motor-images');
 
 CREATE POLICY "Authenticated uploads" ON storage.objects
-  FOR INSERT WITH CHECK (bucket_id = 'mobil-images');
+  FOR INSERT WITH CHECK (bucket_id = 'motor-images');
 ```
 
 ## 🎯 Fitur Integrasi
@@ -136,7 +136,7 @@ CREATE POLICY "Authenticated uploads" ON storage.objects
 ## 📊 Monitoring
 
 ### Cek Upload Count
-Buka Supabase Dashboard → Storage → mobil-images
+Buka Supabase Dashboard → Storage → motor-images
 
 ### Cek Storage Usage
 Settings → Storage Usage
@@ -152,20 +152,20 @@ Jika punya gambar lama di local storage, untuk memindahkan ke Supabase:
 php artisan tinker
 
 $supabase = new App\Services\SupabaseService();
-$mobils = \App\Models\Mobil::whereNotNull('gambar')->get();
+$motors = \App\Models\Motor::whereNotNull('gambar')->get();
 
-foreach ($mobils as $mobil) {
-    if (file_exists(public_path($mobil->gambar))) {
+foreach ($motors as $motor) {
+    if (file_exists(public_path($motor->gambar))) {
         $result = $supabase->uploadFile(
             new \Illuminate\Http\UploadedFile(
-                public_path($mobil->gambar),
-                basename($mobil->gambar)
+                public_path($motor->gambar),
+                basename($motor->gambar)
             ),
-            'mobils'
+            'motors'
         );
         
         if ($result['success']) {
-            $mobil->update(['gambar' => $result['url']]);
+            $motor->update(['gambar' => $result['url']]);
         }
     }
 }

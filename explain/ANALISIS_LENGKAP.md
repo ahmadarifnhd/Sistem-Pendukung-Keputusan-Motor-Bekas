@@ -57,7 +57,7 @@ Aplikasi sekarang:
    Buka: SUPABASE_SETUP_CHECKLIST.md
    
    Lakukan 3 langkah:
-   ✓ Buat bucket "mobil-images" (PUBLIC)
+   ✓ Buat bucket "motor-images" (PUBLIC)
    ✓ Setup Storage Policies
    ✓ Configure CORS
 
@@ -69,11 +69,11 @@ Aplikasi sekarang:
    ✓ Upload test image
    ✓ Verifikasi berhasil
 
-3. TEST REAL UPLOAD DI MOBIL FORM
-   URL: /admin/mobils/create
+3. TEST REAL UPLOAD DI Motor FORM
+   URL: /admin/motors/create
    
    Apa yang dilakukan:
-   ✓ Isi form data mobil
+   ✓ Isi form data motor
    ✓ Upload gambar
    ✓ Gambar tersimpan ke Supabase
    ✓ Database hanya menyimpan URL
@@ -90,13 +90,13 @@ DATABASE/SESSION ISSUES:
 ✅ Cache cleared → DONE
 
 SUPABASE SETUP:
-☐ Create bucket mobil-images (PUBLIC)
+☐ Create bucket motor-images (PUBLIC)
 ☐ Setup Storage Policies (public read + authenticated upload)
 ☐ Configure CORS (add your domain)
 
 TESTING:
 ☐ Test config: /admin/test-supabase
-☐ Test upload: /admin/mobils/create
+☐ Test upload: /admin/motors/create
 ☐ Verify files in Supabase Storage
 
 

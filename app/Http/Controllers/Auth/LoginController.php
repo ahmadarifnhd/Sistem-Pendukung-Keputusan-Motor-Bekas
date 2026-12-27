@@ -27,10 +27,10 @@ class LoginController extends Controller
      * @var string
      */
     
-    // syntax dibawah ini diubah agar setelah login admin diarahkan ke halaman daftar mobil (admin/mobils)
+    // syntax dibawah ini diubah agar setelah login admin diarahkan ke halaman daftar motor (admin/motors)
     // protected $redirectTo = RouteServiceProvider::HOME;
 
-     protected $redirectTo = '/admin/mobils';
+     protected $redirectTo = '/admin/motors';
 
     /**
      * Create a new controller instance.

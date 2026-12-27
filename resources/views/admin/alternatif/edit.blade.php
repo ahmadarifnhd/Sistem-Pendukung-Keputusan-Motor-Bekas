@@ -72,12 +72,12 @@
                 <div class="form-group">
                     <label>Bahan Bakar</label>
                     <small class="form-text text-muted">
-                        Diesel = Score 2 | Bensin = Score 1
+                        Listrik = Score 2 | Bensin = Score 1
                     </small>
                     <select class="form-control" name="C6" required>
                         <option value="">-- Pilih Bahan Bakar --</option>
                         <option value="Bensin" {{ old('C6', $alternatif->C6) == 'Bensin' ? 'selected' : '' }}>Bensin (Score: 1)</option>
-                        <option value="Diesel" {{ old('C6', $alternatif->C6) == 'Diesel' ? 'selected' : '' }}>Diesel (Score: 2)</option>
+                        <option value="Listrik" {{ old('C6', $alternatif->C6) == 'Listrik' ? 'selected' : '' }}>Listrik (Score: 2)</option>
                     </select>
                 </div>
 

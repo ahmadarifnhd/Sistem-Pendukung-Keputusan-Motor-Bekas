@@ -2,18 +2,18 @@
 
 namespace App\Services;
 
-use App\Models\Mobil;
+use App\Models\Motor;
 use App\Models\Kriteria;
 
 class SAWCalculationService
 {
 
     /**
-     * Hitung semua skor untuk semua mobil - FULLY DYNAMIC
+     * Hitung semua skor untuk semua motor - FULLY DYNAMIC
      * Support untuk C1-C20 columns
      * Return array dengan struktur:
      * [
-     *   mobil_id => [
+     *   motor_id => [
      *       'nama' => nama,
      *       'scores' => [C1 => score, C2 => score, ...],
      *       'normalized' => [C1 => norm, C2 => norm, ...],
@@ -31,9 +31,9 @@ class SAWCalculationService
             return [];
         }
 
-        $mobils = Mobil::all();
+        $motors = Motor::all();
 
-        if ($mobils->isEmpty()) {
+        if ($motors->isEmpty()) {
             return [];
         }
 
@@ -46,9 +46,9 @@ class SAWCalculationService
             }
         }
 
-        // Step 2: Hitung scores untuk setiap mobil - FULLY DYNAMIC
+        // Step 2: Hitung scores untuk setiap motor - FULLY DYNAMIC
         $allScores = [];
-        foreach ($mobils as $mobil) {
+        foreach ($motors as $motor) {
             $scores = [];
             $rawValues = [];
             
@@ -57,8 +57,8 @@ class SAWCalculationService
                 $fieldName = strtolower($k->kode);
                 
                 // Check if column exists and has value
-                if (isset($mobil->$fieldName) && $mobil->$fieldName !== null) {
-                    $value = $mobil->$fieldName;
+                if (isset($motor->$fieldName) && $motor->$fieldName !== null) {
+                    $value = $motor->$fieldName;
                     
                     // Step 1: Handle JSON decoding for C7-C20 (JSON columns)
                     // Since model has 'json' casting, value should already be decoded
@@ -93,8 +93,8 @@ class SAWCalculationService
                 }
             }
             
-            $allScores[$mobil->id] = [
-                'nama' => $mobil->nama,
+            $allScores[$motor->id] = [
+                'nama' => $motor->nama,
                 'scores' => $scores,
                 'raw' => $rawValues,
             ];
@@ -141,8 +141,8 @@ class SAWCalculationService
 
         // Step 4: Normalisasi scores berdasarkan atribut kriteria (benefit/cost)
         $normalized = [];
-        foreach ($allScores as $mobilId => $data) {
-            $normalized[$mobilId] = [];
+        foreach ($allScores as $motorId => $data) {
+            $normalized[$motorId] = [];
 
             foreach ($kriteria as $k) {
                 $kode = $k->kode;
@@ -151,16 +151,16 @@ class SAWCalculationService
                 if ($k->atribut === 'Cost') {
                     // Cost: min/score (semakin kecil semakin baik)
                     if ($score > 0) {
-                        $normalized[$mobilId][$kode] = $minScores[$k->id] / $score;
+                        $normalized[$motorId][$kode] = $minScores[$k->id] / $score;
                     } else {
-                        $normalized[$mobilId][$kode] = 0;
+                        $normalized[$motorId][$kode] = 0;
                     }
                 } else {
                     // Benefit: score/max (semakin besar semakin baik)
                     if ($maxScores[$k->id] > 0) {
-                        $normalized[$mobilId][$kode] = $score / $maxScores[$k->id];
+                        $normalized[$motorId][$kode] = $score / $maxScores[$k->id];
                     } else {
-                        $normalized[$mobilId][$kode] = 0;
+                        $normalized[$motorId][$kode] = 0;
                     }
                 }
             }
@@ -168,15 +168,15 @@ class SAWCalculationService
 
         // Step 5: Hitung skor akhir dengan agregasi terbobot
         $finalScores = [];
-        foreach ($allScores as $mobilId => $data) {
-            $finalScores[$mobilId] = 0;
+        foreach ($allScores as $motorId => $data) {
+            $finalScores[$motorId] = 0;
         }
 
         foreach ($kriteria as $k) {
             $kode = $k->kode;
-            foreach ($normalized as $mobilId => $normData) {
+            foreach ($normalized as $motorId => $normData) {
                 if (isset($normData[$kode])) {
-                    $finalScores[$mobilId] += $normData[$kode] * $bobots[$k->id];
+                    $finalScores[$motorId] += $normData[$kode] * $bobots[$k->id];
                 }
             }
         }
@@ -185,21 +185,21 @@ class SAWCalculationService
         arsort($finalScores);
         $ranks = [];
         $rank = 1;
-        foreach ($finalScores as $mobilId => $score) {
-            $ranks[$mobilId] = $rank++;
+        foreach ($finalScores as $motorId => $score) {
+            $ranks[$motorId] = $rank++;
         }
 
         // Step 7: Compile hasil
         $result = [];
-        foreach ($allScores as $mobilId => $data) {
-            $result[$mobilId] = [
-                'id' => $mobilId,
+        foreach ($allScores as $motorId => $data) {
+            $result[$motorId] = [
+                'id' => $motorId,
                 'nama' => $data['nama'],
                 'raw_values' => $data['raw'],
                 'scores' => $data['scores'],
-                'normalized' => $normalized[$mobilId],
-                'final_score' => round($finalScores[$mobilId], 6),
-                'rank' => $ranks[$mobilId],
+                'normalized' => $normalized[$motorId],
+                'final_score' => round($finalScores[$motorId], 6),
+                'rank' => $ranks[$motorId],
             ];
         }
 

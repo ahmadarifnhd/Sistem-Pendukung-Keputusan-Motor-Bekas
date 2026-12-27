@@ -4,13 +4,13 @@
 
 ### Backend Code
 - [x] SupabaseService.php - Service untuk upload/delete
-- [x] MobilController.php - Updated untuk Supabase
+- [x] MotorController.php - Updated untuk Supabase
 - [x] SupabaseTestController.php - Testing endpoint
 - [x] AppServiceProvider.php - Config loader
 - [x] supabase.php - Config template
 
 ### Frontend Views
-- [x] index.blade.php - Daftar mobil
+- [x] index.blade.php - Daftar motor
 - [x] create.blade.php - Form tambah
 - [x] edit.blade.php - Form edit
 - [x] supabase-test.blade.php - Test page
@@ -35,14 +35,14 @@
 ### 2. Create Storage Bucket (2 menit)
 - [ ] In Supabase Dashboard, go to Storage
 - [ ] Create new bucket
-- [ ] Name: `mobil-images`
+- [ ] Name: `motor-images`
 - [ ] Privacy: Set to **Public**
 
 ### 3. Update .env File (1 menit)
 ```env
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=your-anon-key-here
-SUPABASE_BUCKET=mobil-images
+SUPABASE_BUCKET=motor-images
 SUPABASE_MAX_FILE_SIZE=5242880
 ```
 - [ ] Replace `your-project` dengan project ID Anda
@@ -65,7 +65,7 @@ php artisan cache:clear
 - [ ] Jika success, lanjut
 
 ### 6. Test Real Upload (2 menit)
-- [ ] Open Admin → Daftar Mobil
+- [ ] Open Admin → Daftar Motor
 - [ ] Click "Tambah Data"
 - [ ] Isi form
 - [ ] Upload gambar
@@ -73,10 +73,10 @@ php artisan cache:clear
 - [ ] Verify gambar muncul di daftar
 
 ### 7. Optional: Test Edit & Delete
-- [ ] Click Edit mobil
+- [ ] Click Edit motor
 - [ ] Upload gambar baru
 - [ ] Click Update (gambar lama should be deleted)
-- [ ] Click Delete mobil
+- [ ] Click Delete motor
 - [ ] Verify gambar deleted from Supabase
 
 ---

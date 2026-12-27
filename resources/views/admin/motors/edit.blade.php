@@ -3,10 +3,10 @@
 @section('content')
 <div class="card shadow">
     <div class="card-header bg-primary">
-        <h5 class="m-0 font-weight-bold text-white">Form Edit Data Mobil</h5>
+        <h5 class="m-0 font-weight-bold text-white">Form Edit Data Motor</h5>
     </div>
     <div class="card-body" style="max-height: none; overflow: visible;">
-        <form action="{{ route('mobils.update', $mobil->id) }}" method="POST" enctype="multipart/form-data" id="editForm">
+        <form action="{{ route('motors.update', $motor->id) }}" method="POST" enctype="multipart/form-data" id="editForm">
             @csrf
             @method('put')
             
@@ -17,40 +17,40 @@
             <div class="form-group">
                 <label for="nopol">Nopol</label>
                 <input type="text" name="nopol" class="form-control" placeholder="Masukan nomor polisi"
-                    value="{{ old('nopol', $mobil->nopol) }}" />
+                    value="{{ old('nopol', $motor->nopol) }}" />
             </div>
             <div class="form-group">
-                <label for="nama">Nama Mobil</label>
-                <input type="text" name="nama" class="form-control" placeholder="Masukan nama mobil"
-                    value="{{ old('nama', $mobil->nama) }}" />
+                <label for="nama">Nama Motor</label>
+                <input type="text" name="nama" class="form-control" placeholder="Masukan nama motor"
+                    value="{{ old('nama', $motor->nama) }}" />
             </div>
             <div class="form-group">
                 <label for="slug">Slug (URL)</label>
-                <input type="text" name="slug" class="form-control" placeholder="Masukan slug mobil"
-                    value="{{ old('slug', $mobil->slug) }}" />
+                <input type="text" name="slug" class="form-control" placeholder="Masukan slug motor"
+                    value="{{ old('slug', $motor->slug) }}" />
             </div>
             
             <!-- SECTION 2: GAMBAR -->
-            <h4 class="mb-3 mt-4">Gambar Mobil</h4>
+            <h4 class="mb-3 mt-4">Gambar Motor</h4>
             <hr>
             
             <div class="form-group">
                 <label for="gambar">Gambar</label>
                 @php
                 // Gunakan placeholder jika tidak ada gambar
-                $placeholder = asset('backend/img/mobil-placeholder.svg');
-                $currentImg = !empty($mobil->gambar) ? $mobil->gambar : $placeholder;
+                $placeholder = asset('backend/img/motor-placeholder.svg');
+                $currentImg = !empty($motor->gambar) ? $motor->gambar : $placeholder;
                 @endphp
                 <div style="margin-bottom: 10px;">
-                    <img id="gambar-current" src="{{ $currentImg }}" width="150" style="border: 2px solid #ccc; padding: 5px; border-radius: 4px;" alt="{{ $mobil->nama }}">
+                    <img id="gambar-current" src="{{ $currentImg }}" width="150" style="border: 2px solid #ccc; padding: 5px; border-radius: 4px;" alt="{{ $motor->nama }}">
                 </div>
                 <input type="file" name="gambar" id="gambar-input" class="form-control" accept="image/*" />
                 <small class="text-muted d-block mt-2">Format: PNG atau JPG. Ukuran max: 5 MB</small>
             </div>
             
-            <!-- SECTION 3: SPESIFIKASI MOBIL (KRITERIA) -->
+            <!-- SECTION 3: SPESIFIKASI MOTOR (KRITERIA) -->
             @if($kriteria && $kriteria->count() > 0)
-                <h4 class="mb-3 mt-4">Spesifikasi Mobil (Kriteria)</h4>
+                <h4 class="mb-3 mt-4">Spesifikasi Motor (Kriteria)</h4>
                 <hr>
                 
                 <div class="row">
@@ -58,7 +58,7 @@
                         @php
                             $fieldName = strtolower($k->kode);
                             $fieldLabel = $k->nama;
-                            $fieldValue = old($fieldName, $mobil->{$fieldName} ?? '');
+                            $fieldValue = old($fieldName, $motor->{$fieldName} ?? '');
                             
                             // Check if subKriterias exist
                             $firstSubKriteria = $k->subKriterias->first();
@@ -100,15 +100,15 @@
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="seri">Seri</label>
-                        <input type="text" name="seri" id="seri" class="form-control" placeholder="Contoh: V6, Type X" value="{{ old('seri', $mobil->seri ?? '-') }}" />
-                        <small class="text-muted">Opsional: Tipe/varian mobil</small>
+                        <input type="text" name="seri" id="seri" class="form-control" placeholder="Contoh: V6, Type X" value="{{ old('seri', $motor->seri ?? '-') }}" />
+                        <small class="text-muted">Opsional: Tipe/varian motor</small>
                     </div>
                 </div>
                 
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="pemilik">Pemilik</label>
-                        <input type="text" name="pemilik" id="pemilik" class="form-control" placeholder="Nama pemilik" value="{{ old('pemilik', $mobil->pemilik ?? '') }}" />
+                        <input type="text" name="pemilik" id="pemilik" class="form-control" placeholder="Nama pemilik" value="{{ old('pemilik', $motor->pemilik ?? '') }}" />
                     </div>
                 </div>
                 
@@ -116,8 +116,8 @@
                     <div class="form-group">
                         <label for="ketersediaan">Ketersediaan</label>
                         <select class="form-control" name="ketersediaan" id="ketersediaan">
-                            <option value="Tersedia" {{ (strtolower(old('ketersediaan', $mobil->ketersediaan ?? '')) === 'tersedia') ? 'selected' : '' }}>Tersedia</option>
-                            <option value="Tidak Tersedia" {{ (strtolower(old('ketersediaan', $mobil->ketersediaan ?? '')) === 'tidak tersedia') ? 'selected' : '' }}>Tidak Tersedia</option>
+                            <option value="Tersedia" {{ (strtolower(old('ketersediaan', $motor->ketersediaan ?? '')) === 'tersedia') ? 'selected' : '' }}>Tersedia</option>
+                            <option value="Tidak Tersedia" {{ (strtolower(old('ketersediaan', $motor->ketersediaan ?? '')) === 'tidak tersedia') ? 'selected' : '' }}>Tidak Tersedia</option>
                         </select>
                     </div>
                 </div>
@@ -127,7 +127,7 @@
                 <div class="col-md-12">
                     <div class="form-group">
                         <label for="alamat_pemilik">Alamat Pemilik</label>
-                        <textarea class="form-control" name="alamat_pemilik" id="alamat_pemilik" placeholder="Masukan alamat pemilik" rows="2">{{ old('alamat_pemilik', $mobil->alamat_pemilik ?? '') }}</textarea>
+                        <textarea class="form-control" name="alamat_pemilik" id="alamat_pemilik" placeholder="Masukan alamat pemilik" rows="2">{{ old('alamat_pemilik', $motor->alamat_pemilik ?? '') }}</textarea>
                     </div>
                 </div>
             </div>
@@ -136,7 +136,7 @@
                 <div class="col-md-12">
                     <div class="form-group">
                         <label for="deskripsi">Deskripsi</label>
-                        <textarea class="form-control" name="deskripsi" id="deskripsi" placeholder="Masukan deskripsi mobil" rows="3">{{ old('deskripsi', $mobil->deskripsi ?? '') }}</textarea>
+                        <textarea class="form-control" name="deskripsi" id="deskripsi" placeholder="Masukan deskripsi motor" rows="3">{{ old('deskripsi', $motor->deskripsi ?? '') }}</textarea>
                     </div>
                 </div>
             </div>
@@ -144,7 +144,7 @@
             <!-- BUTTONS -->
             <div class="form-group mt-4">
                 <button type="submit" class="btn btn-primary"><i class="fas fa-fw fa-pen mr-2"></i>Update Data</button>
-                <a href="{{ route('mobils.index') }}" class="btn btn-secondary ml-2"><i class="fas fa-fw fa-arrow-left mr-2"></i>Kembali</a>
+                <a href="{{ route('motors.index') }}" class="btn btn-secondary ml-2"><i class="fas fa-fw fa-arrow-left mr-2"></i>Kembali</a>
             </div>
         </form>
     </div>

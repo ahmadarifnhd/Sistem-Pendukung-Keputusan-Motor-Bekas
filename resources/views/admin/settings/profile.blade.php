@@ -24,7 +24,7 @@
                 <div class="card mb-4">
                     <div class="card-body">
                         <h5 class="card-title">Email :</h5>
-                        <p class="card-text" id="displayEmail">{{ Auth::user()?->email ?? 'admin@tukumobil.com' }}</p>
+                        <p class="card-text" id="displayEmail">{{ Auth::user()?->email ?? 'admin@tukumotor.com' }}</p>
                     </div>
                 </div>
 
@@ -68,7 +68,7 @@
                     <div class="form-group">
                         <label for="editEmail">Email</label>
                         <input type="email" class="form-control" id="editEmail" name="email"
-                            value="{{ Auth::user()?->email ?? 'admintukumobil@gmail.com' }}" required>
+                            value="{{ Auth::user()?->email ?? 'admintukumotor@gmail.com' }}" required>
                         <small class="text-danger" id="emailError"></small>
                     </div>
                 </div>

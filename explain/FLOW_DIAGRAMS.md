@@ -8,23 +8,23 @@
                           │
                           ▼
 ┌─────────────────────────────────────────────────────────────┐
-│              MobilController@store()                         │
+│              MotorController@store()                         │
 │  1. Validate file                                            │
 │  2. Generate filename                                        │
-│  3. Move to /public/uploads/mobils/                          │
+│  3. Move to /public/uploads/motors/                          │
 └─────────────────────────┬───────────────────────────────────┘
                           │
                           ▼
 ┌─────────────────────────────────────────────────────────────┐
-│     SERVER DISK (/public/uploads/mobils/)                   │
+│     SERVER DISK (/public/uploads/motors/)                   │
 │     [File 1] [File 2] [File 3] ... [File N]                 │
 │     Problem: Disk space penuh, tidak scalable!              │
 └─────────────────────────┬───────────────────────────────────┘
                           │
                           ▼
 ┌─────────────────────────────────────────────────────────────┐
-│         DATABASE (mobils table)                              │
-│  Field gambar: "uploads/mobils/123456.jpg"                  │
+│         DATABASE (motors table)                              │
+│  Field gambar: "uploads/motors/123456.jpg"                  │
 │  (Path local, hanya bisa akses dari server)                 │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -37,7 +37,7 @@
                           │
                           ▼
 ┌─────────────────────────────────────────────────────────────┐
-│           MobilController@store()                            │
+│           MotorController@store()                            │
 │  1. Validate file                                            │
 │  2. Call SupabaseService->uploadFile()                      │
 └─────────────────────────┬───────────────────────────────────┘
@@ -54,7 +54,7 @@
                           ▼
 ┌─────────────────────────────────────────────────────────────┐
 │        SUPABASE STORAGE (Cloud)                              │
-│     Bucket: mobil-images                                     │
+│     Bucket: motor-images                                     │
 │     Files stored globally with CDN                           │
 │     URL: https://project.supabase.co/storage/v1/...         │
 │     ✨ Automatic scaling, secure, fast                       │
@@ -62,7 +62,7 @@
                           │
                           ▼
 ┌─────────────────────────────────────────────────────────────┐
-│         DATABASE (mobils table)                              │
+│         DATABASE (motors table)                              │
 │  Field gambar: "https://project.supabase.co/storage..."     │
 │  (URL publik, bisa diakses dari mana saja)                  │
 └─────────────────────────┬───────────────────────────────────┘
@@ -70,7 +70,7 @@
                           ▼
 ┌─────────────────────────────────────────────────────────────┐
 │              VIEWS (Display Gambar)                          │
-│  <img src="{{ $mobil->gambar }}">                            │
+│  <img src="{{ $motor->gambar }}">                            │
 │  Gambar langsung dari Supabase CDN                           │
 │  ⚡ Fast loading, automatic caching                          │
 └─────────────────────────────────────────────────────────────┘
@@ -86,7 +86,7 @@
                    │
                    ▼
 ┌──────────────────────────────────────────────────────────┐
-│     MobilController@update()                             │
+│     MotorController@update()                             │
 │     Call SupabaseService->replaceFile()                  │
 └──────────────────┬───────────────────────────────────────┘
                    │
@@ -112,12 +112,12 @@
 ## DELETE DATA FLOW
 ```
 ┌──────────────────────────────────────────────────────────┐
-│        USER KLIK DELETE MOBIL                            │
+│        USER KLIK DELETE Motor                            │
 └──────────────────┬───────────────────────────────────────┘
                    │
                    ▼
 ┌──────────────────────────────────────────────────────────┐
-│     MobilController@destroy()                            │
+│     MotorController@destroy()                            │
 │     Call SupabaseService->deleteFile()                   │
 └──────────────────┬───────────────────────────────────────┘
                    │
@@ -146,7 +146,7 @@
 │                                                               │
 │  ┌───────────────────────────────────────────────────────┐  │
 │  │            Routes & Controllers                       │  │
-│  │  - MobilController (CRUD)                             │  │
+│  │  - MotorController (CRUD)                             │  │
 │  │  - SupabaseTestController (testing)                   │  │
 │  └───────────────────────┬─────────────────────────────┘  │
 │                          │                                  │
@@ -162,7 +162,7 @@
 │                                         │                    │
 │  ┌────────────────────────────────────────┼────────────────┐  │
 │  │              Database                  │                │  │
-│  │  mobils table                          │                │  │
+│  │  motors table                          │                │  │
 │  │  (stores URL from Supabase)            │                │  │
 │  └────────────────────────────────────────┼────────────────┘  │
 │                                           │                   │
@@ -173,7 +173,7 @@
                     ▼                                          ▼
         ┌──────────────────────┐              ┌──────────────────────┐
         │   SUPABASE API       │              │  SUPABASE STORAGE    │
-        │  https://...         │              │  mobil-images bucket │
+        │  https://...         │              │  motor-images bucket │
         │  /storage/v1/object  │◄────────────►│  CDN Global          │
         └──────────────────────┘              └──────────────────────┘
 ```
@@ -186,13 +186,13 @@
    └─► Input type="file" name="gambar"
 
 2. Form Submit
-   └─► POST /mobils (MobilController@store)
+   └─► POST /motors (MotorController@store)
 
 3. Validate File
-   └─► MobilStoreRequest validation
+   └─► MotorStoreRequest validation
 
 4. Call SupabaseService
-   └─► $supabaseService->uploadFile($file, 'mobils')
+   └─► $supabaseService->uploadFile($file, 'motors')
 
 5. Service Validate
    └─► Check type, size, MIME type
@@ -209,13 +209,13 @@
    └─► $result['url'] = "https://..."
 
 9. Save to Database
-   └─► Mobil::create(['gambar' => $url])
+   └─► Motor::create(['gambar' => $url])
 
 10. Redirect Success
-    └─► return redirect()->route('mobils.index')
+    └─► return redirect()->route('motors.index')
 
 11. Display in View
-    └─► <img src="{{ $mobil->gambar }}">
+    └─► <img src="{{ $motor->gambar }}">
     └─► Load directly from Supabase CDN
 ```
 
@@ -246,13 +246,13 @@ Upload Attempt
 
 ## FOLDER STRUCTURE
 ```
-tukumobil/
+tukumotor/
 ├── app/
 │   ├── Services/
 │   │   └── SupabaseService.php ✨ NEW
 │   ├── Http/
 │   │   └── Controllers/Admin/
-│   │       ├── MobilController.php ✏️ UPDATED
+│   │       ├── MotorController.php ✏️ UPDATED
 │   │       └── SupabaseTestController.php ✨ NEW
 │   └── Providers/
 │       └── AppServiceProvider.php ✏️ UPDATED
@@ -263,7 +263,7 @@ tukumobil/
 ├── resources/
 │   └── views/
 │       ├── admin/
-│       │   ├── mobils/
+│       │   ├── motors/
 │       │   │   ├── index.blade.php ✏️ UPDATED
 │       │   │   ├── create.blade.php ✏️ UPDATED
 │       │   │   └── edit.blade.php ✏️ UPDATED

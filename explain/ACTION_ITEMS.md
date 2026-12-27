@@ -40,7 +40,7 @@ Berdasarkan implementasi Supabase yang telah selesai, berikut action items Anda:
 **Steps**:
 - [ ] Di Supabase Dashboard, klik "Storage"
 - [ ] Click "Create a new bucket"
-- [ ] Name: `mobil-images`
+- [ ] Name: `motor-images`
 - [ ] Privacy: Select "Public"
 - [ ] Click "Create bucket"
 
@@ -57,7 +57,7 @@ Berdasarkan implementasi Supabase yang telah selesai, berikut action items Anda:
 ```env
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=your-anon-key-here
-SUPABASE_BUCKET=mobil-images
+SUPABASE_BUCKET=motor-images
 SUPABASE_MAX_FILE_SIZE=5242880
 ```
 - [ ] Replace `your-project` dengan project ID Anda
@@ -98,7 +98,7 @@ php artisan cache:clear
 - [ ] Verify semua status ✅ (semua hijau)
   - [ ] ✅ SUPABASE_URL - Configured
   - [ ] ✅ SUPABASE_KEY - Configured  
-  - [ ] ✅ SUPABASE_BUCKET - mobil-images
+  - [ ] ✅ SUPABASE_BUCKET - motor-images
   - [ ] ✅ SUPABASE_MAX_FILE_SIZE - 5.0MB
 
 Jika ada yang ❌ (merah):
@@ -136,7 +136,7 @@ Jika gagal → Check SUPABASE_SETUP.md (Troubleshooting)
 **Time**: 5 minutes  
 **Steps**:
 - [ ] Open Admin Panel
-- [ ] Click "Daftar Mobil" → "Tambah Data"
+- [ ] Click "Daftar Motor" → "Tambah Data"
 - [ ] Fill form dengan data test:
   - Nopol: TEST-001
   - Nama: Test Mobile
@@ -146,8 +146,8 @@ Jika gagal → Check SUPABASE_SETUP.md (Troubleshooting)
 - [ ] Upload gambar
 - [ ] Click "Tambahkan"
 - [ ] Verify:
-  - [ ] Redirect ke daftar mobil
-  - [ ] Mobil baru tampil di list
+  - [ ] Redirect ke daftar motor
+  - [ ] Motor baru tampil di list
   - [ ] Gambar muncul di list
 
 **Status**: ⏳ PENDING
@@ -158,7 +158,7 @@ Jika gagal → Check SUPABASE_SETUP.md (Troubleshooting)
 **Priority**: MEDIUM  
 **Time**: 3 minutes  
 **Steps**:
-- [ ] Click "Edit" pada mobil yang baru dibuat
+- [ ] Click "Edit" pada motor yang baru dibuat
 - [ ] Change some fields
 - [ ] Upload gambar baru (different image)
 - [ ] Click "Update Data"
@@ -175,10 +175,10 @@ Jika gagal → Check SUPABASE_SETUP.md (Troubleshooting)
 **Priority**: MEDIUM  
 **Time**: 2 minutes  
 **Steps**:
-- [ ] Click "Delete" pada mobil test
+- [ ] Click "Delete" pada motor test
 - [ ] Confirm deletion
 - [ ] Verify:
-  - [ ] Mobil dihapus dari list
+  - [ ] Motor dihapus dari list
   - [ ] Cek Supabase Dashboard (gambar sudah dihapus?)
 
 **Status**: ⏳ PENDING
@@ -297,7 +297,7 @@ System is ready when:
 ```
 ✅ Upload test successful at /admin/supabase-test
 ✅ Real upload works in admin panel
-✅ Images display in daftar mobil
+✅ Images display in daftar motor
 ✅ Edit replaces image correctly
 ✅ Delete removes image from Supabase
 ✅ No errors in console/logs
@@ -338,7 +338,7 @@ Still stuck? Check SUPABASE_SETUP.md for detailed solutions.
 ---
 
 **Last Updated**: 2026-01-16  
-**Created For**: Tuku Mobil Project  
+**Created For**: Tuku Motor Project
 **Status**: ✅ Ready to Execute
 
 ---

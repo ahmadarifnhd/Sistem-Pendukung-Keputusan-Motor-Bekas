@@ -129,7 +129,7 @@
                 </div>
                 <div class="card-body">
                     <p><strong>Tujuan Page Ini:</strong></p>
-                    <p>Untuk men-test konfigurasi Supabase tanpa perlu membuat data mobil terlebih dahulu.</p>
+                    <p>Untuk men-test konfigurasi Supabase tanpa perlu membuat data motor terlebih dahulu.</p>
 
                     <hr>
                     <p><strong>Apa Yang Akan Terjadi:</strong></p>

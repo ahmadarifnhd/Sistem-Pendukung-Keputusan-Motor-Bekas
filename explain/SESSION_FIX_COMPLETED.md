@@ -84,8 +84,8 @@ Sekarang Anda bisa lanjut dengan testing Supabase:
 3. ⏳ Test Supabase Upload
    └→ Buka: /admin/test-supabase
 
-4. ⏳ Test Edit Mobil dengan Gambar
-   └→ Buka: /admin/mobils/edit/[id]
+4. ⏳ Test Edit Motor dengan Gambar
+   └→ Buka: /admin/motors/edit/[id]
 
 
 ═══════════════════════════════════════════════════════════════════
@@ -109,7 +109,7 @@ Tapi untuk sekarang, FILE session sudah cukup optimal.
 ─────────────────────────────
 
 ✅ Supabase Service Code: SELESAI
-✅ MobilController Updated: SELESAI
+✅ MotorController Updated: SELESAI
 ✅ Blade Templates Updated: SELESAI
 ✅ Test Controller Created: SELESAI
 ✅ Routes Added: SELESAI

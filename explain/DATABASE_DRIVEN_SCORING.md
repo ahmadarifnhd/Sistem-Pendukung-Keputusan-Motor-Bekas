@@ -12,7 +12,7 @@
 ### 1. **Data Flow**
 
 ```
-User Input (mobil/alternatif)
+User Input (motor/alternatif)
     ↓
 scoreC1(), scoreC2(), ... scoreC6()  (simple wrapper)
     ↓
@@ -80,24 +80,24 @@ Sub Kriteria              Skor
 > 16 km/l                 4
 ```
 
-### Step 3: Tambah Field di Tabel `mobils`
+### Step 3: Tambah Field di Tabel `motors`
 
 ```php
 // Migration untuk add kolom baru
-php artisan make:migration add_efisiensi_bakar_to_mobils
+php artisan make:migration add_efisiensi_bakar_to_motors
 
 // Di migration file:
-Schema::table('mobils', function (Blueprint $table) {
+Schema::table('motors', function (Blueprint $table) {
     $table->decimal('efisiensi_bakar', 8, 2)->nullable();
 });
 
 php artisan migrate
 ```
 
-### Step 4: Update Model Mobil
+### Step 4: Update Model Motor
 
 ```php
-// Di Mobil.php - tinggal tambah 1 method simple:
+// Di Motor.php - tinggal tambah 1 method simple:
 
 public function scoreC7()
 {
@@ -139,8 +139,8 @@ public function getScoreByCriteria($criteriaName, $value) { ... }  // Core metho
 ### Text Attributes (Bahan Bakar)
 
 ```
-Value: "Diesel"
-Pattern: "Diesel"
+Value: "Listrik"
+Pattern: "Listrik"
 Match: ✓ (case-insensitive)
 ```
 
@@ -240,9 +240,9 @@ SubKriteria::create([
 ]);
 
 // Test scoring
-$mobil = Mobil::find(1);
-$mobil->efisiensi_bakar = 18;  // 18 km/l
-$score = $mobil->scoreC7();  // Should return 4 ✓
+$motor = Motor::find(1);
+$motor->efisiensi_bakar = 18;  // 18 km/l
+$score = $motor->scoreC7();  // Should return 4 ✓
 ```
 
 ### Senario 2: Ubah Range Harga
@@ -255,9 +255,9 @@ $subKriteria = SubKriteria::where('by_kriteria', 'Harga')
 $subKriteria->update(['skor_sub_kriteria' => 4]);  // Changed from 5 to 4
 
 // Test scoring
-$mobil = Mobil::find(1);
-$mobil->harga = 100;  // 100 million
-$score = $mobil->scoreC1();  // Now return 4 (was 5 before) ✓
+$motor = Motor::find(1);
+$motor->harga = 100;  // 100 million
+$score = $motor->scoreC1();  // Now return 4 (was 5 before) ✓
 ```
 
 ---

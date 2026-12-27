@@ -5,7 +5,7 @@ namespace App\Http\Requests\Admin;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class MobilStoreRequest extends FormRequest
+class MotorStoreRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -28,7 +28,7 @@ class MobilStoreRequest extends FormRequest
         $kriteria = \App\Models\Kriteria::all();
         
         $rules = [
-            'nopol' => ['required', Rule::unique('mobils', 'nopol')],
+            'nopol' => ['required', Rule::unique('motors', 'nopol')],
             'nama' => 'required',  // Tidak perlu unique - bisa duplikat
             'slug' => 'nullable',  // Tidak perlu unique - bisa duplikat
             'gambar' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
@@ -58,8 +58,8 @@ class MobilStoreRequest extends FormRequest
         $messages = [];
 
         // Check if nopol already exists
-        if ($nopol && \App\Models\Mobil::where('nopol', $nopol)->exists()) {
-            $messages['nopol.unique'] = "Nopol '{$nopol}' sudah digunakan oleh mobil lain. Silakan gunakan nopol lain.";
+        if ($nopol && \App\Models\Motor::where('nopol', $nopol)->exists()) {
+            $messages['nopol.unique'] = "Nopol '{$nopol}' sudah digunakan oleh motor lain. Silakan gunakan nopol lain.";
         }
 
         return $messages;

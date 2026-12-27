@@ -7,7 +7,7 @@
 1. Kunjungi https://supabase.com → Sign Up
 2. Buat project baru
 3. Copy "Project URL" dan "Anon key" dari Settings → API
-4. Buat bucket bernama "mobil-images" di Storage (set Public)
+4. Buat bucket bernama "motor-images" di Storage (set Public)
 ```
 
 ### 2️⃣ Update .env File
@@ -16,7 +16,7 @@ Tambahkan 4 baris ke file .env:
 
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=your-anon-key-here
-SUPABASE_BUCKET=mobil-images
+SUPABASE_BUCKET=motor-images
 SUPABASE_MAX_FILE_SIZE=5242880
 ```
 
@@ -57,7 +57,7 @@ http://localhost:8000/admin/supabase-test
 ## Mulai Pakai
 
 ```
-Admin → Daftar Mobil → Tambah Data
+Admin → Daftar Motor → Tambah Data
 ↓
 Upload gambar → Otomatis ke Supabase
 ↓
